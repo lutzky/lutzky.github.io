@@ -27,4 +27,13 @@ repos:
   hooks:
     - id: cspell
 
-# cSpell: word webp
+- repo: local
+  hooks:
+    - id: strip-gps-exif
+      name: Strip GPS Metadata from Images
+      entry: exiftool -overwrite_original -all= --icc_profile:all
+      language: system
+      files: \.(jpg|jpeg|png|tiff)$
+      pass_filenames: true
+
+# cSpell: word webp exif exiftool
