@@ -55,6 +55,9 @@ enableEmoji = true
       Twitter = false
       Whatsapp = true
       Line = false
+    [params.page.code]
+      # If we want to collapse the lines, we'll do it ourselves
+      maxShownLines = -1
     [params.page.comment]
       enable = true
       [params.page.comment.disqus]
