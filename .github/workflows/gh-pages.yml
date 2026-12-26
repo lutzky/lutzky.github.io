@@ -15,11 +15,15 @@ jobs:
           submodules: true  # Fetch Hugo themes (true OR recursive)
           fetch-depth: 0    # Fetch all history for .GitInfo and .Lastmod
 
+      - name: Read Hugo version
+        id: hugo-version
+        run: echo "version=$(tr -d '[:space:]' < .hugo-version)" >> "$GITHUB_OUTPUT"
+
       - name: Setup Hugo
-        uses: peaceiris/actions-hugo@v2
+        uses: peaceiris/actions-hugo@v3
         with:
+          hugo-version: ${{ steps.hugo-version.outputs.version }}
           extended: true
-          # hugo-version: '0.133.0'
 
       - name: Build
         run: hugo --minify
