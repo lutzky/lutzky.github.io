@@ -1,6 +1,16 @@
 {
-  "version":"0.2",
-  "language":"en",
+  "version": "0.2",
+  "language": "en",
+  "ignorePaths": [
+    "public/**",
+    "static/processed_images/**",
+    "static/casts/**",
+    "static/js/asciinema-player.min.js",
+    "static/css/asciinema-player.css"
+  ],
+  "ignoreRegExpList": [
+    "data:image/svg\\+xml[^\"]+"
+  ],
   "dictionaries": ["project-words"],
   "dictionaryDefinitions": [
     {
