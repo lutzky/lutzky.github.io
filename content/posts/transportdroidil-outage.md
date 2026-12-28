@@ -2,21 +2,24 @@
 date: "2016-01-11T00:00:00Z"
 slug: transportdroidil-outage
 aliases: ["/2016/01/11/transportdroidil-outage/"]
-summary: (Hebrew) The tale of my now-defunct android app for fetching public transport
+description: (Hebrew) The tale of my now-defunct android app for fetching public transport
   information.
 title: TransportDroidIL outage
-tags: ["hebrew","software","TransportDroidIL"]
+taxonomies:
+  tags: ["hebrew","software","TransportDroidIL"]
 ---
 
 <!-- markdownlint-disable MD013 -->
 
-{{< admonition type=info title="Hebrew post" >}}
-This post is written in Hebrew due to the target audience. TL;DR - TransportDroidIL can no longer function.
-{{< /admonition >}}
+> [!NOTE]
+> **Hebrew post**
+>
+> This post is written in Hebrew due to the target audience. TL;DR - TransportDroidIL can no longer function.
 
 <!-- markdownlint-disable MD025 -->
 
-{{< style "direction:rtl" >}}
+<!-- markdownlint-disable-next-line MD033 -->
+<div dir="rtl">
 
 # תקלה ב-TransportDroidIL
 
@@ -53,4 +56,4 @@ This post is written in Hebrew due to the target audience. TL;DR - TransportDroi
 
 כיום אני עובד בגוגל בעצמי - לא בצוות של Google Maps, אלא בצוות Search. אני בהחלט חושב שגוגל מספקים מענה טוב יותר לתחבורה ציבורית מאשר TransportDroidIL :smile:
 
-{{< /style >}}
+</div>

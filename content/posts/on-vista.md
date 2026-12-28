@@ -2,9 +2,10 @@
 date: "2007-02-04T13:27:00Z"
 slug: on-vista
 aliases: ["/2007/02/04/on-vista/"]
-tags:
-- software
 title: On Vista
+taxonomies:
+  tags:
+  - software
 ---
 
 Everyone knew this was going to be an interesting one to watch. Die-hard

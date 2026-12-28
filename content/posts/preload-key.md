@@ -3,8 +3,9 @@ title: "Preloading disk encryption keys"
 date: 2022-01-26T21:30:22Z
 slug: preload-key
 aliases: ["/2022/01/26/preload-key/"]
-summary: How to enter passphrases BEFORE rebooting your server
-tags: ["software", "security"]
+description: How to enter passphrases BEFORE rebooting your server
+taxonomies:
+  tags: ["software", "security"]
 ---
 
 <!-- markdownlint-disable MD013 -->
@@ -60,6 +61,8 @@ WantedBy=multi-user.target
 
 **`load_keys.tmpl`:**
 
+{% raw %}
+
 ```bash
 #!/bin/bash
 
@@ -73,6 +76,8 @@ zfs mount {{ $path }}
 
 exec shred -u $0
 ```
+
+{% endraw %}
 
 **`main.go`:**
 

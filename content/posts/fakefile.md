@@ -2,12 +2,13 @@
 date: "2014-07-02T00:00:00Z"
 slug: fakefile
 aliases: ["/2014/07/02/fakefile/"]
-summary:  A tiny python library for faking out filesystem operations for tests.
-tags:
-- software
-- python
-- testing
+description:  A tiny python library for faking out filesystem operations for tests.
 title: FakeFile
+taxonomies:
+  tags:
+  - software
+  - python
+  - testing
 ---
 
 <!-- markdownlint-disable MD013 -->

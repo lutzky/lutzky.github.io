@@ -2,11 +2,12 @@
 date: "2008-04-16T00:49:00Z"
 slug: faster-languages
 aliases: ["/2008/04/16/faster-languages/"]
-tags:
-- software
-- c
-- python
 title: Faster Languages
+taxonomies:
+  tags:
+  - software
+  - c
+  - python
 ---
 
 Due to an exercise in an AI course, I'm forced to confront an old nemesis -

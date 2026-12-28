@@ -2,10 +2,11 @@
 date: "2007-09-16T14:02:00Z"
 slug: exception-handling-decorators-and-python
 aliases: ["/2007/09/16/exception-handling-decorators-and-python/"]
-tags:
-- software
-- python
 title: Exception handling, decorators, and python
+taxonomies:
+  tags:
+  - software
+  - python
 ---
 
 Lately I've been working on a project that has me using DBus a lot. After

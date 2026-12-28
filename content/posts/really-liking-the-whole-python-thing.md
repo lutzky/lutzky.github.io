@@ -2,10 +2,11 @@
 date: "2007-02-25T14:52:00Z"
 slug: really-liking-the-whole-python-thing
 aliases: ["/2007/02/25/really-liking-the-whole-python-thing/"]
-tags:
-- software
-- python
 title: Really liking the whole Python thing
+taxonomies:
+  tags:
+  - software
+  - python
 ---
 
 I've converted my _Antigibberish script_[^footnote]

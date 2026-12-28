@@ -2,9 +2,10 @@
 date: "2007-04-16T10:43:00Z"
 slug: yasmin-back-up
 aliases: ["/2007/04/16/yasmin-back-up/"]
-tags:
-- linux
 title: Yasmin back up
+taxonomies:
+  tags:
+  - linux
 ---
 
 Why was it down, you ask? Well, it was out here in the lab, because of a

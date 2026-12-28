@@ -2,10 +2,11 @@
 date: "2008-11-22T11:58:00Z"
 slug: whatever-happened-to-black-white-lcds
 aliases: ["/2008/11/22/whatever-happened-to-black-white-lcds/"]
-tags:
-- hardware
-- phones
-title: Whatever happened to black &amp; white LCDs?
+title: "Whatever happened to black & white LCDs?"
+taxonomies:
+  tags:
+  - hardware
+  - phones
 ---
 
 I had a [Game Boy](http://en.wikipedia.org/wiki/Game_boy) once. I could play it

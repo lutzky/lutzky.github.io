@@ -2,9 +2,10 @@
 date: "2008-06-02T20:33:00Z"
 slug: scheduling
 aliases: ["/2008/06/02/scheduling/"]
-tags:
-- ttime
 title: Scheduling
+taxonomies:
+  tags:
+  - ttime
 ---
 
 So, I see I forgot to post my schedule for this semester...

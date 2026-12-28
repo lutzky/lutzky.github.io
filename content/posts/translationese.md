@@ -2,11 +2,12 @@
 date: "2013-03-24T00:51:15Z"
 slug: translationese
 aliases: ["/2013/03/24/translationese/"]
-tags:
-- natural language processing
-- software
-- python
 title: Translationese
+taxonomies:
+  tags:
+  - natural language processing
+  - software
+  - python
 ---
 
 As part of my M.Sc. studies, I've recently completed a small laboratory project

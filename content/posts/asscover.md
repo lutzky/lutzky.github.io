@@ -2,7 +2,7 @@
 date: "2019-07-12T00:00:00Z"
 slug: asscover
 aliases: ["/2019/07/12/asscover/"]
-summary:  On the importance of blameless postmortem culture, demonstrated via its antithesis.
+description:  On the importance of blameless postmortem culture, demonstrated via its antithesis.
 title: Ass-cover
 ---
 
@@ -74,8 +74,8 @@ Ass-covering culture is very developed in the IDF, and it explains the variety o
 >
 > **For immediate distribution to all command courses in the IDF**
 >
-> {{< style "font-family: 'Comic sans', cursive; size: xx-large; font-weight: bold" >}}Daniel Peleg, Sergeant\
-MNHIG 75{{< /style >}}[^comic-sans]
+<!-- markdownlint-disable-next-line MD033 -->
+> <span style="display: inline-block; font-family: 'Comic Sans MS', 'Comic sans', cursive; font-size: xx-large; font-weight: bold">Daniel Peleg, Sergeant<br>MNHIG 75</span>[^comic-sans]
 
 [^comic-sans]: OL: For those familiar with the font, the signature was originally in Guttman Yad Brush; the signature is represented in Comic Sans, an appropriate approximation.
 

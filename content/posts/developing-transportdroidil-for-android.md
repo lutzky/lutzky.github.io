@@ -2,10 +2,11 @@
 date: "2011-10-08T19:43:00Z"
 slug: developing-transportdroidil-for-android
 aliases: ["/2011/10/08/developing-transportdroidil-for-android/"]
-tags:
-- android
-- TransportDroidIL
 title: Developing TransportDroidIL for Android
+taxonomies:
+  tags:
+  - android
+  - TransportDroidIL
 ---
 
 Here are a few words on developing [TransportDroidIL][tdil_market], a small

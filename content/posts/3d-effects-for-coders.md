@@ -2,9 +2,10 @@
 date: "2007-01-25T15:04:00Z"
 slug: 3d-effects-for-coders
 aliases: ["/2007/01/25/3d-effects-for-coders/"]
-tags:
-- software
 title: 3D effects for coders?
+taxonomies:
+  tags:
+  - software
 ---
 
 My new work desktop has a GeForce 4 MX, so I naturally installed Beryl on it.

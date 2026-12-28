@@ -2,13 +2,14 @@
 title: "ncdu-import"
 date: 2024-01-28
 slug: ncdu-import
-tags: ["software"]
+taxonomies:
+  tags: ["software"]
 ---
 
 Figuring out what's taking up space is a well-known issue, with a variety of
 great tools for it... if we're talking about files on a local hard drive.
 
-<!--more-->
+<!-- more -->
 
 Tools like the textual [`ncdu`] and the graphical
 [baobab] let you start with a
@@ -18,8 +19,11 @@ up all of the space.
 [`ncdu`]: https://dev.yorhel.nl/ncdu
 [baobab]: https://wiki.gnome.org/Apps/DiskUsageAnalyzer
 
-{{< image src="ncdu-screenshot.png"
-    caption="Screenshot of ncdu" >}}
+{{<figure
+  src="ncdu-screenshot.png"
+  caption="Screenshot of ncdu"
+  page={page}
+/>}}
 
 However, sometimes what you have is on a cloud storage system, which is happy to
 *bill* you for space your files take, but the UI doesn't make it super-easy to
@@ -65,5 +69,8 @@ the [testdata dir] to get a few examples of what it's doing.
 [`ncdu-import`]: https://github.com/lutzky/ncdu-import
 [testdata dir]: https://github.com/lutzky/ncdu-import/tree/main/testdata
 
-{{< image src="ncdu-screenshot-with-import.png"
-    caption="`ncdu` showing output `ncdu-import` on the sample CSV above" >}}
+{{<figure
+  src="ncdu-screenshot-with-import.png"
+  caption="`ncdu` showing output `ncdu-import` on the sample CSV above"
+  page={page}
+/>}}

@@ -2,18 +2,26 @@
 date: "2007-06-07T00:00:00Z"
 slug: all-hail-the-cow
 aliases: ["/2007/06/07/all-hail-the-cow/"]
-summary: Silly post about a cow called Paradox.
-tags:
-  - asides
-  - technion
+description: Silly post about a cow called Paradox.
 title: All hail the cow!
+taxonomies:
+  tags:
+    - asides
+    - technion
 ---
 
-{{< image src="534994007_ef57770ac3.jpg"
-  caption="[Paradox the cow](http://www.flickr.com/photos/paradox_the_cow/)" >}}
+{{<figure
+  src="534994007_ef57770ac3.jpg"
+  caption="[Paradox the cow](http://www.flickr.com/photos/paradox_the_cow/)"
+  alt="Paradox the cow"
+  page={page}
+/>}}
 
-{{< image src="535038697_9b471a95b1_o.jpg"
-    caption="Another action shot with Paradox" >}}
+{{<figure
+  src="535038697_9b471a95b1_o.jpg"
+  caption="Another action shot with Paradox"
+  page={page}
+/>}}
 
 I present to you, the only creature which is more of a celebrity in the
 undergrad CS world than I am... _The Cow_. (Paradox)

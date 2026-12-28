@@ -2,9 +2,10 @@
 date: "2008-07-30T18:03:00Z"
 slug: tracking-ttime
 aliases: ["/2008/07/30/tracking-ttime/"]
-tags:
-- ttime
 title: Tracking TTime
+taxonomies:
+  tags:
+  - ttime
 ---
 
 > Ditz was lost in the mists of time, and I guess if ttime were maintained,

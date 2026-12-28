@@ -1,7 +1,7 @@
 ---
 title: Dov Lutzky
 date: 2025-12-18
-url: /dov/
+path: /dov/
 ---
 
 <!-- cSpell: disable -->

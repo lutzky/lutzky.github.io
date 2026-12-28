@@ -2,7 +2,8 @@
 title: "Adventures with slow boot"
 date: 2024-06-23
 slug: slow-boot
-tags: ["software"]
+taxonomies:
+  tags: ["software"]
 ---
 
 <!-- cspell: word netdata, anacron -->
@@ -11,7 +12,7 @@ Rebooting a modern desktop computer really shouldn't take very long, so when it
 was somewhat-regularly taking well over 10 minutes just to shut down, I got
 curious, and ended up looking at netdata, jitter, anacron, and even ansible.
 
-<!--more-->
+<!-- more -->
 
 By default in Ubuntu, the shutdown process is hidden, but pressing ESC showed
 that anacron was waiting on something indefinitely... and indeed, given a few

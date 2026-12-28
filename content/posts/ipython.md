@@ -2,10 +2,11 @@
 date: "2007-03-04T00:58:00Z"
 slug: ipython
 aliases: ["/2007/03/04/ipython/"]
-tags:
-- software
-- python
 title: IPython
+taxonomies:
+  tags:
+  - software
+  - python
 ---
 
 The more I use Python, the nicer it becomes. I'm currently working on a project

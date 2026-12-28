@@ -1,13 +1,13 @@
 ---
 title: "TrufotBot"
-summary: "A Telegram bot to organize your family's \"medication group chat\""
-subtitle: "Household-wide medication management"
+description: "A Telegram bot to organize your family's \"medication group chat\""
 slug: trufotbot
 date: 2026-03-31
-tags: ["software"]
-resources:
-- name: "featured-image"
-  src: "hero.webp"
+taxonomies:
+  tags: ["software"]
+extra:
+  subtitle: "Household-wide medication management"
+  featured_image: "hero.webp"
 ---
 
 <!-- cSpell: word Trufot תרופות -->

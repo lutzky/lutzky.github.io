@@ -2,10 +2,11 @@
 date: "2007-02-27T17:48:00Z"
 slug: using-jabber-from-within-the-technion
 aliases: ["/2007/02/27/using-jabber-from-within-the-technion/"]
-tags:
-- networking
-- technion
 title: Using Jabber from within the Technion
+taxonomies:
+  tags:
+  - networking
+  - technion
 ---
 
 A very neat find for those of you who want to use Jabber from within the

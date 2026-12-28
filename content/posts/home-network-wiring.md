@@ -2,16 +2,17 @@
 date: "2011-09-04T18:53:00Z"
 slug: home-network-wiring
 aliases: ["/2011/09/04/home-network-wiring/"]
-tags:
-- networking
 title: Home network wiring
+taxonomies:
+  tags:
+  - networking
 ---
 
 I don't like wireless connections; they're always second-best, be it in terms
 of security, speed, or reliability. Here's how my apartment looks (very
 approximately):
 
-<!--more-->
+<!-- more -->
 
 ```plaintext
 .-P1----.  .-------------------P4-,---------,

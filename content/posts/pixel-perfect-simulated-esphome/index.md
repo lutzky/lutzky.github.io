@@ -1,13 +1,13 @@
 ---
 title: "Pixel-Perfect simulated ESPHome displays"
-summary: "How to quickly iterate on displays without leaving your desk"
-subtitle: "How to quickly iterate on displays without leaving your desk"
+description: "How to quickly iterate on displays without leaving your desk"
 slug: pixel-perfect-simulated-esphome
 date: 2026-01-12
-tags: ["software", "hardware"]
-resources:
-- name: "featured-image"
-  src: "hero.png"
+taxonomies:
+  tags: ["software", "hardware"]
+extra:
+  subtitle: "How to quickly iterate on displays without leaving your desk"
+  featured_image: "hero.png"
 ---
 
 The [front door display] has been serving me well. However, updating the UI was
@@ -16,7 +16,7 @@ in a frustrating loop of tweaking the config, flashing the firmware, and
 waiting - only to find I was still one pixel off. These iterations are
 particularly annoying because:
 
-[front door display]: {{< ref "posts/front-door-display" >}}
+[front door display]: @/posts/front-door-display/index.md
 
 1. It's a bit far from my desk (I could move it to my desk, but then would feel
    pressure to finish very quickly, as the device isn't there)
@@ -26,10 +26,11 @@ particularly annoying because:
 For this reason, I've looked for tools to help me iterate on the design without
 physically flashing the device. There are quite a few!
 
-{{< admonition type="tip" title="TL;DR" >}}
-Use [ESPHome SDL Display](https://esphome.io/components/display/sdl/) to
-iterate quickly on your ESPHome UIs.
-{{< /admonition >}}
+> [!TIP]
+> **TL;DR**
+>
+> Use [ESPHome SDL Display](https://esphome.io/components/display/sdl/) to
+> iterate quickly on your ESPHome UIs.
 
 ## Design and simulation tools
 
@@ -163,7 +164,8 @@ versions share code. I use [packages][esphome-packages] with
 [esphome-packages]: https://esphome.io/components/packages/
 [esphome-extend]: https://esphome.io/components/packages/#extend
 
-{{< details summary="Full source code" >}}
+<details class="admonition example">
+<summary>Full source code</summary>
 
 ```yaml
 # front-door-display.yaml
@@ -246,14 +248,11 @@ display:
 # sensors, images, globals, fonts...
 ```
 
-{{< /details >}}
+</details>
 
-{{< admonition type="note" >}}
-
-I learned this technique from the much-more-impressive [cyd-tiled-display
-project](https://github.com/yatush/cyd-tiled-display), which is well worth
-checking out.
-
-{{< /admonition >}}
+> [!NOTE]
+> I learned this technique from the much-more-impressive [cyd-tiled-display
+> project](https://github.com/yatush/cyd-tiled-display), which is well worth
+> checking out.
 
 Happy hacking!

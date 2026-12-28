@@ -2,15 +2,16 @@
 title: "Timezone Changes"
 date: 2023-10-16T19:54:39Z
 slug: timezone-changes
-tags:
-- software
+taxonomies:
+  tags:
+  - software
 ---
 
 In October 2023, two weeks before daylight savings time ("summer time") was set
 to end, Israel briefly considered delaying this. That would've been a terrible
 idea, even if it weren't at war at the time.
 
-<!--more-->
+<!-- more -->
 
 ## A hacked toll tunnel?
 
@@ -38,27 +39,24 @@ first Sunday after October 1st, and the second (2013) had DST ending on the
 
 [zionist-time]: https://darwinawards.com/darwin/darwin1999-38.html
 
-{{< admonition >}}
-
-Until 2013, the Israeli law for daylight savings time relied on the lunar
-calendar, so the rule couldn't be represented easily using the Gregorian
-calendar. If you look at the [timezone database] source data, you can see things
-suddenly got very efficient:
-
-[timezone database]: https://www.iana.org/time-zones
-
-```text
-# Rule> NAME>   FROM>   TO>     ->      IN>     ON>     AT>     SAVE>   LETTER/S
-# ...explicit lines for every year since 1940...
-Rule>   Zion>   2010>   only>   ->      Sep>    12>     2:00>   0>      S
-Rule>   Zion>   2011>   only>   ->      Oct>     2>     2:00>   0>      S
-Rule>   Zion>   2012>   only>   ->      Sep>    23>     2:00>   0>      S
-Rule>   Zion>   2013>   max>    ->      Mar>    Fri>=23>2:00>   1:00>   D
-Rule>   Zion>   2013>   max>    ->      Oct>    lastSun>2:00>   0>      S
-# ...and that's it.
-```
-
-{{< /admonition >}}
+> [!NOTE]
+> Until 2013, the Israeli law for daylight savings time relied on the lunar
+> calendar, so the rule couldn't be represented easily using the Gregorian
+> calendar. If you look at the [timezone database] source data, you can see things
+> suddenly got very efficient:
+>
+> [timezone database]: https://www.iana.org/time-zones
+>
+> ```text
+> # Rule> NAME>   FROM>   TO>     ->      IN>     ON>     AT>     SAVE>   LETTER/S
+> # ...explicit lines for every year since 1940...
+> Rule>   Zion>   2010>   only>   ->      Sep>    12>     2:00>   0>      S
+> Rule>   Zion>   2011>   only>   ->      Oct>     2>     2:00>   0>      S
+> Rule>   Zion>   2012>   only>   ->      Sep>    23>     2:00>   0>      S
+> Rule>   Zion>   2013>   max>    ->      Mar>    Fri>=23>2:00>   1:00>   D
+> Rule>   Zion>   2013>   max>    ->      Oct>    lastSun>2:00>   0>      S
+> # ...and that's it.
+> ```
 
 Anyway, if one were to go by the pre-2012 law but apply it 2013, daylight
 savings time should have ended on - you guessed it - September 8th. So, in my
@@ -84,4 +82,4 @@ different type of computing system. This is not something to be done under time
 pressure as a "would-be-nice"[^timezones-are-fickle]. Not unless you want to
 have "cyber attacks".
 
-[^timezones-are-fickle]: Many years ago, I described an effort to coerce the timezone system into a "change on demand" mode; see post [Timezones are fickle]({{< relref "timezones-are-fickle" >}}).
+[^timezones-are-fickle]: Many years ago, I described an effort to coerce the timezone system into a "change on demand" mode; see post [Timezones are fickle](@/posts/timezones-are-fickle.md).

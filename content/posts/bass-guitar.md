@@ -2,9 +2,10 @@
 date: "2007-02-25T21:17:00Z"
 slug: bass-guitar
 aliases: ["/2007/02/25/bass-guitar/"]
-tags:
-- music
 title: Bass guitar
+taxonomies:
+  tags:
+  - music
 ---
 
 I brought my Fender Squier Jazz Bass up to my Technion apartment. I hope it

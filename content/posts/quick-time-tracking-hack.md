@@ -2,9 +2,10 @@
 date: "2008-10-26T18:57:00Z"
 slug: quick-time-tracking-hack
 aliases: ["/2008/10/26/quick-time-tracking-hack/"]
-tags:
-- linux
 title: Quick time tracking hack
+taxonomies:
+  tags:
+  - linux
 ---
 
 Gnome 2.24 adds a new Time Tracking feature, which I would have found useful. I

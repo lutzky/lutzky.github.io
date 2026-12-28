@@ -2,11 +2,12 @@
 date: "2007-04-24T22:14:00Z"
 slug: on-the-matter-of-a-really-long-vacation
 aliases: ["/2007/04/24/on-the-matter-of-a-really-long-vacation/"]
-tags:
-- music
-- technion
-- life
 title: On the matter of a really long vacation
+taxonomies:
+  tags:
+  - music
+  - technion
+  - life
 ---
 
 By now I've lost count of how long ago my last class was. The strike has begun
