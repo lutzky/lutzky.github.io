@@ -4,6 +4,8 @@ slug: social-network-spoiler-prevention
 aliases: ["/2014/04/26/social-network-spoiler-prevention/"]
 description:  A feature proposal for avoiding spoilers on social networks.
 title: Social network spoiler prevention
+taxonomies:
+  tags: ["software", "life"]
 ---
 
 <!-- markdownlint-disable MD013 -->

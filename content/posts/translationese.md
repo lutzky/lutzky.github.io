@@ -4,10 +4,7 @@ slug: translationese
 aliases: ["/2013/03/24/translationese/"]
 title: Translationese
 taxonomies:
-  tags:
-  - natural language processing
-  - software
-  - python
+  tags: ["nlp", "software", "python"]
 ---
 
 As part of my M.Sc. studies, I've recently completed a small laboratory project

@@ -4,9 +4,7 @@ slug: upcoming-features-in-transportdroidil
 aliases: ["/2011/09/02/upcoming-features-in-transportdroidil/"]
 title: Upcoming features in TransportDroidIL
 taxonomies:
-  tags:
-    - TransportDroidIL
-    - android
+  tags: ["transportdroidil", "android"]
 ---
 
 <!-- markdownlint-disable MD013 -->

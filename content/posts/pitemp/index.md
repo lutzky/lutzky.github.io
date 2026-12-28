@@ -5,9 +5,7 @@ aliases: ["/2021/03/14/pitemp/"]
 description: An adventure with Raspberry Pi, Golang, and small displays.
 title: PiTemp
 taxonomies:
-  tags:
-    - hardware
-    - software
+  tags: ["hardware", "software", "go"]
 extra:
   featured_image: "feature-pioled.jpg"
 ---

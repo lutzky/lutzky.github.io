@@ -5,6 +5,8 @@ aliases: ["/2018/08/05/mutation-testing/"]
 description:  Your test coverage might be very high, but it's possible that your tests
   wouldn't notice if you deleted some code. Let's check for that automatically!
 title: Mutation testing in Go
+taxonomies:
+  tags: ["software", "go", "testing"]
 ---
 
 <!-- markdownlint-disable MD013 -->

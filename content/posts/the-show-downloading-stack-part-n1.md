@@ -4,8 +4,7 @@ slug: the-show-downloading-stack-part-n1
 aliases: ["/2011/12/15/the-show-downloading-stack-part-n1/"]
 title: The show downloading stack - part n+1
 taxonomies:
-  tags:
-  - show downloading
+  tags: ["show-downloading"]
 ---
 
 I've [already mentioned][1] my show downloading stack on this blog. It's

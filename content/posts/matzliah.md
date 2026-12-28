@@ -5,6 +5,8 @@ aliases: ["/2017/10/23/matzliah/"]
 description:  An attempt at explaining שיטת מצליח, a method to take advantage of people
   not paying attention.
 title: The Matzliah method
+taxonomies:
+  tags: ["life"]
 ---
 
 <!-- markdownlint-disable MD013 -->

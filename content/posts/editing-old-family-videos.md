@@ -6,6 +6,8 @@ description:
   Messing with old video from tapes, simple audio corrections, splitting and
   organizing for the family's benefit.
 title: Editing old family videos
+taxonomies:
+  tags: ["software", "life"]
 ---
 
 <!-- markdownlint-disable MD013 -->

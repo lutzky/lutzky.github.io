@@ -5,7 +5,7 @@ slug: software-parenting-2
 aliases: ["/2021/10/05/software-parenting-2/"]
 description: Logging diapers with satisfying clicks
 taxonomies:
-  tags: ["software", "life", "hardware", "newborn-parenting-software"]
+  tags: ["software", "life", "hardware", "newborn-parenting-software", "go"]
 extra:
   featured_image: "feature-poobuttons-rpi0w.jpg"
 ---

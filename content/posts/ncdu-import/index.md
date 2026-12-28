@@ -3,7 +3,7 @@ title: "ncdu-import"
 date: 2024-01-28
 slug: ncdu-import
 taxonomies:
-  tags: ["software"]
+  tags: ["software", "go"]
 ---
 
 Figuring out what's taking up space is a well-known issue, with a variety of

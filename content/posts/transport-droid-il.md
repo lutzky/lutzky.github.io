@@ -4,9 +4,7 @@ slug: transport-droid-il
 aliases: ["/2010/09/04/transport-droid-il/"]
 title: Transport Droid IL
 taxonomies:
-  tags:
-  - TransportDroidIL
-  - android
+  tags: ["transportdroidil", "android"]
 ---
 
 After a couple of days' messing with it, I'm releasing it: _Transport Droid

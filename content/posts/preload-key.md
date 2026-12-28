@@ -5,7 +5,7 @@ slug: preload-key
 aliases: ["/2022/01/26/preload-key/"]
 description: How to enter passphrases BEFORE rebooting your server
 taxonomies:
-  tags: ["software", "security"]
+  tags: ["software", "security", "go"]
 ---
 
 <!-- markdownlint-disable MD013 -->
