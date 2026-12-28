@@ -1,20 +1,25 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<rss xmlns:atom="http://www.w3.org/2005/Atom" version="2.0">
-    <channel>
-      <title>Shallow and Pedantic - natural language processing</title>
-      <link>https://lutzky.net</link>
-      <description>A person/tech/code blog of a coder/techie/person. Like calculus in a kiddie pool, the author of this blog is known to be quite shallow and pedantic.</description>
-      <generator>Zola</generator>
-      <language>en</language>
-      <atom:link href="https://lutzky.net/tags/natural-language-processing/rss.xml" rel="self" type="application/rss+xml"/>
-      <lastBuildDate>Sun, 24 Mar 2013 00:51:15 +0000</lastBuildDate>
-      <item>
-          <title>Translationese</title>
-          <pubDate>Sun, 24 Mar 2013 00:51:15 +0000</pubDate>
-          <author>Ohad Lutzky</author>
-          <link>https://lutzky.net/posts/translationese/</link>
-          <guid>https://lutzky.net/posts/translationese/</guid>
-          <description xml:base="https://lutzky.net/posts/translationese/">&lt;p&gt;As part of my M.Sc. studies, I’ve recently completed a small laboratory project
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+    <title>Shallow and Pedantic - nlp</title>
+    <subtitle>A person/tech/code blog of a coder/techie/person. Like calculus in a kiddie pool, the author of this blog is known to be quite shallow and pedantic.</subtitle>
+    <link rel="self" type="application/atom+xml" href="https://lutzky.net/tags/nlp/atom.xml"/>
+    <link rel="alternate" type="text/html" href="https://lutzky.net"/>
+    <generator uri="https://www.getzola.org/">Zola</generator>
+    <updated>2013-03-24T00:51:15+00:00</updated>
+    <id>https://lutzky.net/tags/nlp/atom.xml</id>
+    <entry xml:lang="en">
+        <title>Translationese</title>
+        <published>2013-03-24T00:51:15+00:00</published>
+        <updated>2013-03-24T00:51:15+00:00</updated>
+        
+        <author>
+          <name>Ohad Lutzky</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://lutzky.net/posts/translationese/"/>
+        <id>https://lutzky.net/posts/translationese/</id>
+        
+        <content type="html" xml:base="https://lutzky.net/posts/translationese/">&lt;p&gt;As part of my M.Sc. studies, I’ve recently completed a small laboratory project
 in natural language processing. I’ve learned quite a bit from it, and had a
 chance to use a few of my favorite technologies.&lt;/p&gt;
 &lt;p&gt;The project was coded in Python, which is &lt;em&gt;not&lt;/em&gt; my favorite programming
@@ -82,7 +87,7 @@ look up its index in a 17,576-entry list and increment it by a factor), I’d
 have no chance of ever understanding how it works. In essence, I’ve written
 code to have my computer learn how to do something, but it cannot practically
 teach me what it has learned.&lt;/p&gt;
-</description>
-      </item>
-    </channel>
-</rss>
+</content>
+        
+    </entry>
+</feed>

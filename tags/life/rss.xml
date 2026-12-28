@@ -186,6 +186,241 @@ difference you can make with some straightforward home automation.&lt;/p&gt;
 </description>
       </item>
       <item>
+          <title>Editing old family videos</title>
+          <pubDate>Sat, 07 Nov 2020 00:00:00 +0000</pubDate>
+          <author>Ohad Lutzky</author>
+          <link>https://lutzky.net/posts/editing-old-family-videos/</link>
+          <guid>https://lutzky.net/posts/editing-old-family-videos/</guid>
+          <description xml:base="https://lutzky.net/posts/editing-old-family-videos/">&lt;!-- markdownlint-disable MD013 --&gt;
+&lt;p&gt;In the 90s, my family (along with much of the rest of the world) filmed a lot of home videos. At some point we converted them to what we believed to be DVD for preservation and ease-of-access, but this was actually VCD (which has somewhat worse compatibility), burned on CD-R (which degrades faster than you might think), and optical media has pretty much become extinct as well. In a family visit in 2018 I found the old stash of original video cassettes, flew them with me from Israel to Ireland, and got a local shop called DVD Centre to re-rip them - these guys provide the great service of uploading directly to Dropbox.&lt;/p&gt;
+&lt;p&gt;I’ve been spending some sporadic time on weekends rewatching all of these, cataloguing them into what Googlers call a “one-pager” - a long document that may span many pages if printed out, but can be loaded by normal software with simple search functionality (a Google Doc, in my case). This is great for searching by name or event to more easily locate the right video. The tapes are still quite long though - usually 1-2 hours, and can be logically split into smaller segments. They also often have audio issues, such as audio only coming out of one side or having very inconsistent volume.&lt;/p&gt;
+&lt;p&gt;For the last few weekends (2020 is a weird year that gives me more time to do this kind of thing), I’ve been working my way through the videos, correcting audio and splitting them into smaller logical chunks. I’ve uploaded them to Google Drive and shared with my family, who can now easily access them right from their phones from a different continent. It’s been bringing back many memories and feels like a worth preservation effort for these memories.&lt;/p&gt;
+&lt;p&gt;Here’s my workflow, in case it’s useful for anyone else:&lt;/p&gt;
+&lt;h2 id=&quot;audio-corrections&quot;&gt;Audio corrections&lt;/h2&gt;
+&lt;p&gt;First, split the audio stream into a separate file so you can modify it with the software of your choice. I use &lt;code&gt;ffmpeg&lt;/code&gt; for this. The &lt;code&gt;ffprobe&lt;/code&gt; program lets me determine the current audio type, which is &lt;code&gt;aac&lt;/code&gt; in my case, so I do:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-l-code z-d-code&quot; &gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt;ffmpeg&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; -&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;i&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; ORIGINAL_VIDEO.mov&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; -&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;vn&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; -&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;acodec&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; copy&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; output-audio.aac&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Now I open &lt;code&gt;output-audio.aac&lt;/code&gt; in Audacity, and perform:&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;If only one audio stream is available, downmix stereo to mono so it at least comes out of both speakers. (Tracks -&amp;gt; Mix -&amp;gt; Mix Stereo down to Mono)&lt;/li&gt;
+&lt;li&gt;Normalize, to get the baseline audio levels comfortable (Effects -&amp;gt; Normalize)&lt;/li&gt;
+&lt;li&gt;As a personal choice, to get the audio levels consistent, I apply extremely aggressive compression - Effects -&amp;gt; Compressor, lowest possible threshold (-60 dB here), maximal possible ratio (10:1), attack time of 0.2 seconds and release time of 1.0 seconds. This destroys any dynamic range, but the forced consistency of audio levels helped me pick up what people are saying - they were being recorded from various distances at varying noise levels.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;There’s a lot more processing you can do here (graphic equalization may be a good idea), but the ones I described worked well as “catch-all” fixes that I could apply to all audio without thinking about it too much.&lt;/p&gt;
+&lt;p&gt;Export this in the same audio format (again, aac in my case - I’d use &lt;code&gt;ffprobe&lt;/code&gt; on the original to see the approximate bitrate, but it’s not necessary to match it precisely), and recombine like so:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-l-code z-d-code&quot; &gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt;ffmpeg&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; -&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;i&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; ORIGINAL_VIDEO.mov&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; -&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;i&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; output-audio-fixed.aac&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; -&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;c:v&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; copy&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; -&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;map&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; 0:v:0&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; -&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;map&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; 1:a:0&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; ORIGINAL_VIDEO_sound_fixed.mov&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;This method was both faster and more flexible than using the video editors I have at my disposable.&lt;/p&gt;
+&lt;h2 id=&quot;splitting-video&quot;&gt;Splitting video&lt;/h2&gt;
+&lt;blockquote&gt;
+&lt;p&gt;Note from the future (2021-12-25): &lt;a rel=&quot;external&quot; href=&quot;https://mifi.no/losslesscut/&quot;&gt;LosslessCut&lt;/a&gt; does a &lt;em&gt;far&lt;/em&gt; better job of this than my hacky scripts, and is far easier to use.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;At this point, I watch the video through, writing down key points of what’s going on with approximate time-codes. It helps to do 3-4 different tapes of this before moving forward, as it gives you a feel for what the “logical separation” to smaller chunks is. I usually define those chunks as “different set of consecutive days” (usually just one), but it helps to have all the timecodes available in text so you don’t have to re-watch. I recommend using a player that supports faster-than-realtime viewing, such as VLC (speed up, stop on “hey what was that”, rewind, watch at regular speed). This is the most time-consuming part.&lt;/p&gt;
+&lt;p&gt;After this, I decide on the section structure, and need to determine the precise frames where I want to split. Since most video players aren’t designed to “go back one frame”, I actually open the video in a video editor (the free HitFilm Express, in my case). I start with the rough time-codes from the previous step, and step frame-by-frame back-and-forth until I find the first and last usable frames of a section. I write these to a &lt;code&gt;points.txt&lt;/code&gt; file with the following syntax:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-l-code z-d-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;00:00:00:00-00:15:48:13&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;00:15:50:17-00:40:14:01&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;...&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Here, the format is &lt;code&gt;Hour:Minute:Second:Frame&lt;/code&gt; - in my case the video is 25 FPS, so &lt;code&gt;Frame&lt;/code&gt; is between &lt;code&gt;00&lt;/code&gt; and &lt;code&gt;24&lt;/code&gt;.&lt;/p&gt;
+&lt;p&gt;Next, I want to split the video using ffmpeg - this can be done without recoding, which is much faster (on my laptop - a few seconds per section, as opposed to multiple minutes) and doesn’t degrade quality. For the timecodes above, the correct split commands are:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-l-code z-d-code&quot; &gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt;ffmpeg&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; -&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;ss&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; 0:00:00.000&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; -&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;i&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; audio_corrected.mov&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; -&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;to&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; 0:15:48.520&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; -&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;c&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; copy&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; segment_1.mov&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt;ffmpeg&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; -&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;ss&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; 0:15:50.680&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; -&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;i&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; audio_corrected.mov&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; -&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;to&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; 0:24:23.360&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; -&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;c&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; copy&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; segment_2.mov&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;These are annoying to create manually, because:&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;The timecode for ffmpeg is given in milliseconds, so 13 frames in 25fps becomes 520 milliseconds.&lt;/li&gt;
+&lt;li&gt;The &lt;code&gt;-to&lt;/code&gt; offset is from the section’s &lt;em&gt;start&lt;/em&gt; (so it’s more of a &lt;code&gt;-length&lt;/code&gt;), and subtraction is hard.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;So, of course, I wrote &lt;a rel=&quot;external&quot; href=&quot;https://github.com/lutzky/splitpoints&quot;&gt;some code&lt;/a&gt; to do this for me. It takes a &lt;code&gt;points.txt&lt;/code&gt; as described above, and outputs the appropriate series of commands.&lt;/p&gt;
+&lt;p&gt;All that’s left to do is to let the commands run, upload the videos, and wait for Google Drive’s video-rendering to catch up.&lt;/p&gt;
+&lt;p&gt;Good luck on your video preservation adventure!&lt;/p&gt;
+</description>
+      </item>
+      <item>
+          <title>Ass-cover</title>
+          <pubDate>Fri, 12 Jul 2019 00:00:00 +0000</pubDate>
+          <author>Ohad Lutzky</author>
+          <link>https://lutzky.net/posts/asscover/</link>
+          <guid>https://lutzky.net/posts/asscover/</guid>
+          <description xml:base="https://lutzky.net/posts/asscover/">&lt;!-- markdownlint-disable MD013 --&gt;
+&lt;p&gt;When presenting &lt;a rel=&quot;external&quot; href=&quot;https://landing.google.com/sre/sre-book/chapters/postmortem-culture/&quot;&gt;SRE postmortem culture&lt;/a&gt;, and the importance of its blamelessness, I always find it useful to present its antithesis. As it’s often-claimed that the Eskimo have many words for snow, my home country of Israel has a word for covering one’s ass - כסת“ח, pronounced /kastáχ/, an abbreviation of כיסוי תחת. This abbreviation is impressively conjugatable; for example, the term מכוסת“ח roughly corresponds to “appears as though it was made while covering one’s ass”.  I have it on good authority that the italian term “Paraculo” is closely related.&lt;/p&gt;
+&lt;p&gt;&lt;a rel=&quot;external&quot; href=&quot;https://orikatz.wordpress.com/2012/06/10/kastac/&quot;&gt;Ori Katz’s blog post&lt;/a&gt; provides a wonderful introduction to this concept. I bring this translated version before you as a warning example of the importance of blame-free culture.&lt;/p&gt;
+&lt;p&gt;Notes in (OL:) are translator’s notes. I have attempted to represent the original (Hebrew) post as accurately as possible.&lt;/p&gt;
+&lt;h2 id=&quot;the-translated-blog-post&quot;&gt;The translated blog post&lt;/h2&gt;
+&lt;p&gt;One of the common and erroneous beliefs is that the primary business of people responsible for something - be they politicians, military commanders, civilian managers etc. - is managing the thing they’re responsible for. This belief is fed by the illusion of control, which has us overestimating the importance of conscious actions of people as reasons for things that happen, and underestimating blind luck and circumstances that are outside the control of those involved.&lt;/p&gt;
+&lt;p&gt;The truth is that many things happen for no reason, by chance. A commander might make all the correct decisions in battle, but still lose due to an error in judgement by his superiors or subordinates. A businessperson might make the worst possible decisions, and still turn a profit because the entire field of his business has had an impressive profit surge due to an external reason, or because a competitor went bankrupt. A minister can make correct decisions that would only affect the following term of office, and be criticized for decisions made by his predecessor or a global economic crisis outside of their control.&lt;/p&gt;
+&lt;p&gt;Therefore, in many cases the best managers, politicians and commanders (and anyone else who manages anything) are those who excel at the following task: Make the bad things that happened during their shift look like someone else’s fault, as external circumstances outside their control or bad luck, and make the good things that happened during their tenure look like they happened thanks to them. Truly, many of the managers I’ve met are experts in this matter - the ass-covering ability.&lt;/p&gt;
+&lt;p&gt;Ass-covering is far more than military slang intending to describe amusing phenomena. Ass-covering is the way a world works when there’s uncertainty about people’s ability to properly perform their job; when there’s no way to accurately measure the output of most people in most professions, especially higher-ranking ones, and it’s impossible to separate individual contributions from external influences. Ass-covering is the way our world works.&lt;/p&gt;
+&lt;p&gt;Many things which seem as though they shouldn’t exist in a logical world with rational humans have their roots in ass-covering. For example, recruitment screening agencies.&lt;/p&gt;
+&lt;p&gt;If there are ten measures of stupidity in the business world, recruitment screening agencies have taken at least eight upon themselves&lt;sup class=&quot;footnote-reference&quot; id=&quot;fr-talmud-1&quot;&gt;&lt;a href=&quot;https://lutzky.net/posts/asscover/#fn-talmud&quot;&gt;[1]&lt;/a&gt;&lt;/sup&gt;. Upon first exposure to the phenomenon, people are astounded by its scope, the superficiality of the tests and interviews, and the cheap psychology behind the whole matter. The truth is that recruitment screening agencies exist for a very good reason: it’s difficult to find good employees. People (especially those who read my post on the matter) don’t represent themselves fairly during job interviews, school grades don’t accurately predict the required traits for an excellent employee, and ultimately hiring a new employee is always a wager. And once there’s uncertainty, ass-covering slithers its way in.&lt;/p&gt;
+&lt;p&gt;When an HR officer at a certain company needs to hire new people, they can make this wager themselves, or they can send them to one of the recruitment screening agencies. There, the potential employees will pass a variety of tests which, as is known for decades, predict next-to-nothing; they will be asked to draw trees in order to see that they draw pretty and optimistic trees; to fill in blanks such as “the child was sad when …” (recommended: “when an analyst at the recruitment screening agency decided he wasn’t a good fit for the job, and he was forced to kill them”), et cetera. If the candidates turn out to be bad employees, the HR officer can always say “they passed ScreenAgent”. It isn’t their responsibility.&lt;/p&gt;
+&lt;p&gt;In his book “Rationality, Fairness, Happiness”, economics nobel laureate Daniel Kahneman describes tests he performed decades ago on &lt;a rel=&quot;external&quot; href=&quot;https://en.wikipedia.org/wiki/Israel_Defense_Forces&quot;&gt;IDF&lt;/a&gt; officer’s course candidates (it’s possible the same tests are being performed today). He and his colleagues gave soldiers various tasks, and observed which soldiers display leadership, which shy away, and so forth. In post-facto checks, Kahneman found that these assessments had very poor predictive abilities for the soldiers’ success as officers, but despite him notifying his superiors about this they kept the tests in their present state, and his psychologist friends simply refused to accept the fact that their intuition isn’t as strong as they had thought. At the end of the day, IDF recruiters also need ass-covering to avoid being blamed for placing people in roles they are unfit for.&lt;/p&gt;
+&lt;p&gt;Ass-covering culture is very developed in the IDF, and it explains the variety of useless briefings and debriefings performed for every fool thing, so - heaven forbid - nobody will be able to claim that LCDR&lt;sup class=&quot;footnote-reference&quot; id=&quot;fr-lcdr-1&quot;&gt;&lt;a href=&quot;https://lutzky.net/posts/asscover/#fn-lcdr&quot;&gt;[2]&lt;/a&gt;&lt;/sup&gt; John Doe didn’t draw conclusions and respond to the incident. As an amusing example I’ve come across recently, see the recommendations at the end of the following document:&lt;/p&gt;
+&lt;p&gt;(OL: The following is a best-fit translation of a military debriefing/“postmortem” document. See original below. Its standard format is instantly identifiable to anyone that has ever read an IDF document attempting to look official; this includes the wonky formatting and enumeration of every sentence. “Sunday Culture” is an event held in many units that, during the first day of the week, soldiers are taken to various cultural or entertainment events.)&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;&lt;strong&gt;Subject: Assault of a soldier by a peacock during the course of Sunday Culture.&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;Battalion HSN, lieutenant commander&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;&lt;strong&gt;General&lt;/strong&gt;
+&lt;ol&gt;
+&lt;li&gt;&lt;strong&gt;Description of the event:&lt;/strong&gt; In 11/9/05 the battalion performed Sunday Culture at the Jerusalem Biblical Zoo. During this visit one of the soldiers provoked a peacock displayed at the location, and was attacked by it.&lt;/li&gt;
+&lt;li&gt;Involved in the event:
+&lt;ul&gt;
+&lt;li&gt;Igal Zaguri (OL: the following is the ID) 72924690&lt;/li&gt;
+&lt;li&gt;A peacock of the biblical zoo&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ol&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Findings:&lt;/strong&gt;
+&lt;ol&gt;
+&lt;li&gt;The soldier Igal Zaguri arrived for a visit at the biblical zoo in Jerusalem during the battalion Sunday Culture.&lt;/li&gt;
+&lt;li&gt;During the visit, it was clarified to the soldiers that they should stay away from the animals that roam the zoo freely.&lt;/li&gt;
+&lt;li&gt;During a visit to the bird section, the soldier Igal approached one of the peacocks and began provoking it.&lt;/li&gt;
+&lt;li&gt;The peacock saw the soldier as a threat, attacked him and injured his leg lightly.&lt;br /&gt;
+&lt;strong&gt;Additional findings:&lt;/strong&gt;&lt;/li&gt;
+&lt;li&gt;The peacock is male and saw the provocation as a territorial offense.&lt;/li&gt;
+&lt;li&gt;The soldier Igal Zaguri is known as a problematic soldier.&lt;/li&gt;
+&lt;li&gt;During the provocation, an additional soldier was present and threw stones at the peacock.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Conclusions:&lt;/strong&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Cause:&lt;/strong&gt; The attack happened as a response to the soldier’s provocation of the animal.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Things worth preserving:&lt;/strong&gt;
+&lt;ul&gt;
+&lt;li&gt;Vigilance of the commanders to the event and rapid treatment of the casualty&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Outcome:&lt;/strong&gt; A slight injury to the right leg of soldier Igal Zaguri.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Lessons learned and recommendations:&lt;/strong&gt;
+&lt;ol&gt;
+&lt;li&gt;A safety briefing needs to be performed prior to any military visit to establishments involving contact with animals.&lt;/li&gt;
+&lt;li&gt;A lecture needs to be given in the units about contacting animals in the base.&lt;/li&gt;
+&lt;li&gt;Soldiers need to understand the problematic nature of provoking peacocks.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;&lt;strong&gt;For immediate distribution to all command courses in the IDF&lt;/strong&gt;&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;!-- markdownlint-disable-next-line MD033 --&gt;
+&lt;blockquote&gt;
+&lt;p&gt;&lt;span style=&quot;display: inline-block; font-family: &#39;Comic Sans MS&#39;, &#39;Comic sans&#39;, cursive; font-size: xx-large; font-weight: bold&quot;&gt;Daniel Peleg, Sergeant&lt;br&gt;MNHIG 75&lt;/span&gt;&lt;sup class=&quot;footnote-reference&quot; id=&quot;fr-comic-sans-1&quot;&gt;&lt;a href=&quot;https://lutzky.net/posts/asscover/#fn-comic-sans&quot;&gt;[3]&lt;/a&gt;&lt;/sup&gt;&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;hr /&gt;
+&lt;p&gt;Translator’s note: It turns out that this debriefing is a hoax. A 2005 &lt;a rel=&quot;external&quot; href=&quot;http://www.ynet.co.il/articles/0,7340,L-3161734,00.html&quot;&gt;news article&lt;/a&gt; states this. After describing the debriefing shortly, the article states:&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;Sounds convincing? Yes, as it turns out. Many officers and soldiers that received this debriefing via (OL: internal) email were convinced that the event did, in fact, happen. Even the chief armored command stated that they received the email and did not doubt it.“&lt;/p&gt;
+&lt;p&gt;And now the truth: There is no soldier by the name Igal Zaguri in battalion 75, and on September 11th the battalion was in Gaza, preparing for the disengagement. Some in the IDF are not smiling. According to military sources, using military email is not intended for distribution of jokes; furthermore the usage of military topics such as battalion number was frowned upon, and now there are attempts to locate the soldier and possibly court-martial them.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;The translator does not believe that this debriefing being fake detracts from the value of this post.&lt;/p&gt;
+&lt;hr /&gt;
+&lt;p&gt;Why does this happen? On the one hand, the IDF has a strict hierarchy and the principle of command responsibility, and on the other hand the IDF deals with tasks that are naturally dangerous and likely to have casualties, especially training accidents. Therefore, commanders in the military must ass-cover (OL: לכסת“ח, yes, this is a verb) themselves at a higher intensity than managers in the civilian market.&lt;/p&gt;
+&lt;p&gt;A similar phenomenon is the growth of consultancy companies, which perform projects of organizational, operative and strategic consulting for large companies. In many cases the purpose of the consultancy company is merely to provide an “objective” approval to a reform a manager wanted to perform anyway, and essentially supply that manager with ass-cover (OL: noun) in case the reform fails (“What? It wasn’t me, the consultants said to do this”). I worked in a company like this for almost two years, and for fairness I must state that there were also successful projects where this wasn’t their purpose, or cases in which the recommendations contradicted the opinion of management and higher-ups in the consultancy company insisted on professional integrity, but there are many projects which are nothing but part of the ass-cover phenomena. It’s just very convenient to pass the buck to some external “expert”, blame them in case misfortune occurs, and take credit for hiring them in case fortune occurs. For the same reason politicians, especially in Israel, start committees instead of making decisions. The committees seat a variety of bureaucrats which are easy to blame in case some reform or another fails, and often enough the finger of blame is pointed at the bureaucrats rather than the politicians that appointed them.&lt;/p&gt;
+&lt;p&gt;There is variance in the depth of ass-cover between organizations, and it might be worth asking what the source of this variance is - can the phenomenon be reduced?&lt;/p&gt;
+&lt;p&gt;In my opinion, the answer to this question lies in the “concept of failure” among the deciding ranks - in the case of commanders or managers, it is those above them in the hierarchy, and in the case of politicians it’s us, the public. In the military, as I wrote, the concept of failure references “command responsibility”. If some base sentry does something stupid, the base commander is also responsible for the results. Furthermore, there aren’t too many second chances in the military, and one sufficiently-severe mistake can end with dismissal. There is, of course, a good reason for this concept of failure, and it certainly has positive implications, but the ass-cover culture is the negative side of the matter. In other organizations where a manager is expected to be responsible for every little detail, and every manager that makes a mistake is dismissed without a second thought, ass-covering will flourish. Managers will spend more time preventing future blame of themselves, and less time managing the field they’re responsible for. For politicians as well, public and media criticism tends to be populistic, which supports ass-cover culture. Sometimes it seems, mainly with the poorer prime ministers we’ve had, that daily life is dictated by attempts to evade the current media storm and not be decision-making and working towards some policy.&lt;/p&gt;
+&lt;p&gt;Organizations with weaker ass-covering are ones where it’s very obvious who’s responsible for what, it’s relatively easy to measure results and output, and there is an ongoing effort not to judge solely by post-facto results. Sometimes the managers who made mistakes are actually the ones you want to keep employed, as they will be more careful going forward, but few organizations internalize this truth.&lt;/p&gt;
+&lt;p&gt;Ass-covering is a basic incentive deep in the heart of the modern world, and can certainly explain a variety of additional phenomena not stated here that at first glance look like absolute stupidity. When attempting to think about why the world is the way it is, one should not be confused and assign imagined motives to people, different from their real ones. Yes, managers also attempt to form a long-term strategy for their company, and many military commanders also make tough choices in stressful situations and take responsibility, and I honestly believe that deep down, most of our politicians are truly interested to drive forward the ideology they believe in. But at the end of the day we all act according to the incentives the system poses against us, and ass-covering is one hell of an incentive.&lt;/p&gt;
+&lt;h2 id=&quot;appendix-related-terms&quot;&gt;Appendix: Related terms&lt;/h2&gt;
+&lt;p&gt;I highly recommend understanding the related term “Sentry Syndrome” (תסמונת הש“ג), explained in the Wikipedia entry for &lt;a rel=&quot;external&quot; href=&quot;https://en.wikipedia.org/wiki/Night_of_the_Gliders&quot;&gt;Night of the Gliders&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;A related slang term to כסת“ח/Kastach/Asscover is בלת“ם/Baltam. It’s an abbreviation of בלתי מתוכנן, or “unplanned”, but is used as a noun (one Baltam, many Baltamim), representing an unexpected event that throws a wrench in your plans. This is often the result of poor planning, possibly as a result of lack of taking responsibility due to ass-cover. The presence of these within blameful culture also necessitates additional ass-covering, altogether creating the בלת“ם-כסת“ח cycle.&lt;/p&gt;
+&lt;section class=&quot;footnotes&quot;&gt;
+&lt;ol class=&quot;footnotes-list&quot;&gt;
+&lt;li id=&quot;fn-talmud&quot;&gt;
+&lt;p&gt;OL: This is a Talmud reference. Originally: “Ten measures of beauty descended to the world, nine were taken by Jerusalem.” &lt;a href=&quot;https://lutzky.net/posts/asscover/#fr-talmud-1&quot;&gt;↩&lt;/a&gt;&lt;/p&gt;
+&lt;/li&gt;
+&lt;li id=&quot;fn-lcdr&quot;&gt;
+&lt;p&gt;OL: Lieutenant Commander, the 4th rank of officers in naval terminology. &lt;a href=&quot;https://lutzky.net/posts/asscover/#fr-lcdr-1&quot;&gt;↩&lt;/a&gt;&lt;/p&gt;
+&lt;/li&gt;
+&lt;li id=&quot;fn-comic-sans&quot;&gt;
+&lt;p&gt;OL: For those familiar with the font, the signature was originally in Guttman Yad Brush; the signature is represented in Comic Sans, an appropriate approximation. &lt;a href=&quot;https://lutzky.net/posts/asscover/#fr-comic-sans-1&quot;&gt;↩&lt;/a&gt;&lt;/p&gt;
+&lt;/li&gt;
+&lt;/ol&gt;
+&lt;/section&gt;
+</description>
+      </item>
+      <item>
+          <title>The Matzliah method</title>
+          <pubDate>Mon, 23 Oct 2017 00:00:00 +0000</pubDate>
+          <author>Ohad Lutzky</author>
+          <link>https://lutzky.net/posts/matzliah/</link>
+          <guid>https://lutzky.net/posts/matzliah/</guid>
+          <description xml:base="https://lutzky.net/posts/matzliah/">&lt;!-- markdownlint-disable MD013 --&gt;
+&lt;p&gt;My native language, Hebrew, has a useful term - the “Matzliah” method. It’s documented in a &lt;a rel=&quot;external&quot; href=&quot;https://he.wikipedia.org/wiki/%D7%A9%D7%99%D7%98%D7%AA_%D7%9E%D7%A6%D7%9C%D7%99%D7%97&quot;&gt;hebrew wikipedia entry&lt;/a&gt;, but my &lt;a rel=&quot;external&quot; href=&quot;https://en.wikipedia.org/wiki/Draft:Matzliah_Method&quot;&gt;translation&lt;/a&gt; can’t make it past the draft stage. I’ll add my translation here for posterity:&lt;/p&gt;
+&lt;p&gt;The “Matzliah” (Hebrew: מַצְלִיחַ) method is a common phrase in Hebrew slang, translating roughly as “Works”, which describes exploitation of other people’s lack of attention, and capitalization on their account. Its name is based on a joke, which tells of a restaurant customer, who discovers a charge for an item called “Matzliah”, which they don’t remember ordering. To the question of what dish this is, the waiter responds: “If the customer pays, it works (matzliah)”.&lt;/p&gt;
+&lt;p&gt;In its most common and most negative description, the method exists between two parties who have a business or other relationship. It is based on premeditated and hidden dishonesty, and includes an attempt of one side to perform an action that affects the other. The effect of the action depends on the second party and their ability to detect the attempt. With detection, the first party withdraws the action.&lt;/p&gt;
+&lt;p&gt;The Israeli law of consumer protection determines in section 13D1 (A) that if a customer was overcharged in an ongoing deal beyond the amount the business-owner is allowed to charge according to the details of their agreement, the business-owner will return the excess with interest and indexation, in 4 business days. Furthermore, the businessman will compensate the consumer at 16 &lt;a rel=&quot;external&quot; href=&quot;https://en.wikipedia.org/wiki/Israeli_new_shekel&quot;&gt;Israeli new shekel&lt;/a&gt; for their expenses.&lt;/p&gt;
+&lt;h3 id=&quot;usage-of-the-method&quot;&gt;Usage of the method&lt;/h3&gt;
+&lt;p&gt;This method is most prevalent in the financial field, for example: A commercial company increases its service charge without notifying the customer; this is done under the assumption that the customer, who is used to get their monthly charge, will not notice the change. If the assumption turns out to be true, it “works”; if the customer notices and appeals the charge - it “doesn’t work”, and the company will correct the charge, with barely any damage (e.g. public relations damage).&lt;/p&gt;
+&lt;p&gt;The constant rule of this method, from which it gets is name, is “if it works - it works; if it doesn’t work - it doesn’t work”; in other words, there’s a chance the attempt will succeed, and conversely, little to no damage will happen if it won’t, so there’s nothing to lose and it’s worth trying.&lt;/p&gt;
+&lt;p&gt;The Matzliah method occurs in other fields as well:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;A business-owner that doesn’t pay their employees the full wage and benefits they deserve&lt;/li&gt;
+&lt;li&gt;Litigation intended to intimidate into settlement, such as &lt;a rel=&quot;external&quot; href=&quot;https://en.wikipedia.org/wiki/Vexatious_litigation&quot;&gt;vexatious litigation&lt;/a&gt;.&lt;/li&gt;
+&lt;li&gt;A business-owner deducts taxes for expenses, when they are unsure if the expenses are deductible or not. If the IRS does not review this business, it works. If a review occurs, they will remove the deduction.&lt;/li&gt;
+&lt;li&gt;A failing politician is called to resign, but does not hurry to do so, assuming that the public is otherwise occupied. If the public notices, the politician can always resign.&lt;/li&gt;
+&lt;li&gt;An insurance company dismisses a claimant’s demand for payment with various claims, such as contradicting with the terms of the policy. If the claimant does not respond nor refer to the courts, the insurance company profits (due to non-payment). If the claimant does refer to the courts, the insurance company will offer to settle for a partial sum, hoping that the claimant, due to pressure and interest in shortening legal proceedings, will agree to it. The insurance company will, at most, pay part of the policy’s sum. (See &lt;a rel=&quot;external&quot; href=&quot;https://en.wikipedia.org/wiki/Insurance_bad_faith&quot;&gt;Insurance bad faith&lt;/a&gt;).&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;In &lt;a rel=&quot;external&quot; href=&quot;https://en.wikipedia.org/wiki/The_Rainmaker_(novel)&quot;&gt;The Rainmaker&lt;/a&gt;, a young lawyer called Rudy Baylor deals with an insurance company operating with the Mazliah method: it would initially deny every insurance claim submitted, and only pay claimants that continued to fight for their rights.&lt;/p&gt;
+&lt;p&gt;A softer version of the Mazliah version is “at least we tried”, or “can’t blame us for trying”. In this version, an attempt is made to gain an advantage, but not necessarily with fair means. For example, haggling by presenting unreasonably extreme opening positions.&lt;/p&gt;
+&lt;h3 id=&quot;see-also&quot;&gt;See also&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a rel=&quot;external&quot; href=&quot;https://en.wikipedia.org/wiki/Patent_troll&quot;&gt;Patent troll&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&quot;external-links&quot;&gt;External links&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a rel=&quot;external&quot; href=&quot;https://web.archive.org/web/20070718145756/http://info1.court.gov.il/Prod03/ManamHTML4.nsf/1967929CB7F5A08F42257313002D8085/$FILE/051B24553DBC6EA642257312005575A6.html?OpenElement&quot;&gt;A verdict denouncing the “Matzliah” method&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a rel=&quot;external&quot; href=&quot;http://www.israelbar.org.il/article_inner.asp?pgId=28795&amp;amp;catId=287&quot;&gt;Insurance companies and the “Matzliah” method&lt;/a&gt;, at the Israeli bar association.&lt;/li&gt;
+&lt;/ul&gt;
+</description>
+      </item>
+      <item>
+          <title>Social network spoiler prevention</title>
+          <pubDate>Sat, 26 Apr 2014 00:00:00 +0000</pubDate>
+          <author>Ohad Lutzky</author>
+          <link>https://lutzky.net/posts/social-network-spoiler-prevention/</link>
+          <guid>https://lutzky.net/posts/social-network-spoiler-prevention/</guid>
+          <description xml:base="https://lutzky.net/posts/social-network-spoiler-prevention/">&lt;!-- markdownlint-disable MD013 --&gt;
+&lt;p&gt;There is a well-known problem on today’s social network platforms - spoilers. Anyone watching a show and failing to immediately catch up to the latest episode will see a lot of posts on their feed dancing around the spoiler, and finally revealing it completely. This makes sense - people like to talk about their favorite shows, and social networks are a great place to do it.&lt;/p&gt;
+&lt;p&gt;What I’d like to suggest is a mechanism for mitigating the spoiler problem. This mechanism is optimized for Facebook, but could easily be applied to Google+, Twitter et cetera.&lt;/p&gt;
+&lt;p&gt;The short version:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Mark potential spoilers, keeping track of what exactly they might be spoiling
+&lt;ul&gt;
+&lt;li&gt;Allow voluntary marking by the original poster&lt;/li&gt;
+&lt;li&gt;Allow reporting of spoilers, similarly to spam reports&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;Collapse spoiler materials, showing what is being spoiled&lt;/li&gt;
+&lt;li&gt;Allow users to view spoilers
+&lt;ul&gt;
+&lt;li&gt;When they do this, optionally “learn” that these spoilers can now safely be shown.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;For an example, consider the following scenario: I’m watching the fantastic show Game of Scones, and in the latest episode - season 4, episode 3 - Lord Muffin has been surprisingly murdered. I might want to post the following status:&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;OMG can’t believe Lord Muffin was murdered no waayyyyyy&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;Now, one of the following happens:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Before posting, I check a box saying “this status contains spoilers”, clearly indicating Game of Scones S04E03.&lt;/li&gt;
+&lt;li&gt;I post without checking the box, ticking off my spoiler-sensitive friends. Several unfriend me, but a few of them hit the “Spoiler alert” button adjacent to the post.&lt;/li&gt;
+&lt;li&gt;Bonus points: The social network platform automatically recognizes the spoiler and asks me to mark it.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Once the post was marked, it looks like this:&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;&lt;em&gt;Spoiler to Game of Scones S04E03 hidden.&lt;/em&gt; &lt;strong&gt;Click to unhide&lt;/strong&gt;&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;Clicking the “click to unhide” link should, naturally, show the status as it was originally posted. However, the social network can be smarter about this, and remember that as of now - spoilers to S04E03 are OK, and shouldn’t be hidden from the user. A few notes about this:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;This shouldn’t be done automatically, and a confirmation should be shown - at least at first (“Should spoilers for this episode still be hidden? &lt;em&gt;Show Spoilers&lt;/em&gt;/&lt;em&gt;Keep hiding spoilers&lt;/em&gt;”)&lt;/li&gt;
+&lt;li&gt;Posts containing spoilers should have a small visual indicator of them being as such. This is a good hint for what other people are seeing, and assists helpful users in marking spoilers.&lt;/li&gt;
+&lt;li&gt;It would be useful to allow &lt;em&gt;searching&lt;/em&gt; for spoilers - for example, if I just saw the episode and want to see what people are saying about it.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Finally, this is a neat signal that can be used by whatever social network implements it - imagine, a percentage graph of “how many people have already watched the latest episode”. Seeing as many people Tivo or torrent episodes, that kind of data has got to be worth some money to someone.&lt;/p&gt;
+&lt;p&gt;Note that there are existing spoiler prevention mechanisms implemented as browser extensions, and what I’m suggesting is more complex and requires integration into the social network itself. This is important anyway, as you want the social network to work the same on any device or browser. Unfortunately, this also means that I am currently powerless to implement it. So if you think this is a good idea and know someone relevant, pass it along!&lt;/p&gt;
+</description>
+      </item>
+      <item>
           <title>Reading, writing and vacations</title>
           <pubDate>Wed, 27 Mar 2013 18:35:01 +0000</pubDate>
           <author>Ohad Lutzky</author>

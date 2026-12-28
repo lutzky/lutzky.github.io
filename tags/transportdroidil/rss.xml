@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss xmlns:atom="http://www.w3.org/2005/Atom" version="2.0">
     <channel>
-      <title>Shallow and Pedantic - TransportDroidIL</title>
+      <title>Shallow and Pedantic - transportdroidil</title>
       <link>https://lutzky.net</link>
       <description>A person/tech/code blog of a coder/techie/person. Like calculus in a kiddie pool, the author of this blog is known to be quite shallow and pedantic.</description>
       <generator>Zola</generator>
