@@ -1,0 +1,433 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+    <title>Shallow and Pedantic - security</title>
+    <subtitle>A person/tech/code blog of a coder/techie/person. Like calculus in a kiddie pool, the author of this blog is known to be quite shallow and pedantic.</subtitle>
+    <link rel="self" type="application/atom+xml" href="https://lutzky.net/pr-preview/pr-6/tags/security/atom.xml"/>
+    <link rel="alternate" type="text/html" href="https://lutzky.net/pr-preview/pr-6/"/>
+    <generator uri="https://www.getzola.org/">Zola</generator>
+    <updated>2026-02-12T00:00:00+00:00</updated>
+    <id>https://lutzky.net/pr-preview/pr-6/tags/security/atom.xml</id>
+    <entry xml:lang="en">
+        <title>Clevis &amp; Tang on Proxmox</title>
+        <published>2026-02-12T00:00:00+00:00</published>
+        <updated>2026-02-12T00:00:00+00:00</updated>
+        
+        <author>
+          <name>Ohad Lutzky</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://lutzky.net/pr-preview/pr-6/posts/clevis-tang-proxmox/"/>
+        <id>https://lutzky.net/pr-preview/pr-6/posts/clevis-tang-proxmox/</id>
+        
+        <content type="html" xml:base="https://lutzky.net/pr-preview/pr-6/posts/clevis-tang-proxmox/">&lt;!-- markdownlint-disable MD052 --&gt;
+&lt;!-- cSpell: word Shamir LUKS Technion homelab oneshot --&gt;
+&lt;p&gt;I run a few small home servers, some of which contain sensitive personal
+backups. I want to protect against the &quot;physical server burglary&quot; threat
+vector, but also want to avoid entering passwords as much as I can. In &lt;a href=&quot;https://lutzky.net/pr-preview/pr-6/posts/preload-key/&quot;&gt;a
+previous post&lt;/a&gt;, I set up an &quot;enter password before rebooting&quot;
+mechanism, that works reasonably well if you &lt;em&gt;know in advance&lt;/em&gt; you&#39;re going to
+reboot. I&#39;ve since refined my approach, and am happier with the solution.&lt;/p&gt;
+&lt;p&gt;The main idea is using &lt;a rel=&quot;external&quot; href=&quot;https://github.com/latchset/clevis&quot;&gt;clevis and tang&lt;/a&gt;.
+This is a system that allows a variety of encryption systems (including
+whole-disk LUKS encryption) to decrypt themselves using a network host running a
+&quot;tang&quot; server. This server doesn&#39;t actually hold the full keys - instead, &lt;em&gt;Superb
+&lt;a rel=&quot;external&quot; href=&quot;https://en.wikipedia.org/wiki/Adi_Shamir&quot;&gt;Shamir&lt;/a&gt; Shenanigans&lt;/em&gt; are used to share
+the secret between the client and server, so both need to be available for
+decryption.&lt;/p&gt;
+&lt;blockquote class=&quot;markdown-alert-note&quot;&gt;
+&lt;p&gt;&lt;strong&gt;Fun note&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;When I was an undergrad in the Technion IIT, circa 2005, Prof. Shamir came by
+for a colloquium about using the CPU cache to obtain keys from other processes
+running on the machine; he was probably outlining his paper &lt;a rel=&quot;external&quot; href=&quot;https://eprint.iacr.org/2005/271.pdf&quot;&gt;Cache Attacks and
+Countermeasures: the Case of AES&lt;/a&gt;.
+Because this was for an undergrad audience, he gave a quick introduction about
+how CPU caches work; the entire talk was easy-to-follow and super-engaging.
+Later that day, we had an ordinary &quot;computer architecture&quot; class, where the
+professor struggled to explain, in two hours, how a CPU cache works - to a
+lower level of detail than Shamir&#39;s talk, and much less clearly. This is not a
+dig at the second professor - Shamir is just that good.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;I run my various homelab servers as VMs on a &lt;a rel=&quot;external&quot; href=&quot;https://www.proxmox.com&quot;&gt;proxmox&lt;/a&gt; host. Specifically, I
+run:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Several non-encrypted machines, so any outage in the decryption system doesn&#39;t
+affect their reliability&lt;/li&gt;
+&lt;li&gt;A tang host, whole-disk encrypted with LUKS, which requires a passkey on boot&lt;/li&gt;
+&lt;li&gt;One or more &quot;ordinary&quot; encrypted machines (also whole-disk encrypted with
+LUKS), which, on boot, look for the tang host for decryption&lt;sup class=&quot;footnote-reference&quot; id=&quot;fr-also-passkey-1&quot;&gt;&lt;a href=&quot;https://lutzky.net/pr-preview/pr-6/posts/clevis-tang-proxmox/#fn-also-passkey&quot;&gt;[1]&lt;/a&gt;&lt;/sup&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;This system is quite effective:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;If anyone steals my machine, even though it includes the tang server, it&#39;d
+still be useless to them - they wouldn&#39;t be able to boot it.&lt;/li&gt;
+&lt;li&gt;If I reboot any VM, including the &quot;ordinary&quot; encrypted machines, no password
+is required.&lt;/li&gt;
+&lt;li&gt;A password &lt;em&gt;is&lt;/em&gt; required for rebooting the tang host - but since that&#39;s &lt;em&gt;all&lt;/em&gt;
+it runs, it&#39;s very rare I need to reboot it. Thanks to &lt;a rel=&quot;external&quot; href=&quot;https://ubuntu.com/security/livepatch&quot;&gt;LivePatch&lt;/a&gt;, it even
+gets kernel updates without rebooting.&lt;/li&gt;
+&lt;li&gt;If I need to reboot the entire proxmox host, all non-encrypted machines will
+still work immediately. Because proxmox itself is accessible (with my
+password), I can remote in and input the passphrase for the tang host.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;blockquote class=&quot;markdown-alert-important&quot;&gt;
+&lt;p&gt;Although you can use the proxmox mobile app to input the password on the tang
+host, it (at the time of writing) seems to handle the &quot;shift&quot; key incorrectly;
+I just use a (longer) passphrase which doesn&#39;t require that key (i.e. mostly
+lowercase letters, dashes, numbers).&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;Clevis and tang can also be used outside of LUKS. I&#39;ve cobbled together some ZFS
+support, which I run on my NAS. First, I create my half-key local file:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-l-code z-d-code&quot; &gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt;$&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; read&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; -&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;s&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt; |&lt;/span&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt; clevis&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; encrypt&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; tang&lt;/span&gt;&lt;span class=&quot;z-l-15 z-d-16&quot;&gt; \&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;    &amp;#39;&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;{&amp;quot;url&amp;quot;:&amp;quot;http://tang-server.localdomain&amp;quot;}&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;&amp;#39;&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; -&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;y&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt; &amp;gt;&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; zfs_key.jwe&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt;$&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; sudo&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; install&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; -&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;o&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; root&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; -&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;m&lt;/span&gt;&lt;span class=&quot;z-l-16 z-d-15&quot;&gt; 600&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; zfs_key.jwe&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; /etc/zfs_key.jwe&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt; &amp;amp;&amp;amp;&lt;/span&gt;&lt;span class=&quot;z-l-15 z-d-16&quot;&gt; \&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt;    rm&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; zfs_key.jwe&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Then I create this systemd unit to load that key:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-l-code z-d-code&quot; &gt;&lt;code data-lang=&quot;systemd&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;[Unit]&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;Description&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;=&lt;/span&gt;&lt;span&gt;Load ZFS encryption keys&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;DefaultDependencies&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;=&lt;/span&gt;&lt;span class=&quot;z-l-10 z-d-10&quot;&gt;no&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;After&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;=&lt;/span&gt;&lt;span&gt;network-online.target zfs-import.target&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;Wants&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;=&lt;/span&gt;&lt;span&gt;network-online.target zfs-import.target&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;Before&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;=&lt;/span&gt;&lt;span&gt;docker.service&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;[Service]&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;Type&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;=&lt;/span&gt;&lt;span class=&quot;z-l-10 z-d-10&quot;&gt;oneshot&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;RemainAfterExit&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;=&lt;/span&gt;&lt;span class=&quot;z-l-10 z-d-10&quot;&gt;yes&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-8 z-l-i z-d-5 z-d-i&quot;&gt;# God knows why it takes multiple attempts, but it does&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;ExecStart&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;=&lt;/span&gt;&lt;span&gt;/bin/sh -c &lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;for i in $(seq 1 30); do &lt;/span&gt;&lt;span class=&quot;z-l-15 z-d-16&quot;&gt;\&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;    cat /etc/zfs_key.jwe | clevis decrypt | zfs load-key -a &amp;amp;&amp;amp; exit 0; &lt;/span&gt;&lt;span class=&quot;z-l-15 z-d-16&quot;&gt;\&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;    sleep 1; done; exit 1&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-8 z-l-i z-d-5 z-d-i&quot;&gt;# We can&amp;#39;t have Before=zfs-mount.service, as that creates a loop.&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-8 z-l-i z-d-5 z-d-i&quot;&gt;# Instead, let&amp;#39;s do more mounting here.&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;ExecStart&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;=&lt;/span&gt;&lt;span&gt;zfs mount -a -v -l&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;[Install]&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;WantedBy&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;=&lt;/span&gt;&lt;span&gt;zfs-mount.service&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;With zfs as well, I can still manually input the key if necessary; I keep my
+keys in &lt;a rel=&quot;external&quot; href=&quot;https://github.com/dani-garcia/vaultwarden&quot;&gt;VaultWarden&lt;/a&gt; as well, meaning they&#39;re backed up on multiple
+devices.&lt;/p&gt;
+&lt;p&gt;Overall, this seems like a fairly solid tradeoff between security, reliability,
+and convenience. It is significantly more robust than &lt;a href=&quot;https://lutzky.net/pr-preview/pr-6/posts/preload-key/&quot;&gt;my previous
+solution&lt;/a&gt;, and I&#39;m quite happy with it.&lt;/p&gt;
+&lt;section class=&quot;footnotes&quot;&gt;
+&lt;ol class=&quot;footnotes-list&quot;&gt;
+&lt;li id=&quot;fn-also-passkey&quot;&gt;
+&lt;p&gt;Just in case, these can also be decrypted with a passkey &lt;a href=&quot;https://lutzky.net/pr-preview/pr-6/posts/clevis-tang-proxmox/#fr-also-passkey-1&quot;&gt;↩&lt;/a&gt;&lt;/p&gt;
+&lt;/li&gt;
+&lt;/ol&gt;
+&lt;/section&gt;
+</content>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>Preloading disk encryption keys</title>
+        <published>2022-01-26T21:30:22+00:00</published>
+        <updated>2022-01-26T21:30:22+00:00</updated>
+        
+        <author>
+          <name>Ohad Lutzky</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://lutzky.net/pr-preview/pr-6/posts/preload-key/"/>
+        <id>https://lutzky.net/pr-preview/pr-6/posts/preload-key/</id>
+        
+        <content type="html" xml:base="https://lutzky.net/pr-preview/pr-6/posts/preload-key/">&lt;!-- markdownlint-disable MD013 --&gt;
+&lt;p&gt;I run a small home server, which - among other things - has backups of data from cloud providers, in case I lose access to them; this data is sensitive and should therefore be encrypted. However, disk encryption requires a secret, and there are - generally speaking - four ways to go about that:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Store the key on the same server as the encrypted disk&lt;/li&gt;
+&lt;li&gt;Store the key on detachable media, attached to the same server as the encrypted disk&lt;/li&gt;
+&lt;li&gt;Store the key on a different server&lt;/li&gt;
+&lt;li&gt;Store the key in your brain (this is known as a &quot;passphrase&quot; or &quot;password&quot;)&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Using a separate server is a bit more complicated than I&#39;d like to go (and is not always supported, e.g. in the free version of TrueNAS Core), and storing the key on the same server won&#39;t protect me in case the server is stolen. For my usecase, it&#39;s an easily burgler-accessible NUC. Detchable media will have to remain attached, as I want to be able to reboot remotely (I&#39;ve heard some interesting suggestions, e.g. &quot;store the key in a USB key glued to your desk so the burgler will probably just disconnect it from the server&quot;). The last option is the simplest and most convenient, except when rebooting.&lt;/p&gt;
+&lt;p&gt;When rebooting an encrypted system that uses a passphrase, you essentially have to do the following:&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;Learn that a reboot is required (about once every 12 days on my server, for a kernel security update)&lt;/li&gt;
+&lt;li&gt;Connect to the server to reboot it&lt;/li&gt;
+&lt;li&gt;Wait for it to reboot&lt;/li&gt;
+&lt;li&gt;Connect to the server again to input the passphrases&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;I always hate actions with a &quot;wait&quot; part to them, so I figured - wouldn&#39;t it be nice to input the passphrases as part of the reboot process? That way I essentially shave off steps 3 and 4. The idea is to allow &lt;em&gt;just the next boot&lt;/em&gt; to load the encrypted bits without entering any passwords, authorized by, well, someone who knows the relevant passwords. Hopefully burglars aren&#39;t sophisticated enough to target my machine on kernel patch days.&lt;/p&gt;
+&lt;p&gt;My particular system uses ZFS-on-linux with a couple of encrypted filesystems, and the following is an implementation using systemd and Go. I do think the idea is useful enough for other passphrase-encrypted systems (e.g. LUKS).&lt;/p&gt;
+&lt;p&gt;The overall design is:&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;Before rebooting, you run the go binary on the server as root. It will:
+&lt;ol&gt;
+&lt;li&gt;Figure out which ZFS filesystems currently have a loaded key&lt;/li&gt;
+&lt;li&gt;Ask for the password for those (and check that it&#39;s correct)&lt;/li&gt;
+&lt;li&gt;Create &lt;code&gt;/zfs-reboot-passphrase.sh&lt;/code&gt; with the passphrases embedded
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;shellescape&lt;/code&gt; turns out to be useful, as &lt;code&gt;fmt.Sprintf(&quot;%q&quot;, password)&lt;/code&gt; insists on using double quotes, which doesn&#39;t prevent bash from interpreting strings.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ol&gt;
+&lt;/li&gt;
+&lt;li&gt;On boot, the &lt;code&gt;zfs-reboot-passphrase&lt;/code&gt; systemd service will check if &lt;code&gt;/zfs-reboot-passphrase.sh&lt;/code&gt; exists and run it. It will:
+&lt;ol&gt;
+&lt;li&gt;Load the embedded passphrases and mount the relevant filesystems&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;shred -u&lt;/code&gt; itself - rewrite itself with random data to prevent undeletion, and then delete itself.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;The specific implementation isn&#39;t super-clean nor important, but I&#39;m attaching it as-is (buyer beware) for completeness. Hopefully it serves as inspiration for something useful.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;&lt;code&gt;/lib/systemd/system/zfs-reboot-passphrase.service&lt;/code&gt;:&lt;/strong&gt;&lt;/p&gt;
+&lt;pre class=&quot;giallo z-l-code z-d-code&quot; &gt;&lt;code data-lang=&quot;ini&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;[&lt;/span&gt;&lt;span class=&quot;z-l-13 z-d-12&quot;&gt;Unit&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;]&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;Description&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;=&lt;/span&gt;&lt;span&gt;Mount remaining ZFS filesystems with passphrase&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;After&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;=&lt;/span&gt;&lt;span&gt;zfs.service&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;ConditionPathExists&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;=&lt;/span&gt;&lt;span&gt;/zfs-reboot-passphrase.sh&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;[&lt;/span&gt;&lt;span class=&quot;z-l-13 z-d-12&quot;&gt;Service&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;]&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;Type&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;=&lt;/span&gt;&lt;span&gt;oneshot&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;ExecStart&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;=&lt;/span&gt;&lt;span&gt;/zfs-reboot-passphrase.sh&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;[&lt;/span&gt;&lt;span class=&quot;z-l-13 z-d-12&quot;&gt;Install&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;]&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;WantedBy&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;=&lt;/span&gt;&lt;span&gt;multi-user.target&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;&lt;strong&gt;&lt;code&gt;load_keys.tmpl&lt;/code&gt;:&lt;/strong&gt;&lt;/p&gt;
+&lt;pre class=&quot;giallo z-l-code z-d-code&quot; &gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-15 z-l-i z-d-16 z-d-i&quot;&gt;#!&lt;/span&gt;&lt;span class=&quot;z-l-15 z-l-i z-d-16 z-d-i&quot;&gt;/bin/bash&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;{&lt;/span&gt;&lt;span&gt;{ range $path, $password := .}}&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-10 z-l-i z-d-10 z-d-i&quot;&gt;echo&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; {{&lt;/span&gt;&lt;span&gt; $&lt;/span&gt;&lt;span&gt;password&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; }}&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt; |&lt;/span&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt; zfs&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; load-key&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; {{&lt;/span&gt;&lt;span&gt; $&lt;/span&gt;&lt;span&gt;path&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; }}&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;{&lt;/span&gt;&lt;span&gt;{ end }}&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;{&lt;/span&gt;&lt;span&gt;{ range $path, $password := . }}&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt;zfs&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; mount&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; {{&lt;/span&gt;&lt;span&gt; $&lt;/span&gt;&lt;span&gt;path&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; }}&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;{&lt;/span&gt;&lt;span&gt;{ end }}&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-10 z-l-i z-d-10 z-d-i&quot;&gt;exec&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; shred&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; -&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;u&lt;/span&gt;&lt;span class=&quot;z-l-14 z-l-i z-d-11 z-d-i&quot;&gt; $&lt;/span&gt;&lt;span class=&quot;z-l-14 z-l-i z-d-11 z-d-i&quot;&gt;0&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;&lt;strong&gt;&lt;code&gt;main.go&lt;/code&gt;:&lt;/strong&gt;&lt;/p&gt;
+&lt;pre class=&quot;giallo z-l-code z-d-code&quot; &gt;&lt;code data-lang=&quot;go&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt;package&lt;/span&gt;&lt;span class=&quot;z-l-13 z-l-i z-d-12 z-d-i&quot;&gt; main&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt;import&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt; (&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;  &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;embed&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;  &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;flag&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;  &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;fmt&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;  &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;io&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;  &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;os&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;  &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;os/exec&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;  &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;os/user&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;  &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;strings&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;  &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;text/template&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;  &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;golang.org/x/term&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;  &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;gopkg.in/alessio/shellescape.v1&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;)&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt;var&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt; (&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-8 z-l-i z-d-5 z-d-i&quot;&gt;  //&lt;/span&gt;&lt;span class=&quot;z-l-8 z-l-i z-d-5 z-d-i&quot;&gt;go:embed *.tmpl&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  templatesFS&lt;/span&gt;&lt;span class=&quot;z-l-13 z-l-i z-d-12 z-d-i&quot;&gt; embed&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;z-l-13 z-l-i z-d-12 z-d-i&quot;&gt;FS&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  templates&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;   =&lt;/span&gt;&lt;span&gt; template&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt;Must&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;(&lt;/span&gt;&lt;span&gt;template&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt;ParseFS&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;(&lt;/span&gt;&lt;span&gt;templatesFS&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;,&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;*.tmpl&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;)&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;)&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  skipPasswordCheck&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt; =&lt;/span&gt;&lt;span&gt; flag&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt;Bool&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;skip_password_check&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;,&lt;/span&gt;&lt;span class=&quot;z-l-16 z-d-15&quot;&gt; false&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;,&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;Do not check entered passwords&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;)&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  outputFile&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;        =&lt;/span&gt;&lt;span&gt; flag&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt;String&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;output_file&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;,&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;/zfs-reboot-passphrase.sh&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;,&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;Write output to this file (blank is stdout)&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;)&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;)&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt;func&lt;/span&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt; main&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;)&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt; {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  flag&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt;Parse&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;)&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt;  mustBeRoot&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;)&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  fileSystems&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;,&lt;/span&gt;&lt;span&gt; err&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt; :=&lt;/span&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt; fileSystemsWithKeyStatus&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;)&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt;  if&lt;/span&gt;&lt;span&gt; err&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt; !=&lt;/span&gt;&lt;span class=&quot;z-l-10 z-d-10&quot;&gt; nil&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt; {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt;    panic&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;(&lt;/span&gt;&lt;span&gt;err&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;)&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;  }&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  templateData&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt; :=&lt;/span&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt; map&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;[&lt;/span&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt;string&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;]&lt;/span&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt;string&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;{&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;}&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt;  for&lt;/span&gt;&lt;span&gt; _&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;,&lt;/span&gt;&lt;span&gt; fs&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt; :=&lt;/span&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt; range&lt;/span&gt;&lt;span&gt; fileSystems&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt; {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt;    if&lt;/span&gt;&lt;span&gt; password&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt; :=&lt;/span&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt; getPassword&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;(&lt;/span&gt;&lt;span&gt;fs&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;)&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;;&lt;/span&gt;&lt;span&gt; password&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt; !=&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt; {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;      templateData&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;[&lt;/span&gt;&lt;span&gt;fs&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;]&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt; =&lt;/span&gt;&lt;span&gt; shellescape&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt;Quote&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;(&lt;/span&gt;&lt;span&gt;password&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;)&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;    }&lt;/span&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt; else&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt; {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;      fmt&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt;Fprintln&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;(&lt;/span&gt;&lt;span&gt;os&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;.&lt;/span&gt;&lt;span&gt;Stderr&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;,&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;Skipping&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;,&lt;/span&gt;&lt;span&gt; fs&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;)&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;    }&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;  }&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt;  var&lt;/span&gt;&lt;span&gt; out&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt; =&lt;/span&gt;&lt;span&gt; os&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;.&lt;/span&gt;&lt;span&gt;Stdout&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt;  if&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt; *&lt;/span&gt;&lt;span&gt;outputFile&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt; !=&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt; {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt;    var&lt;/span&gt;&lt;span&gt; err&lt;/span&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt; error&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    out&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;,&lt;/span&gt;&lt;span&gt; err&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt; =&lt;/span&gt;&lt;span&gt; os&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt;OpenFile&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;*&lt;/span&gt;&lt;span&gt;outputFile&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;,&lt;/span&gt;&lt;span&gt; os&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;.&lt;/span&gt;&lt;span&gt;O_RDWR&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;|&lt;/span&gt;&lt;span&gt;os&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;.&lt;/span&gt;&lt;span&gt;O_CREATE&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;|&lt;/span&gt;&lt;span&gt;os&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;.&lt;/span&gt;&lt;span&gt;O_TRUNC&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;,&lt;/span&gt;&lt;span class=&quot;z-l-16 z-d-15&quot;&gt; 0700&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;)&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt;    if&lt;/span&gt;&lt;span&gt; err&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt; !=&lt;/span&gt;&lt;span class=&quot;z-l-10 z-d-10&quot;&gt; nil&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt; {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt;      panic&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;Can&amp;#39;t write to &lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt; +&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt; *&lt;/span&gt;&lt;span&gt;outputFile&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt; +&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;: &lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt; +&lt;/span&gt;&lt;span&gt; err&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt;Error&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;)&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;)&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;    }&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;  }&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  templates&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt;Execute&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;(&lt;/span&gt;&lt;span&gt;out&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;,&lt;/span&gt;&lt;span&gt; templateData&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;)&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt;  if&lt;/span&gt;&lt;span&gt; out&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt; !=&lt;/span&gt;&lt;span&gt; os&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;.&lt;/span&gt;&lt;span&gt;Stdout&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt; {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    fmt&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt;Fprintln&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;(&lt;/span&gt;&lt;span&gt;os&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;.&lt;/span&gt;&lt;span&gt;Stderr&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;,&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;Wrote&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;,&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt; *&lt;/span&gt;&lt;span&gt;outputFile&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;)&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;  }&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;}&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt;func&lt;/span&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt; getPassword&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;z-l-14 z-l-i z-d-11 z-d-i&quot;&gt;fs&lt;/span&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt; string&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;)&lt;/span&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt; string&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt; {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt;  for&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt; {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    fmt&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt;Fprintf&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;(&lt;/span&gt;&lt;span&gt;os&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;.&lt;/span&gt;&lt;span&gt;Stderr&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;,&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;Password for &lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;%s&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; (empty to skip): &lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;,&lt;/span&gt;&lt;span&gt; fs&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;)&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    pass&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;,&lt;/span&gt;&lt;span&gt; err&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt; :=&lt;/span&gt;&lt;span&gt; term&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt;ReadPassword&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt;int&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;(&lt;/span&gt;&lt;span&gt;os&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;.&lt;/span&gt;&lt;span&gt;Stdin&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt;Fd&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;)&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;)&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;)&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    fmt&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt;Fprintln&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;(&lt;/span&gt;&lt;span&gt;os&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;.&lt;/span&gt;&lt;span&gt;Stderr&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;)&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt;    if&lt;/span&gt;&lt;span&gt; err&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt; !=&lt;/span&gt;&lt;span class=&quot;z-l-10 z-d-10&quot;&gt; nil&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt; {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt;      continue&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;    }&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt;    if&lt;/span&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt; len&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;(&lt;/span&gt;&lt;span&gt;pass&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;)&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt; ==&lt;/span&gt;&lt;span class=&quot;z-l-16 z-d-15&quot;&gt; 0&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt; {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt;      return&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;    }&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt;    if&lt;/span&gt;&lt;span&gt; err&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt; :=&lt;/span&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt; checkPassword&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;(&lt;/span&gt;&lt;span&gt;fs&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;,&lt;/span&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt; string&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;(&lt;/span&gt;&lt;span&gt;pass&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;)&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;)&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;;&lt;/span&gt;&lt;span&gt; err&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt; !=&lt;/span&gt;&lt;span class=&quot;z-l-10 z-d-10&quot;&gt; nil&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt; {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;      fmt&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt;Fprintf&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;(&lt;/span&gt;&lt;span&gt;os&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;.&lt;/span&gt;&lt;span&gt;Stderr&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;,&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;Password mismatch: &lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;%v&lt;/span&gt;&lt;span class=&quot;z-l-15 z-d-16&quot;&gt;\n&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;,&lt;/span&gt;&lt;span&gt; err&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;)&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt;      continue&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;    }&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt;    return&lt;/span&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt; string&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;(&lt;/span&gt;&lt;span&gt;pass&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;)&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;  }&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;}&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt;func&lt;/span&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt; mustBeRoot&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;)&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt; {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  u&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;,&lt;/span&gt;&lt;span&gt; err&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt; :=&lt;/span&gt;&lt;span&gt; user&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt;Current&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;)&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt;  if&lt;/span&gt;&lt;span&gt; err&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt; !=&lt;/span&gt;&lt;span class=&quot;z-l-10 z-d-10&quot;&gt; nil&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt; {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt;    panic&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;Could not check I&amp;#39;m root&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;)&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;  }&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt;  if&lt;/span&gt;&lt;span&gt; u&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;.&lt;/span&gt;&lt;span&gt;Uid&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt; !=&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;0&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt; {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt;    panic&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;Must run as root&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;)&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;  }&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;}&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt;func&lt;/span&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt; fileSystemsWithKeyStatus&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;)&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt; (&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;[&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;]&lt;/span&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt;string&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;,&lt;/span&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt; error&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;)&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt; {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt;  var&lt;/span&gt;&lt;span&gt; result&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt; [&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;]&lt;/span&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt;string&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  keyStatus&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;,&lt;/span&gt;&lt;span&gt; err&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt; :=&lt;/span&gt;&lt;span&gt; exec&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt;Command&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;zfs&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;,&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;get&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;,&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;-H&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;,&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;-t&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;,&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;filesystem&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;,&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;keystatus&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;)&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt;Output&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;)&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt;  if&lt;/span&gt;&lt;span&gt; err&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt; !=&lt;/span&gt;&lt;span class=&quot;z-l-10 z-d-10&quot;&gt; nil&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt; {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt;    return&lt;/span&gt;&lt;span class=&quot;z-l-10 z-d-10&quot;&gt; nil&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;,&lt;/span&gt;&lt;span&gt; fmt&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt;Errorf&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;failed to check filesystems with keys: &lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;%w&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;,&lt;/span&gt;&lt;span&gt; err&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;)&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;  }&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt;  for&lt;/span&gt;&lt;span&gt; _&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;,&lt;/span&gt;&lt;span&gt; line&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt; :=&lt;/span&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt; range&lt;/span&gt;&lt;span&gt; strings&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt;Split&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt;string&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;(&lt;/span&gt;&lt;span&gt;keyStatus&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;)&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;,&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-15 z-d-16&quot;&gt;\n&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;)&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt; {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    spl&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt; :=&lt;/span&gt;&lt;span&gt; strings&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt;Fields&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt;string&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;(&lt;/span&gt;&lt;span&gt;line&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;)&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;)&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt;    if&lt;/span&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt; len&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;(&lt;/span&gt;&lt;span&gt;spl&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;)&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt; &amp;gt;=&lt;/span&gt;&lt;span class=&quot;z-l-16 z-d-15&quot;&gt; 2&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt; &amp;amp;&amp;amp;&lt;/span&gt;&lt;span&gt; spl&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;[&lt;/span&gt;&lt;span class=&quot;z-l-16 z-d-15&quot;&gt;2&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;]&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt; ==&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;available&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt; {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;      result&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt; =&lt;/span&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt; append&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;(&lt;/span&gt;&lt;span&gt;result&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;,&lt;/span&gt;&lt;span&gt; spl&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;[&lt;/span&gt;&lt;span class=&quot;z-l-16 z-d-15&quot;&gt;0&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;]&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;)&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;    }&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;  }&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt;  return&lt;/span&gt;&lt;span&gt; result&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;,&lt;/span&gt;&lt;span class=&quot;z-l-10 z-d-10&quot;&gt; nil&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;}&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt;func&lt;/span&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt; checkPassword&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;z-l-14 z-l-i z-d-11 z-d-i&quot;&gt;fs&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;,&lt;/span&gt;&lt;span class=&quot;z-l-14 z-l-i z-d-11 z-d-i&quot;&gt; password&lt;/span&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt; string&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;)&lt;/span&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt; error&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt; {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt;  if&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt; *&lt;/span&gt;&lt;span&gt;skipPasswordCheck&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt; {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt;    return&lt;/span&gt;&lt;span class=&quot;z-l-10 z-d-10&quot;&gt; nil&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;  }&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  cmd&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt; :=&lt;/span&gt;&lt;span&gt; exec&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt;Command&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;zfs&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;,&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;load-key&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;,&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;-n&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;,&lt;/span&gt;&lt;span&gt; fs&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;)&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  stdin&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;,&lt;/span&gt;&lt;span&gt; err&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt; :=&lt;/span&gt;&lt;span&gt; cmd&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt;StdinPipe&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;)&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt;  if&lt;/span&gt;&lt;span&gt; err&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt; !=&lt;/span&gt;&lt;span class=&quot;z-l-10 z-d-10&quot;&gt; nil&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt; {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt;    return&lt;/span&gt;&lt;span&gt; fmt&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt;Errorf&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;failed to send password to zfs load-key: &lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;%w&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;,&lt;/span&gt;&lt;span&gt; err&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;)&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;  }&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt;  go&lt;/span&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt; func&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;)&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt; {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt;    defer&lt;/span&gt;&lt;span&gt; stdin&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt;Close&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;)&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    io&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt;WriteString&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;(&lt;/span&gt;&lt;span&gt;stdin&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;,&lt;/span&gt;&lt;span&gt; password&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;)&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;  }&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;)&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt;  if&lt;/span&gt;&lt;span&gt; output&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;,&lt;/span&gt;&lt;span&gt; err&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt; :=&lt;/span&gt;&lt;span&gt; cmd&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt;CombinedOutput&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;)&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;;&lt;/span&gt;&lt;span&gt; err&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt; !=&lt;/span&gt;&lt;span class=&quot;z-l-10 z-d-10&quot;&gt; nil&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt; {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt;    return&lt;/span&gt;&lt;span&gt; fmt&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt;Errorf&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;password verification failed: &lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;%s&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;,&lt;/span&gt;&lt;span&gt; strings&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt;TrimSpace&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt;string&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;(&lt;/span&gt;&lt;span&gt;output&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;)&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;)&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;)&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;  }&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt;  return&lt;/span&gt;&lt;span class=&quot;z-l-10 z-d-10&quot;&gt; nil&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;}&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;</content>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>Security project</title>
+        <published>2008-07-23T16:19:00+00:00</published>
+        <updated>2008-07-23T16:19:00+00:00</updated>
+        
+        <author>
+          <name>Ohad Lutzky</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://lutzky.net/pr-preview/pr-6/posts/security-project/"/>
+        <id>https://lutzky.net/pr-preview/pr-6/posts/security-project/</id>
+        
+        <content type="html" xml:base="https://lutzky.net/pr-preview/pr-6/posts/security-project/">&lt;p&gt;This site gets indexed by the almighty google. &lt;a rel=&quot;external&quot; href=&quot;http://lebmtg.hyperphp.com&quot;&gt;This
+link&lt;/a&gt; is part of a security project I&#39;m doing for
+my CS degree.&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;The was part of project BadSense. See the &lt;a rel=&quot;external&quot; href=&quot;http://webcourse.cs.technion.ac.il/236349/Winter2012-2013/ho/WCFiles/2007-2-google_hacking_report.pdf&quot;&gt;BadSense report&lt;/a&gt;&lt;/p&gt;
+&lt;/blockquote&gt;
+</content>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>Why Vista worries me</title>
+        <published>2007-02-07T18:22:00+00:00</published>
+        <updated>2007-02-07T18:22:00+00:00</updated>
+        
+        <author>
+          <name>Ohad Lutzky</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://lutzky.net/pr-preview/pr-6/posts/why-vista-worries-me/"/>
+        <id>https://lutzky.net/pr-preview/pr-6/posts/why-vista-worries-me/</id>
+        
+        <content type="html" xml:base="https://lutzky.net/pr-preview/pr-6/posts/why-vista-worries-me/">&lt;p&gt;I&#39;ve heard &lt;a rel=&quot;external&quot; href=&quot;http://www.twit.tv/sn77&quot;&gt;the latest Security Now&lt;/a&gt;, regarding the
+debate between Dave Marsh and Peter Guttman on DRM in Windows Vista. While a
+few good points were made, the major one - in my opinion - was not.&lt;/p&gt;
+&lt;p&gt;DRM, in a practical sense, is deeply flawed: The idea is to give you your
+media - say, a WMA piece of music - and a program to play it with - say, Windows
+Media Player - but encrypt the media. Now, naturally, Media Player will need
+the decryption key for the media, and the idea is that Media Player will verify
+that you are allowed to listen to the song, and only then decrypt it - as it is
+played.&lt;/p&gt;
+&lt;p&gt;However, something is clearly wrong here - both the encrypted media and the
+decryption key are sitting locally on your computer. It&#39;s like giving you a
+locked box, as well as a butler (which will live in your house, where you
+presumably have a shotgun) with the key, and telling the butler not to open the
+box for anyone unauthorized. That is, you can open the Windows Media Player
+executable with your favorite hex editor, and dig away for the key. This is, of
+course, very complicated to do - but there are advanced ways of finding these
+keys, and once they&#39;re found - they&#39;re out. That&#39;s why we keep hearing about
+WMA and iTunes&#39; equivalent format being cracked every once in a while, when
+they change it. No matter how sophisticated the DRM, you still get both the
+locked box and the key. They might build bigger butlers, but we can build
+deadlier shotguns. (Sorry for the violent analogy, but DRM kinda does that to
+me ;))&lt;/p&gt;
+&lt;p&gt;So, what can the *AA/Microsoft/Apple/DRM scapegoats inc. do about this? Well,
+they could supposedly have Windows recognize that you are trying to view the
+Windows Media Player executable, and stop you (I&#39;d be surprised if they haven&#39;t
+done this yet). However, currently you can still, for example, run Linux on the
+computer, and use that to view the executable. And if, by some crazy
+coincidence, all variants of Linux stop you from viewing the executable - you
+can pick your favorite, change the source code so it doesn&#39;t, and use that. To
+stop you from running whatever unprotected operating system you want, changes
+to the hardware must be made.&lt;/p&gt;
+&lt;p&gt;This is exactly what worries me about Vista. For the first time, we are seeing
+major effects like HDMI/HDCP, where the operating system interacts with the
+hardware directly to figure out exactly what the user is or isn&#39;t allowed to
+do. Also, Vista boasts the &quot;Trustworthy Computing&quot; project, which is all too
+reminiscent of &quot;Trusted Computing&quot; - a project in which, through integrating
+protection from the bottom of the hardware (with a TPM, Trusted Platform Module
+chip) to the top of the software, the computer verifies that it is only running
+authorized operating systems, which run only authorized programs.&lt;/p&gt;
+&lt;p&gt;Now, the media companies would love this. Say HD-DVD&#39;s been completely cracked,
+and an alternative, open-source, unprotected player has been released. If your
+system is TPM-protected, it simply won&#39;t allow this software to run. Your own
+compiled applications can be forbidden from running as well, seeing as their
+source code just might be the HD-DVD cracking code. Unauthorized operating
+systems would, naturally, not be allowed to run.&lt;/p&gt;
+&lt;p&gt;Now, I&#39;m not explicitly blaming Microsoft for this. Fact of the matter is, the
+protection they&#39;ve built into Vista, although probably (for the reasons I&#39;ve
+mentioned) insufficient, was required by the media companies in order for
+HD-DVD support to be (legally/technically) possible in Vista. Would Microsoft
+go so far as to enable the horror scenario I&#39;ve pictured above? Probably not.
+But I do believe we all need to be aware of the risks, just to be on the safe
+side.&lt;/p&gt;
+</content>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>I know where waldo is</title>
+        <published>2007-02-05T23:08:00+00:00</published>
+        <updated>2007-02-05T23:08:00+00:00</updated>
+        
+        <author>
+          <name>Ohad Lutzky</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://lutzky.net/pr-preview/pr-6/posts/i-know-where-waldo-is/"/>
+        <id>https://lutzky.net/pr-preview/pr-6/posts/i-know-where-waldo-is/</id>
+        
+        <content type="html" xml:base="https://lutzky.net/pr-preview/pr-6/posts/i-know-where-waldo-is/">&lt;p&gt;Well, penny knows. But I have proof she knows...&lt;/p&gt;
+&lt;p&gt;&lt;a rel=&quot;external&quot; href=&quot;http://www.wisdom.weizmann.ac.il/~naor/PUZZLES/waldo.html&quot;&gt;http://www.wisdom.weizmann.ac.il/~naor/PUZZLES/waldo.html&lt;/a&gt;&lt;/p&gt;
+</content>
+        
+    </entry>
+</feed>
