@@ -4,8 +4,7 @@ slug: my-show-downloading-stack
 aliases: ["/2009/09/05/my-show-downloading-stack/"]
 title: My show downloading stack
 taxonomies:
-  tags:
-  - show downloading
+  tags: ["show-downloading"]
 ---
 
 I love watching TV, and hate it. Regular show schedules are horrible,

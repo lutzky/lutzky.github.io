@@ -4,7 +4,7 @@ description: "How to quickly iterate on displays without leaving your desk"
 slug: pixel-perfect-simulated-esphome
 date: 2026-01-12
 taxonomies:
-  tags: ["software", "hardware"]
+  tags: ["software", "hardware", "home-automation"]
 extra:
   subtitle: "How to quickly iterate on displays without leaving your desk"
   featured_image: "hero.png"

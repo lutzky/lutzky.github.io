@@ -5,6 +5,8 @@ aliases: ["/2014/08/13/lessons-learned/"]
 description:  Some lessons learned from my role with the previous company as a DevOps engineer
   and team lead. We discuss tidiness and prioritizing using pre-existing code.
 title: Lessons learned
+taxonomies:
+  tags: ["software"]
 ---
 
 <!-- markdownlint-disable MD013 -->

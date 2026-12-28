@@ -4,9 +4,7 @@ slug: developing-transportdroidil-for-android
 aliases: ["/2011/10/08/developing-transportdroidil-for-android/"]
 title: Developing TransportDroidIL for Android
 taxonomies:
-  tags:
-  - android
-  - TransportDroidIL
+  tags: ["android", "transportdroidil"]
 ---
 
 Here are a few words on developing [TransportDroidIL][tdil_market], a small

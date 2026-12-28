@@ -4,7 +4,7 @@ date: 2025-07-10
 slug: software-parenting-4
 description: "Booby buttons! 😄"
 taxonomies:
-  tags: ["software", "life", "hardware", "newborn-parenting-software"]
+  tags: ["software", "life", "hardware", "newborn-parenting-software", "home-automation"]
 extra:
   subtitle: "Booby buttons! 😄"
   featured_image: "title.webp"

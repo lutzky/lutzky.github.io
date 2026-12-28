@@ -4,7 +4,7 @@ description: "Rust is obvious about championing type safety. The NewType idiom i
 slug: rust-newtype
 date: 2026-12-26
 taxonomies:
-  tags: ["software"]
+  tags: ["software", "rust", "go"]
 extra:
   subtitle: "Why couldn't we just do that in Go and C++?"
   featured_image: "hero.jpg"

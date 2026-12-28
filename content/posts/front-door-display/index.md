@@ -3,7 +3,7 @@ title: "Front Door Display"
 date: 2023-12-29
 slug: front-door-display
 taxonomies:
-  tags: ["hardware"]
+  tags: ["hardware", "home-automation"]
 extra:
   subtitle: ""
   featured_image: "no-case.png"

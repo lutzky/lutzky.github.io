@@ -4,8 +4,7 @@ slug: loving-the-new-totem
 aliases: ["/2009/10/10/loving-the-new-totem/"]
 title: Loving the new Totem
 taxonomies:
-  tags:
-  - show downloading
+  tags: ["show-downloading"]
 ---
 
 Totem is Gnome's built-in media player, and it really annoyed me in previous

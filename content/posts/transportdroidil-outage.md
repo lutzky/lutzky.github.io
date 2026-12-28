@@ -6,7 +6,7 @@ description: (Hebrew) The tale of my now-defunct android app for fetching public
   information.
 title: TransportDroidIL outage
 taxonomies:
-  tags: ["hebrew","software","TransportDroidIL"]
+  tags: ["hebrew", "software", "transportdroidil"]
 ---
 
 <!-- markdownlint-disable MD013 -->

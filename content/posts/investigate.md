@@ -6,9 +6,7 @@ description:  Distinguishing `EPERM` vs `EACCESS` and how that helps
   debug file manipulation scripts.
 title: Weird permission issues with tvnamer
 taxonomies:
-  tags:
-  - software
-  - show downloading
+  tags: ["software", "show-downloading"]
 ---
 
 <!-- markdownlint-disable MD013 -->

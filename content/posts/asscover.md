@@ -4,6 +4,8 @@ slug: asscover
 aliases: ["/2019/07/12/asscover/"]
 description:  On the importance of blameless postmortem culture, demonstrated via its antithesis.
 title: Ass-cover
+taxonomies:
+  tags: ["software", "life"]
 ---
 
 <!-- markdownlint-disable MD013 -->

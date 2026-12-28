@@ -3,7 +3,7 @@ title: "zsnapfree"
 date: 2024-08-23
 slug: zsnapfree
 taxonomies:
-  tags: ["software"]
+  tags: ["software", "rust"]
 extra:
   featured_image: "screenshot.svg"
   asciinema: true

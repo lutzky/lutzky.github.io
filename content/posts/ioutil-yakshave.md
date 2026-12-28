@@ -4,6 +4,8 @@ slug: ioutil-yakshave
 aliases: ["/2018/08/04/ioutil-yakshave/"]
 description:  How I had to fix zimmski/osutil in order to write the Mutation Testing post.
 title: The osutil yakshave
+taxonomies:
+  tags: ["software", "go"]
 ---
 
 <!-- markdownlint-disable MD013 -->

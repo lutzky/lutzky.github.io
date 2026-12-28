@@ -4,7 +4,7 @@ description: "The hot water cylinder is opaque and mysterious. Let's find out ho
 slug: mad-dud
 date: 2026-05-22
 taxonomies:
-  tags: ["software", "hardware"]
+  tags: ["software", "hardware", "home-automation"]
 extra:
   subtitle: "Is there hot water? I don't know, let's build a thing."
   featured_image: "hero.webp"
