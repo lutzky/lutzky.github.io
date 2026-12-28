@@ -1,10 +1,12 @@
 ---
 title: "Front Door Display"
-subtitle: ""
 date: 2023-12-29
 slug: front-door-display
-tags: ["hardware"]
-featuredImagePreview: no-case.png
+taxonomies:
+  tags: ["hardware"]
+extra:
+  subtitle: ""
+  featured_image: "no-case.png"
 ---
 
 <!--
@@ -13,7 +15,7 @@ featuredImagePreview: no-case.png
 
 Let's make a tiny display for stuff you check right before leaving home!
 
-<!--more-->
+<!-- more -->
 
 I keep forgetting to turn off my alarm as I leave home, and then scrambling to
 turn it off[^turns-off-automatically]. Even if I do remember to turn it off, I'm
@@ -24,8 +26,8 @@ would technically do the job... but wouldn't be wife-approved.
 
 [^turns-off-automatically]: The alarm app has added a feature, after I created the device described in this post, to turn it off if any indoors motion is detected at the appropriate time, mostly solving this issue.
 
-I love [tiny OLED displays]({{%ref "pitemp#stage-2-pioled" %}}). Let's use one of
-those! I got an [ESP8266 with an onboard OLED display][esp8266-with-display],
+I love [tiny OLED displays](@/posts/pitemp/index.md#stage-2-pioled). Let's use
+one of those! I got an [ESP8266 with an onboard OLED display][esp8266-with-display],
 and thanks to [ESPhome][esphome], having a display of the alarm status is easy
 enough. There's still plenty of room on the display, so I figured I can add a
 couple of other things I quickly check before leaving home: Weather and tram
@@ -40,9 +42,11 @@ there were a simulator like [wokwi] for ESPHome to iterate on this more quickly!
 [material-icons]: https://fonts.google.com/icons
 [wokwi]: https://wokwi.com/
 
-{{< image src="no-case.png"
-    caption="The resulting device without a case"
->}}
+{{<figure
+  src="no-case.png"
+  caption="The resulting device without a case"
+  page={page}
+/>}}
 
 Next step is to create a case for it. This is necessary both for wife-approval
 and for cleaner mounting to the wall. I use [Onshape] for this, as it's both
@@ -51,8 +55,11 @@ without fully re-doing it; and if there's one thing I've learned about designing
 for 3D printing, is that it takes a few iterations to get it right: Print, learn
 that it *almost* works, adjust, repeat.
 
-{{< image src="case-iterations.png"
-  caption="Iterating on the case design in Onshape" >}}
+{{<figure
+  src="case-iterations.png"
+  caption="Iterating on the case design in Onshape"
+  page={page}
+/>}}
 
 [Onshape]: https://onshape.com
 
@@ -72,4 +79,4 @@ is maintained by experts at our maker room, which only allows PLA, and I figured
 it should be doable. Thankfully, I was right! I'm really happy with the final
 result, and it's proving to be at-a-glance useful every day.
 
-{{< image src="final.png" caption="Final result" >}}
+{{<figure src="final.png" caption="Final result" page={page} />}}

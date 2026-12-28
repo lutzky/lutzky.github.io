@@ -2,10 +2,11 @@
 date: "2007-05-17T14:26:00Z"
 slug: myspace-sucks
 aliases: ["/2007/05/17/myspace-sucks/"]
-tags:
-- music
-- software
 title: Myspace sucks
+taxonomies:
+  tags:
+  - music
+  - software
 ---
 
 Life is good, for the most part. And as a technology enthusiast, there are many

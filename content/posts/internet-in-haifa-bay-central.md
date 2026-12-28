@@ -2,9 +2,10 @@
 date: "2007-02-10T20:37:00Z"
 slug: internet-in-haifa-bay-central
 aliases: ["/2007/02/10/internet-in-haifa-bay-central/"]
-tags:
-- networking
 title: Internet in Haifa Bay Central
+taxonomies:
+  tags:
+  - networking
 ---
 
 In the Haifa Bay Central bus station (מרכזית המפרץ), it's possible to get an

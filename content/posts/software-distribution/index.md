@@ -1,17 +1,14 @@
 ---
 title: "Getting your code to your friends"
-subtitle: "Reminiscing about software distribution"
 date: 2023-04-23T10:22:00Z
 slug: software-distribution
 aliases: ["/2023/04/23/software-distribution/"]
-lastmod: 2023-04-23T10:22:00Z
-
-tags: ["software"]
-
-resources:
-- name: featured-image-preview
-  src: feature_QBasic_Opening_Screen.png
-
+updated: 2023-04-23T10:22:00Z
+taxonomies:
+  tags: ["software"]
+extra:
+  subtitle: "Reminiscing about software distribution"
+  featured_image: "feature_QBasic_Opening_Screen.png"
 ---
 
 For as long as I've been interested in software development, I've been
@@ -19,7 +16,7 @@ interested in how software makes it onto a computer. "Works on my machine" was
 never quite enough... how would it work on *someone else's* computer? Here's a
 stroll down memory lane, starting from the 90s.
 
-<!--more-->
+<!-- more -->
 
 ## QBasic (early 90s)
 
@@ -34,8 +31,11 @@ classmates to play around with; y'know, like a professional software developer w
 
 [qbasic]: https://archive.org/details/msdos_qbasic_megapack
 
-{{< image src="feature_QBasic_Opening_Screen.png"
-    caption="QBasic's opening screen" >}}
+{{<figure
+  src="feature_QBasic_Opening_Screen.png"
+  caption="QBasic's opening screen"
+  page={page}
+/>}}
 
 The software, as I wrote it, was a collection of source code files - just text
 files with a `.BAS` extension. For anyone to run those programs, they'd have to
@@ -51,7 +51,8 @@ you simply enter its name and it starts up, like any other DOS program I'd seen.
 Ideally, it would have the fashionable `.EXE` extension (the term "`EXE` file"
 seemed pretty much synonymous with "program").
 
-{{< admonition title="Note - Batch files" open=false >}}
+<details class="admonition note">
+<summary>Note - Batch files</summary>
 
 What I wanted to do was allow people to run `LUTZKY1.BAS` with one command. This
 could've been accomplished by adding a file `LUTZKY1.BAT` (`BAT` for MS-DOS
@@ -76,7 +77,7 @@ program and exit normally. However:
 * Having things in multiple files still seemed "off". I now wonder if I
   could've designed a file to work both as the batch file and as the BASIC file.
 
-{{< /admonition >}}
+</details>
 
 I had heard rumor of the "professional, expensive" bit of software I needed - a
 *compiler*, which would perform the right magic to me a shiny, self-contained
@@ -84,15 +85,12 @@ I had heard rumor of the "professional, expensive" bit of software I needed - a
 for, never mind the fact I had no idea where one *buys software* - the local
 shops only seemed to stock games and office productivity software.
 
-{{< admonition >}}
-
-In 2023, I found out that this software was called [QuickBASIC][quickbasic]...
-not confusing at all, surely the Q in QBasic didn't stand for "Quick" and they
-weren't both abbreviated "QB".
-
-[quickbasic]: https://en.wikipedia.org/wiki/QuickBASIC
-
-{{< /admonition >}}
+> [!NOTE]
+> In 2023, I found out that this software was called [QuickBASIC][quickbasic]...
+> not confusing at all, surely the Q in QBasic didn't stand for "Quick" and they
+> weren't both abbreviated "QB".
+>
+> [quickbasic]: https://en.wikipedia.org/wiki/QuickBASIC
 
 For whatever reason, this was important enough to me to try some truly wacky
 stuff. I vaguely remember messing around blindly with files on my computer,
@@ -113,7 +111,8 @@ had created "APCO - A Pokémon Card Organizer" - a trivial deck building app.
 
 [vba]: https://en.wikipedia.org/wiki/Visual_Basic_for_Applications
 
-{{< admonition title="Note - Pokémon" open=false >}}
+<details class="admonition note">
+<summary>Note - Pokémon</summary>
 
 On April 1st, 1997, the very first episode of the Pokémon anime was shown on
 Israel, on channel 6; I was the official "hero of the day" guest, as a Pokémon
@@ -126,7 +125,7 @@ Pokémon card strategy reviewer; I was 11, so they paid me in Pokémon cards.
 For the anime premiere I was interviewed by Dana Dvorin; I have sadly been
 unable to find any footage of this hilariously awkward interview.
 
-{{< /admonition >}}
+</details>
 
 Once again, I wanted to distribute this software - perhaps using this magical
 thing I now had access to called *The Internet*. And, once again, sending an
@@ -146,9 +145,11 @@ RAR file (yay shareware WinRAR) did the trick. I vaguely recall successfully
 uploading the finished product to some download site of the era, probably
 Tucows.
 
-{{< image src="installshield.png"
-    caption="If your software didn't come this way in the 90s, was it even real software?"
->}}
+{{<figure
+  src="installshield.png"
+  caption="If your software didn't come this way in the 90s, was it even real software?"
+  page={page}
+/>}}
 
 ## Linux (early 2000s)
 
@@ -165,7 +166,8 @@ drive letters (A, B nor C) was *wild*.
 [^win2000]: Windows 2000 had pretty much skipped home PCs around me, and XP was new
 and untrustworthy.
 
-{{< admonition title="Note: Gentoo" open=false >}}
+<details class="admonition note">
+<summary>Note: Gentoo</summary>
 
 <!-- cSpell: word Hackerman -->
 
@@ -195,7 +197,7 @@ way!
 
 [Moshik Afia]: https://en.wikipedia.org/wiki/Moshik_Afia
 
-{{< /admonition >}}
+</details>
 
 As I dove deeper into Linux, I realized I'm seeing some of the older jank once
 again. Lots of software came as shell scripts that ran `java`, meaning you had

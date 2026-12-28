@@ -3,12 +3,14 @@ title: "I tried Rust"
 date: 2023-01-16T15:34:25Z
 slug: rust
 aliases: ["/2023/01/16/rust/"]
-tags: ["software", "go", "rust"]
-subtitle: "...and now I hate all other programming languages."
-summary: >
+description: >
     ...and now I hate all other programming languages. The lament of a regular
     Go user.
 draft: false
+taxonomies:
+  tags: ["software", "go", "rust"]
+extra:
+  subtitle: "...and now I hate all other programming languages."
 ---
 
 ## It's December 2022, let's try Rust 🦀
@@ -46,8 +48,8 @@ unusual introduction to file I/O which I won't spoil.
 [fasterthanlime-aoc]: https://fasterthanli.me/series/advent-of-code-2022
 [fasterthanlime-aoc-part1]: https://fasterthanli.me/series/advent-of-code-2022/part-1
 
-{{< admonition title="Other ways of getting started with Rust"
-    type="tip" open=false >}}
+<details class="admonition tip">
+<summary>Other ways of getting started with Rust</summary>
 
 When getting started with Rust, I tried a few things out from
 <https://www.rust-lang.org/learn>, but my recommendation is this: Before
@@ -56,7 +58,7 @@ installing it, before going to the book, before any of that --- go do
 Gitpod link. This will set up a free gitpod "cloud IDE" (VSCode-based),
 reasonably configured for Rust, and you can get right to live exercises.
 
-{{< /admonition >}}
+</details>
 
 Having spent some time with Rust, I now see more and more faults with other
 programming languages. Others have written many words about this; fasterthanlime
@@ -98,7 +100,7 @@ would look like this:
     soccer for a living and code for fun.
 
 ```json
-{ 
+{
     "players": [
         {"name": "John Doe", "age": 24},
         {"name": "Richard Roe", "age": 25}
@@ -194,12 +196,9 @@ impl Team {
 }
 ```
 
-{{< admonition type="note" >}}
-
-Yes, Rust's support for functional-style programming blows Go's out of the
-water. Yes, I'm salty.
-
-{{< /admonition >}}
+> [!NOTE]
+> Yes, Rust's support for functional-style programming blows Go's out of the
+> water. Yes, I'm salty.
 
 The error you'd get for forgetting to check whether `coach.as_ref().is_none()`
 is actually a bit better:
@@ -238,12 +237,9 @@ Importantly, the type of `definitely_a_coach` is *not* `Option<Person>` --- it's
 that "you made sure the thing is actually there" happens *at compile time*.
 Omitting the `None` case is a compilation error.
 
-{{< admonition type="note" >}}
-
-This is a great example of how Rust moves head-scratches from runtime to
-compile-time. It's a big part of why it's harder to get Rust code to build.
-
-{{< /admonition >}}
+> [!NOTE]
+> This is a great example of how Rust moves head-scratches from runtime to
+> compile-time. It's a big part of why it's harder to get Rust code to build.
 
 In fact, there's an equivalent way to write this, shorter, but providing the
 same safety guarantees:
@@ -285,12 +281,9 @@ thing as Rust's `Option`. However, the safety guarantees are more limited:
   checking if a standard reference would be `null` (that is --- nothing makes sure
   that you did so, and if nothing is there --- `get()` throws an exception).
   
-  {{< admonition type="note" >}}
-
-  Apparently some external inspectors do check for this, e.g.
-  <https://rules.sonarsource.com/java/RSPEC-3655>
-
-  {{< /admonition >}}
+  > [!NOTE]
+  > Apparently some external inspectors do check for this, e.g.
+  > <https://rules.sonarsource.com/java/RSPEC-3655>
 * You can use `orElse(defaultValue)`, which makes sense in some cases, but not
   always (what if it's a temperature-in-celsius that might be absent? You can't
   use 0° as a default value).
@@ -306,6 +299,7 @@ following as [Misuse of
 `Optional`][java-optional-misuse]:
 
 * Passing an `Optional` parameter to a method
+<!-- markdownlint-disable-next-line MD059 -->
 * Having an `Optional` field (also discussed [here][java-optional-so]), exactly
   as we're doing here.
 

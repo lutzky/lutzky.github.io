@@ -2,9 +2,10 @@
 date: "2007-02-01T19:46:00Z"
 slug: pmount-hal-cd
 aliases: ["/2007/02/01/pmount-hal-cd/"]
-tags:
-- linux
 title: Pmount-hal + cd
+taxonomies:
+  tags:
+  - linux
 ---
 
 If you're like me, and don't use Gnome or KDE, then you probably use the pmount

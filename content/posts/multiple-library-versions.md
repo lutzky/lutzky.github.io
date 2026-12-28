@@ -2,11 +2,12 @@
 date: "2013-05-15T00:00:00Z"
 slug: multiple-library-versions
 aliases: ["/2013/05/15/multiple-library-versions/"]
-tags:
-- software
-- c
-- linux
 title: Multiple library versions
+taxonomies:
+  tags:
+  - software
+  - c
+  - linux
 ---
 
 <!-- markdownlint-disable MD013 -->

@@ -2,11 +2,12 @@
 date: "2009-02-26T22:15:00Z"
 slug: hardware-doesnt-like-me
 aliases: ["/2009/02/26/hardware-doesnt-like-me/"]
-summary:  Whenever I try messing with hardware at home, inexplicable failures ensue.
+description:  Whenever I try messing with hardware at home, inexplicable failures ensue.
   Especially when trying to help others; no good deed goes unpunished.
-tags:
-- hardware
 title: Hardware doesn't like me
+taxonomies:
+  tags:
+  - hardware
 ---
 
 I'm a software kind of guy. Here's proof.

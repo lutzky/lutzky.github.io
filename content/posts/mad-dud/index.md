@@ -1,13 +1,13 @@
 ---
 title: "Mad-Dud - Water heater temperature monitoring"
-subtitle: "Is there hot water? I don't know, let's build a thing."
-summary: "The hot water cylinder is opaque and mysterious. Let's find out how hot the water inside is, without poking any new holes!"
+description: "The hot water cylinder is opaque and mysterious. Let's find out how hot the water inside is, without poking any new holes!"
 slug: mad-dud
 date: 2026-05-22
-tags: ["software", "hardware"]
-resources:
-- name: "featured-image"
-  src: "hero.webp"
+taxonomies:
+  tags: ["software", "hardware"]
+extra:
+  subtitle: "Is there hot water? I don't know, let's build a thing."
+  featured_image: "hero.webp"
 ---
 
 ## Introduction - Why do I want to know?
@@ -19,15 +19,17 @@ entirely time-based. We really don't use that much hot water, so we only need
 to heat it for a short while... but that is longer in the winter. I used to
 adjust it twice a year, but eventually came to create a weather-based automation.
 
-{{< admonition type=example
-    title="Weather-based water heating automation YAML" open=false >}}
+<details class="admonition example">
+<summary>Weather-based water heating automation YAML</summary>
 
 <!--
   cSpell: word linenos templow elif heatmiser heatmiserneo endfor
   cSpell: word openweathermap
 -->
 
-```yaml {linenos=false}
+{% raw %}
+
+```yaml
 alias: "Hot Water: Daily Profile Selection"
 description: Adjusts water heating based on today's forecasted low temperature.
 triggers:
@@ -106,7 +108,9 @@ variables:
 mode: single
 ```
 
-{{< /admonition >}}
+{% endraw %}
+
+</details>
 
 Still, I felt like I was "flying blind". How much hot water is in the cylinder?
 Am I heating too much and wasting money? Am I heating too little and gradually
@@ -119,16 +123,13 @@ we got back. As it turned out - not for long enough. We wanted to shower right
 away (bit of a crisis with the kids), and the water was... lukewarm. Now I was
 dealing with an incident and lacking monitoring.
 
-{{< admonition type=info >}}
-
-Mad-Dud is a Hebrew pun. Dud generally means "water heater", Mad- is a
-prefix for "measuring device" (similar to the -meter suffix in English), so
-together it's "water-heater-meter" - but Madud (as one word) also means
-"measured". So this isn't just a dad project, it's also a dad joke.
-
-<!-- cSpell: word madud -->
-
-{{< /admonition >}}
+> [!NOTE]
+> Mad-Dud is a Hebrew pun. Dud generally means "water heater", Mad- is a
+> prefix for "measuring device" (similar to the -meter suffix in English), so
+> together it's "water-heater-meter" - but Madud (as one word) also means
+> "measured". So this isn't just a dad project, it's also a dad joke.
+>
+> <!-- cSpell: word madud -->
 
 ## How to measure
 
@@ -180,7 +181,11 @@ measurements of the temperature of the water in (the middle of) the cylinder.
 
 [DS18B20]: https://www.sparkfun.com/temperature-sensor-high-temperature-waterproof-ds18b20.html
 
-{{< image src="v1.webp" caption="The initial makeshift measurement mechanism" >}}
+{{<figure
+  src="v1.webp"
+  caption="The initial makeshift measurement mechanism"
+  page={page}
+/>}}
 
 ## Battery power
 
@@ -196,7 +201,11 @@ holder for those, tested it out, and it worked great!
 
 <!-- cSpell: word Balázs -->
 
-{{< image src="v2.webp" caption="The initial battery-powered version" >}}
+{{<figure
+  src="v2.webp"
+  caption="The initial battery-powered version"
+  page={page}
+/>}}
 
 With the current ESPHome configuration, the device could only last a few hours
 on battery power. I wanted to reduce battery usage to a reasonable level. This
@@ -214,10 +223,10 @@ drops back to sleep.
 
 <!-- cSpell: word esphome willdisable ohad -->
 
-{{< admonition type=example
-    title="ESPHome YAML for low-battery mode" open=false >}}
+<details class="admonition example">
+<summary>ESPHome YAML for low-battery mode</summary>
 
-```yaml {linenos=false}
+```yaml
 substitutions:
   low_power_mode: "true"
   update_interval: "never"
@@ -285,7 +294,7 @@ ota:
   password: !secret ota_password_mad_dud
 ```
 
-{{< /admonition >}}
+</details>
 
 In the initial testing, with debug logging, and a 2-minute interval, the
 batteries lasted for 8 days, with the final voltage being 2.5V. With debug
@@ -293,14 +302,20 @@ logging disabled and a 10-minute interval, the batteries lasted for 43 days,
 which is plenty. Technically it's possible to reduce power usage even more by
 de-soldering the red LED from the ESP board... but it doesn't seem worth it.
 
-{{< image src="graph.webp" caption="Temperature graph from HomeAssistant" >}}
+{{<figure
+  src="graph.webp"
+  caption="Temperature graph from HomeAssistant"
+  page={page}
+/>}}
 
-{{< admonition type="warning" open=false
-    title="Warning: Detecting battery depletion" >}}
+<details class="admonition warning">
+<summary>Warning: Detecting battery depletion</summary>
 
 It's worth mentioning that because we use `retain: true`, there's no built-in
 way for HomeAssistant to realize the battery is dead. Fancy workarounds are
 possible, but this automation seems to do the trick:
+
+{% raw %}
 
 ```yaml
 alias: "Alert: Cylinder Temp Sensor Dead"
@@ -320,7 +335,9 @@ actions:
         battery might be dead.
 ```
 
-{{< /admonition >}}
+{% endraw %}
+
+</details>
 
 ## Case design
 
@@ -335,15 +352,16 @@ After looking at designs online, as well as remote controls I had in my house,
 I opted for a simpler route: using double-sided tape to mount the battery
 holder to the back of the perfboard, like so:
 
-{{< image src="back-to-back.webp"
-    caption="Batteries and perfboard held \"back-to-back\"" >}}
+{{<figure
+  src="back-to-back.webp"
+  caption="Batteries and perfboard held \"back-to-back\" with a rubber band"
+  alt="Batteries and perfboard held back-to-back with a rubber band"
+  page={page}
+/>}}
 
-{{< admonition type="tip" >}}
-
-Take photos as you go. I had to do significant amounts of re-soldering because
-I got orientations wrong.
-
-{{< /admonition >}}
+> [!TIP]
+> Take photos as you go. I had to do significant amounts of re-soldering because
+> I got orientations wrong.
 
 This allowed a relatively simple, screw-free design where the battery case
 (which has smooth edges and easy-to-define dimensions) would slide in from the
@@ -353,13 +371,25 @@ realistically, alignment was hard to get right, and it's easy enough to slide
 the assembly out for maintenance). The whole thing is secured by a simple
 ball-snap lid.
 
-{{< image src="mad_dud_case_only.webp" caption="Case design" >}}
+{{<figure src="mad_dud_case_only.webp" caption="Case design" page={page} />}}
 
-{{< image src="mad_dud_no_lid.webp" caption="Case with battery holder" >}}
+{{<figure
+  src="mad_dud_no_lid.webp"
+  caption="Case with battery holder"
+  page={page}
+/>}}
 
-{{< image src="mad_dud_full.webp" caption="Case with battery holder and lid" >}}
+{{<figure
+  src="mad_dud_full.webp"
+  caption="Case with battery holder and lid"
+  page={page}
+/>}}
 
-{{< image src="mad_dud_section.webp" caption="Section view of case" >}}
+{{<figure
+  src="mad_dud_section.webp"
+  caption="Section view of case"
+  page={page}
+/>}}
 
 The purple color is chosen simply because I'm trying to get rid of some "Silk"
 PLA filament, which has worse mechanical properties than ordinary PLA. It does
@@ -371,7 +401,11 @@ heavy; even the slightest amount of plastic the magnets and the cylinder caused
 the whole thing to fall off. After lots of deliberation, I settled on a
 low-tech solution - just plop it on an already-attached box:
 
-{{< image src="v3.webp" caption="Final design, plopped onto a thermostat box" >}}
+{{<figure
+  src="v3.webp"
+  caption="Final design, plopped onto a thermostat box"
+  page={page}
+/>}}
 
 ## Afterword
 

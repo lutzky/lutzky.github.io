@@ -2,13 +2,14 @@
 date: "2015-05-30T00:00:00Z"
 slug: seaplane
 aliases: ["/2015/05/30/seaplane/"]
-summary:
+description:
   When I helped a non-programmer friend with some code for psychology research,
   and how we avoided using Matlab.
-tags:
-  - git
-  - software
 title: Seaplane - Github with a non-programmer
+taxonomies:
+  tags:
+    - git
+    - software
 ---
 
 <!-- markdownlint-disable MD013 -->
@@ -31,7 +32,7 @@ I emailed Sharon a copy of the draft; it was split into a simple `index.html` fi
 
 It took a few minutes over the phone to explain the basic concept of version control to Sharon, as well as how to create a Github account, modify files using the web-based interface, report and comment on issues. While I did mention Github for Windows as an option, I didn't pressure Sharon into using it, especially as I wasn't familiar enough with it myself.
 
-Over 10 days and 48 commits (27 mine, 20 Sharon's) we got the code working well enough to run the experiment. There were a few reported bugs, but nothing substantial that skewed the results, as far as we can tell. You're welcome to see a [Demo of Seaplane](https://lutzky.github.io/seaplane), as well as browse the [Seaplane source code](https://github.com/lutzky/seaplane). If you can read Hebrew, you can also read {{< link "seaplane_paper.pdf" "Sharon's paper" >}}.
+Over 10 days and 48 commits (27 mine, 20 Sharon's) we got the code working well enough to run the experiment. There were a few reported bugs, but nothing substantial that skewed the results, as far as we can tell. You're welcome to see a [Demo of Seaplane](https://lutzky.github.io/seaplane), as well as browse the [Seaplane source code](https://github.com/lutzky/seaplane). If you can read Hebrew, you can also read [Sharon's paper](seaplane_paper.pdf).
 
 ## What worked
 

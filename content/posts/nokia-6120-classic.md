@@ -2,9 +2,10 @@
 date: "2008-02-11T14:03:00Z"
 slug: nokia-6120-classic
 aliases: ["/2008/02/11/nokia-6120-classic/"]
-tags:
-- hardware
 title: Nokia 6120 Classic
+taxonomies:
+  tags:
+  - hardware
 ---
 
 I've switched to a [Nokia 6120 Classic](http://europe.nokia.com/A4399010), and

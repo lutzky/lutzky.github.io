@@ -2,21 +2,20 @@
 title: "Newborn parenting software - part 4"
 date: 2025-07-10
 slug: software-parenting-4
-summary: "Booby buttons! 😄"
-subtitle: "Booby buttons! 😄"
-tags: ["software", "life", "hardware"]
-categories: ["Newborn parenting software"]
-resources:
-- name: "featured-image"
-  src: "title.webp"
+description: "Booby buttons! 😄"
+taxonomies:
+  tags: ["software", "life", "hardware", "newborn-parenting-software"]
+extra:
+  subtitle: "Booby buttons! 😄"
+  featured_image: "title.webp"
 ---
 
 About 4 years later, we've done it again! With kid #2, we're older, wiser, more
 tired, and have a slightly different strategy. We still love tracking stuff,
 and BabyBuddy (a self-hosted baby tracking application) is still
-[the best option]({{< ref "posts/software-parenting-1" >}}). However, a
+[the best option](@/posts/software-parenting-1.md). However, a
 couple of things have changed: First, the
-[poo buttons]({{< ref "posts/software-parenting-2" >}}) have largely been
+[poo buttons](@/posts/software-parenting-2/index.md) have largely been
 replaced with a wall-mounted tablet displaying our HomeAssistant UI (which,
 indeed, has buttons for nappy recording). Secondly, and more significantly -
 kid #2 is breastfed.

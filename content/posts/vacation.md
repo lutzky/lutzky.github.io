@@ -2,9 +2,10 @@
 date: "2007-11-04T00:27:00Z"
 slug: vacation
 aliases: ["/2007/11/04/vacation/"]
-tags:
-- life
 title: Vacation
+taxonomies:
+  tags:
+  - life
 ---
 
 The most recent events in my life which I would consider to be vacations would

@@ -2,12 +2,13 @@
 date: "2014-08-13T00:00:00Z"
 slug: git-add-patch
 aliases: ["/2014/08/13/git-add-patch/"]
-summary:  Using `git add -p` to eliminate those pesky `printf`-debugging
+description:  Using `git add -p` to eliminate those pesky `printf`-debugging
   statements.
-tags:
-- git-while-you-sit
-- git
 title: Git While You Sit 1 - Add --patch
+taxonomies:
+  tags:
+  - git-while-you-sit
+  - git
 ---
 
 <!-- markdownlint-disable MD013 -->

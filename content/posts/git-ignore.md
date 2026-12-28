@@ -2,11 +2,12 @@
 date: "2014-08-15T00:00:00Z"
 slug: git-ignore
 aliases: ["/2014/08/15/git-ignore/"]
-summary:  Using `.gitignore` to exclude build artifacts from your repository.
-tags:
-- git-while-you-sit
-- git
+description:  Using `.gitignore` to exclude build artifacts from your repository.
 title: Git While You Sit 2 - .gitignore
+taxonomies:
+  tags:
+  - git-while-you-sit
+  - git
 ---
 
 <!-- markdownlint-disable MD013 -->

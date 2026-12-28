@@ -2,11 +2,12 @@
 date: "2008-04-28T21:10:00Z"
 slug: things-i-learned-today
 aliases: ["/2008/04/28/things-i-learned-today/"]
-tags:
-- linux
-- git
-- asides
 title: Things I learned today
+taxonomies:
+  tags:
+  - linux
+  - git
+  - asides
 ---
 
 1. You can use git on a VFAT disk (for example, a USB key) without all of the

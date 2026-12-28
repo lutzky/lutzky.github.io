@@ -1,13 +1,13 @@
 ---
 title: "Clevis & Tang on Proxmox"
-summary: "Encrypted servers for your homelab, with even less passphrase-typing!"
-subtitle: "Encrypted servers for your homelab, with even less passphrase-typing!"
+description: "Encrypted servers for your homelab, with even less passphrase-typing!"
 slug: clevis-tang-proxmox
 date: 2026-02-12
-tags: ["networking", "security"]
-resources:
-- name: "featured-image"
-  src: "hero.webp"
+taxonomies:
+  tags: ["networking", "security"]
+extra:
+  subtitle: "Encrypted servers for your homelab, with even less passphrase-typing!"
+  featured_image: "hero.webp"
 ---
 
 <!-- markdownlint-disable MD052 -->
@@ -21,7 +21,7 @@ previous post][preload-key], I set up an "enter password before rebooting"
 mechanism, that works reasonably well if you *know in advance* you're going to
 reboot. I've since refined my approach, and am happier with the solution.
 
-[preload-key]: {{< ref "posts/preload-key" >}}
+[preload-key]: @/posts/preload-key.md
 
 The main idea is using [clevis and tang](https://github.com/latchset/clevis).
 This is a system that allows a variety of encryption systems (including
@@ -31,18 +31,19 @@ whole-disk LUKS encryption) to decrypt themselves using a network host running a
 the secret between the client and server, so both need to be available for
 decryption.
 
-{{< admonition type=note title="Fun note" >}}
-When I was an undergrad in the Technion IIT, circa 2005, Prof. Shamir came by
-for a colloquium about using the CPU cache to obtain keys from other processes
-running on the machine; he was probably outlining his paper [Cache Attacks and
-Countermeasures: the Case of AES](https://eprint.iacr.org/2005/271.pdf).
-Because this was for an undergrad audience, he gave a quick introduction about
-how CPU caches work; the entire talk was easy-to-follow and super-engaging.
-Later that day, we had an ordinary "computer architecture" class, where the
-professor struggled to explain, in two hours, how a CPU cache works - to a
-lower level of detail than Shamir's talk, and much less clearly. This is not a
-dig at the second professor - Shamir is just that good.
-{{< /admonition >}}
+> [!NOTE]
+> **Fun note**
+>
+> When I was an undergrad in the Technion IIT, circa 2005, Prof. Shamir came by
+> for a colloquium about using the CPU cache to obtain keys from other processes
+> running on the machine; he was probably outlining his paper [Cache Attacks and
+> Countermeasures: the Case of AES](https://eprint.iacr.org/2005/271.pdf).
+> Because this was for an undergrad audience, he gave a quick introduction about
+> how CPU caches work; the entire talk was easy-to-follow and super-engaging.
+> Later that day, we had an ordinary "computer architecture" class, where the
+> professor struggled to explain, in two hours, how a CPU cache works - to a
+> lower level of detail than Shamir's talk, and much less clearly. This is not a
+> dig at the second professor - Shamir is just that good.
 
 I run my various homelab servers as VMs on a [proxmox] host. Specifically, I
 run:
@@ -72,12 +73,11 @@ This system is quite effective:
 
 [LivePatch]: https://ubuntu.com/security/livepatch
 
-{{< admonition type=warning title="Important" >}}
-Although you can use the proxmox mobile app to input the password on the tang
-host, it (at the time of writing) seems to handle the "shift" key incorrectly;
-I just use a (longer) passphrase which doesn't require that key (i.e. mostly
-lowercase letters, dashes, numbers).
-{{< /admonition >}}
+> [!IMPORTANT]
+> Although you can use the proxmox mobile app to input the password on the tang
+> host, it (at the time of writing) seems to handle the "shift" key incorrectly;
+> I just use a (longer) passphrase which doesn't require that key (i.e. mostly
+> lowercase letters, dashes, numbers).
 
 Clevis and tang can also be used outside of LUKS. I've cobbled together some ZFS
 support, which I run on my NAS. First, I create my half-key local file:

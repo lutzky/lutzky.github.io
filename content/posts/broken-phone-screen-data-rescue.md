@@ -2,10 +2,11 @@
 date: "2009-10-31T02:32:00Z"
 slug: broken-phone-screen-data-rescue
 aliases: ["/2009/10/31/broken-phone-screen-data-rescue/"]
-tags:
-- hardware
-- phones
 title: Broken phone screen - data rescue
+taxonomies:
+  tags:
+  - hardware
+  - phones
 ---
 
 Last weekend I broke my Nokia 6120's screen. I have a military phone, which is

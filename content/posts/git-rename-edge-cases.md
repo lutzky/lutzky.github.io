@@ -2,12 +2,13 @@
 date: "2014-08-17T00:00:00Z"
 slug: git-rename-edge-cases
 aliases: ["/2014/08/17/git-rename-edge-cases/"]
-summary:  |
+description:  |
   Sometimes, git does something unexpected while merging or rebasing. It might seem like git misunderstood a rename, but it's far more likely that git did the "right" thing after all.
-tags:
-- git-while-you-sit
-- git
 title: Git While You Sit 3 - "Rename" edge cases
+taxonomies:
+  tags:
+  - git-while-you-sit
+  - git
 ---
 
 <!-- markdownlint-disable MD013 -->

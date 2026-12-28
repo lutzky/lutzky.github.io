@@ -2,9 +2,10 @@
 date: "2008-06-11T01:08:00Z"
 slug: valgrind-fail
 aliases: ["/2008/06/11/valgrind-fail/"]
-tags:
-- software
 title: Valgrind Fail
+taxonomies:
+  tags:
+  - software
 ---
 
 I neglected to post this here somehow, it's about a month old by now...

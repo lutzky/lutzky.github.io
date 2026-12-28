@@ -2,14 +2,13 @@
 title: "Charge-only USB cables"
 slug: "charge-only-usb-cables"
 date: 2021-09-09T23:45:00Z
-
-tags: ["hardware"]
-
+taxonomies:
+  tags: ["hardware"]
 ---
 
 Here's how to quickly determine if a USB cable is fully operational or charge-only.
 
-<!--more-->
+<!-- more -->
 
 1. Purchase several identical USB gadgets that require data transfer but are
    cheap and therefore don't come with their own cables; e.g. a fun microcontroller
@@ -42,9 +41,9 @@ Here's how to quickly determine if a USB cable is fully operational or charge-on
 
 (if any additional unmarked micro-USB cables should appear, go back to step 14)
 
-{{< admonition type=info >}}
-This post is backported from Facebook, for the sole reason of, in August 2023, replying
-to [this post about a device that makes it easier][cool-device].
-
-[cool-device]: https://mastodon.social/@geerlingguy/110973213585771396
-{{< /admonition >}}
+> [!NOTE]
+> This post is backported from Facebook, for the sole reason of, in August
+> 2023, replying to
+> [this post about a device that makes it easier][cool-device].
+>
+> [cool-device]: https://mastodon.social/@geerlingguy/110973213585771396

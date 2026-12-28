@@ -2,10 +2,11 @@
 date: "2011-09-02T08:30:00Z"
 slug: upcoming-features-in-transportdroidil
 aliases: ["/2011/09/02/upcoming-features-in-transportdroidil/"]
-tags:
-  - TransportDroidIL
-  - android
 title: Upcoming features in TransportDroidIL
+taxonomies:
+  tags:
+    - TransportDroidIL
+    - android
 ---
 
 <!-- markdownlint-disable MD013 -->
@@ -24,11 +25,19 @@ Hello everyone, TransportDroidIL 1.0 will be released this month. It has quite a
 
 Everyone loves screenshots:
 
-{{< image src="device2.png" caption="Separate source and destination fields" >}}
+{{<figure
+  src="device2.png"
+  caption="Separate source and destination fields"
+  page={page}
+/>}}
 
-{{< image src="prefs.png" caption="Select data provider" >}}
+{{<figure src="prefs.png" caption="Select data provider" page={page} />}}
 
-{{< image src="device.png" caption="Automatic location detection, Egged provider" >}}
+{{<figure
+  src="device.png"
+  caption="Automatic location detection, Egged provider"
+  page={page}
+/>}}
 
 For a sneak peek, go to <http://github.com/lutzky/TransportDroidIL> for the
 latest sources. You can also report issues there.

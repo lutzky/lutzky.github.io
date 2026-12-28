@@ -2,20 +2,23 @@
 date: "2006-08-11T00:00:00Z"
 slug: recording-booms
 aliases: ["/2006/08/11/recording-booms_copy/"]
-summary: (Hebrew) Loudness fight - artillery vs bass guitar
-tags: ["hebrew"]
+description: (Hebrew) Loudness fight - artillery vs bass guitar
 title: מקליטים בומים
+taxonomies:
+  tags: ["hebrew"]
 ---
 
 <!-- markdownlint-disable MD013 -->
 
-{{< admonition type=info title="Hebrew post" >}}
-This post is written in Hebrew, which was the blog's language at the time. Context: [2006 Lebanon War]
+> [!NOTE]
+> **Hebrew post**
+>
+> This post is written in Hebrew, which was the blog's language at the time. Context: [2006 Lebanon War]
+>
+> [2006 Lebanon War]: https://en.wikipedia.org/wiki/2006_Lebanon_War
 
-[2006 Lebanon War]: https://en.wikipedia.org/wiki/2006_Lebanon_War
-{{< /admonition >}}
-
-{{< style "direction:rtl" >}}
+<!-- markdownlint-disable-next-line MD033 -->
+<div dir="rtl">
 
 מלחמה. נסראללה שולח עלינו בומים. אנחנו שולחים עליו בומים (כל 10 שניות יציאה שלנו אתמול בלילה, והתריסים רועדים). ואני בבית, עושה בומים משלי. זה לא כמו לנגן עם חברים, זה לא כמו להופיע, אבל לפחות סוף סוף גיליתי איך לגרום לזה להישמע נורמאלי.
 
@@ -35,4 +38,4 @@ This post is written in Hebrew, which was the blog's language at the time. Conte
 
 [אחלה להקה מאיטליה]: http://drop-alive.blogspot.com/
 
-{{< /style >}}
+</div>

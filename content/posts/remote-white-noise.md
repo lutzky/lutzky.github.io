@@ -3,7 +3,8 @@ title: "Remote White Noise"
 date: 2022-05-21T12:07:35Z
 slug: remote-white-noise
 aliases: ["/2022/05/21/remote-white-noise/"]
-tags: ["software"]
+taxonomies:
+  tags: ["software"]
 ---
 
 <!-- markdownlint-disable MD013 -->
@@ -19,6 +20,7 @@ There are quite a few ways to play white noise, and many cheap mobile battery-po
 [pink-noise]: https://www.youtube.com/watch?v=ZXtimhT-ff4
 [brown-noise]: https://www.youtube.com/watch?v=RqzGzwTY-6w
 
+<!-- markdownlint-disable-next-line MD059 -->
 After trying out several options, I went for using a Google Home Mini; we have several of those lying around (they used to come as free gifts with various purchases), the audio quality is reasonable, and it's compact and clean-looking. Although it does respond to a "play white noise" command, that plays [this 1-hour-long segment][1hr-noise], which is too short. Instead, I created a 10 hour version with customized parameters like so (mostly inspired [here][white-noise-askubuntu]):
 
 ```shell
@@ -82,6 +84,7 @@ cards:
     content: "Note: White noise volume is usually 40%. If it's off, it shows as 0%."
 ```
 
+<!-- markdownlint-disable-next-line MD059 -->
 This allows easily controlling the volume (when it's on!), reminds us of what the "usual" volume setting is, and also quickly displays how long ago it was last toggled. `slider-entity-row` is an extension, which can be obtained [here](https://github.com/thomasloven/lovelace-slider-entity-row).
 
 ## Quirks

@@ -2,9 +2,11 @@
 title: "zsnapfree"
 date: 2024-08-23
 slug: zsnapfree
-tags: ["software"]
-
-featuredImagePreview: /posts/zsnapfree/screenshot.svg
+taxonomies:
+  tags: ["software"]
+extra:
+  featured_image: "screenshot.svg"
+  asciinema: true
 ---
 
 Copy-on-write makes snapshots fast and accessible, but deleting them to
@@ -108,7 +110,13 @@ snapshot selections cumbersome, and prompted me to write my very first TUI app
 in Rust. It's a simple wrapper around the `zfs` command, and, well, a video is
 worth several words:
 
-{{< asciinema key="zsnapfree" >}}
+<!-- markdownlint-disable MD013 MD033 -->
+<div id="zsnapfree"></div>
+<script src="{{ get_url(path='js/asciinema-player.min.js') }}"></script>
+<script>
+  AsciinemaPlayer.create("{{ get_url(path='casts/zsnapfree.cast') }}", document.getElementById("zsnapfree"));
+</script>
+<!-- markdownlint-enable MD013 MD033 -->
 
 When selecting snapshots, the tool runs (after a short delay) `zfs destroy -n`
 to show how much space would be reclaimed. On exit, it shows the appropriate

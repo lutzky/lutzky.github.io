@@ -2,18 +2,21 @@
 date: "2006-08-26T00:00:00Z"
 slug: openbox-cvs
 aliases: ["/2006/08/26/openbox-cvs/"]
-summary:  (Hebrew) A bit of excessive geekery
-tags: ["hebrew"]
+description:  (Hebrew) A bit of excessive geekery
 title: Openbox CVS
+taxonomies:
+  tags: ["hebrew"]
 ---
 
 <!-- markdownlint-disable MD013 -->
 
-{{< admonition type=info title="Hebrew post" >}}
-This post is written in Hebrew, which was the blog's language at the time.
-{{< /admonition >}}
+> [!NOTE]
+> **Hebrew post**
+>
+> This post is written in Hebrew, which was the blog's language at the time.
 
-{{< style "direction:rtl" >}}
+<!-- markdownlint-disable-next-line MD033 -->
+<div dir="rtl">
 
 קצת גיקיות יתרה, ברשותכם 😉
 
@@ -29,4 +32,4 @@ This post is written in Hebrew, which was the blog's language at the time.
 
 [Obmenu]: https://web.archive.org/web/20061119211209/http://obmenu.sf.net/
 
-{{< /style >}}
+</div>

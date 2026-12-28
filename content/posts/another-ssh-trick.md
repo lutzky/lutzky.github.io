@@ -2,9 +2,10 @@
 date: "2008-11-10T23:01:00Z"
 slug: another-ssh-trick
 aliases: ["/2008/11/10/another-ssh-trick/"]
-tags:
-- networking
 title: Another SSH trick
+taxonomies:
+  tags:
+  - networking
 ---
 
 Ever have a machine you can only ssh into through another machine? It's a very

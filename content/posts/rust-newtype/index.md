@@ -1,16 +1,16 @@
 ---
 title: "NewTypes: An old perspective"
-subtitle: "Why couldn't we just do that in Go and C++?"
-summary: "Rust is obvious about championing type safety. The NewType idiom is an example of where supporting it becomes subtle."
+description: "Rust is obvious about championing type safety. The NewType idiom is an example of where supporting it becomes subtle."
 slug: rust-newtype
 date: 2026-12-26
-tags: ["software"]
-resources:
-- name: "featured-image"
-  src: "hero.jpg"
+taxonomies:
+  tags: ["software"]
+extra:
+  subtitle: "Why couldn't we just do that in Go and C++?"
+  featured_image: "hero.jpg"
 ---
 
-I've expressed [my opinions about Rust]({{< ref "/posts/rust" >}}) before,
+I've expressed [my opinions about Rust](@/posts/rust.md) before,
 and thankfully have been getting opportunities to champion it at work; this
 includes a sadly non-recorded session called "Why Rust matters for SRE" which is
 heavily based on the aforementioned opinion piece. My team has also decided to

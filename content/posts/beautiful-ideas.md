@@ -2,10 +2,11 @@
 date: "2007-02-08T17:24:00Z"
 slug: beautiful-ideas
 aliases: ["/2007/02/08/beautiful-ideas/"]
-tags:
-- software
-- linux
 title: Beautiful ideas
+taxonomies:
+  tags:
+  - software
+  - linux
 ---
 
 This man has [some beautiful design

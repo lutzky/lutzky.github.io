@@ -3,12 +3,13 @@ title: "Code comments"
 date: 2021-05-02T11:02:57+01:00
 slug: comments
 aliases: ["/2021/05/02/comments/"]
-tags: ["software"]
+taxonomies:
+  tags: ["software"]
 ---
 
 <!-- markdownlint-disable MD013 -->
 
-Good code comments only describe *why* the code is (or isn't!) doing something. <!--more--> When teaching coding or reviewing code, I sometimes encounter comments describing *what* it's doing, and those are almost always harmful.
+Good code comments only describe *why* the code is (or isn't!) doing something. <!-- more --> When teaching coding or reviewing code, I sometimes encounter comments describing *what* it's doing, and those are almost always harmful.
 
 To be clear, I'm talking about *code comments*, not *documentation comments*. This nuance is different in every language and setup, but for Go, this is it:
 

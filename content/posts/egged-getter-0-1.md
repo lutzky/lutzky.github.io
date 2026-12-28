@@ -2,9 +2,10 @@
 date: "2008-02-01T23:21:00Z"
 slug: egged-getter-0-1
 aliases: ["/2008/02/01/egged-getter-0-1/"]
-tags:
-- software
 title: Egged Getter 0.1
+taxonomies:
+  tags:
+  - software
 ---
 
 > The Egged Getter has been lost in the mists of time. However, it's code has

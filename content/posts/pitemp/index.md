@@ -2,12 +2,14 @@
 date: "2021-03-14T00:00:00Z"
 slug: pitemp
 aliases: ["/2021/03/14/pitemp/"]
-summary: An adventure with Raspberry Pi, Golang, and small displays.
-tags:
-  - hardware
-  - software
+description: An adventure with Raspberry Pi, Golang, and small displays.
 title: PiTemp
-featuredImagePreview: feature-pioled.jpg
+taxonomies:
+  tags:
+    - hardware
+    - software
+extra:
+  featured_image: "feature-pioled.jpg"
 ---
 
 <!-- markdownlint-disable MD013 -->
@@ -38,7 +40,11 @@ The LCD was also quite slow to refresh, the way I was using it; any faster than 
 
 Finally, the LCD unit is much, _much_ large than the Raspberry Pi Zero, and has to be wired awkwardly to it. With some covid-lockdown-induced creativity, a twist tie, and a bit of sewing thread (!), I turned the box it came in into a "case".
 
-{{< image src="lcd_box.jpg" caption="LCD in a cardboard box \"case\"" >}}
+{{<figure
+  src="lcd_box.jpg"
+  caption='LCD in a cardboard box "case"'
+  page={page}
+/>}}
 
 [go-hd44780]: https://github.com/d2r2/go-hd44780
 
@@ -82,6 +88,6 @@ The PiOLED library (actually periph.io's ssd1306 library) essentially lets you r
 
 I'm quite happy with the final result:
 
-{{< image src="feature-pioled.jpg" caption="PiTemp with PiOLED" >}}
+{{<figure src="feature-pioled.jpg" caption="PiTemp with PiOLED" page={page} />}}
 
 Happy hacking!

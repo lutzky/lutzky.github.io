@@ -2,11 +2,12 @@
 date: "2010-09-04T09:26:00Z"
 slug: android
 aliases: ["/2010/09/04/android/"]
-tags:
-- hardware
-- android
-- phones
 title: Android
+taxonomies:
+  tags:
+  - hardware
+  - android
+  - phones
 ---
 
 I've finally gotten the chance to get one of those newfangled Android phones.

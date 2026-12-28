@@ -2,9 +2,10 @@
 date: "2008-06-17T12:32:00Z"
 slug: tunelling-even-more-stuff-over-ssh
 aliases: ["/2008/06/17/tunelling-even-more-stuff-over-ssh/"]
-tags:
-- networking
 title: Tunelling even more stuff over SSH
+taxonomies:
+  tags:
+  - networking
 ---
 
 Today at the CS department of the Technion is a particularily Bad Network Day

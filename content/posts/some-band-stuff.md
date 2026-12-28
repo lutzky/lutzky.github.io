@@ -2,9 +2,10 @@
 date: "2007-05-31T22:20:00Z"
 slug: some-band-stuff
 aliases: ["/2007/05/31/some-band-stuff/"]
-tags:
-- music
 title: Some band stuff
+taxonomies:
+  tags:
+  - music
 ---
 
 This Saturday we're going to record our material, and hopefully a cover we've

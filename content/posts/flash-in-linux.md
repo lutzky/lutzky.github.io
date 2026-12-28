@@ -2,18 +2,21 @@
 date: "2006-08-14T00:00:00Z"
 slug: flash-in-linux
 aliases: ["/2006/08/14/flash-in-linux_copy/"]
-summary:  (Hebrew) The absolute state of Flash in Linux
-tags: ["hebrew"]
+description:  (Hebrew) The absolute state of Flash in Linux
 title: המצב של פלאש בלינוקס
+taxonomies:
+  tags: ["hebrew"]
 ---
 
 <!-- markdownlint-disable MD013 -->
 
-{{< admonition type=info title="Hebrew post" >}}
-This post is written in Hebrew, which was the blog's language at the time.
-{{< /admonition >}}
+> [!NOTE]
+> **Hebrew post**
+>
+> This post is written in Hebrew, which was the blog's language at the time.
 
-{{< style "direction:rtl" >}}
+<!-- markdownlint-disable-next-line MD033 -->
+<div dir="rtl">
 
 בהתחלה פלאש היה משהו קטן וחמוד. השתמשתי בו בכיתה ו' בשביל "פרוייקט סיום" על גלגולי אנרגייה, בעוד שאחרים הכינו מכשירים שלא היו מביישים את The Incredible Machine. זה המשיך בכל מיני משחקים קטנים באתר של Shockwave. לאט לאט זה הפך למעצבן, כשאנשים החליטו ש-HTML זה סתם כמה טאגים ששמים כדי שהדפדפן יציג את הפלאש שהוא בעצם האתר. או לחילופין, החליטו שפלאש זה אחלה מדיום לפרסומות, מה שהוביל להופעת AdBlock.
 
@@ -29,4 +32,4 @@ This post is written in Hebrew, which was the blog's language at the time.
 
 זהו, יצא הקיטור. בחזרה ל-Youtube. 🙂
 
-{{< /style >}}
+</div>
