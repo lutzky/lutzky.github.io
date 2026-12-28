@@ -48,7 +48,7 @@ function for each of these methods, it would be nice to do the following:&lt;/p&
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;john&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt; =&lt;/span&gt;&lt;span class=&quot;z-l-13 z-l-i z-d-12 z-d-i&quot;&gt; Boss&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt;new&lt;/span&gt;&lt;/span&gt;
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;john&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt;send_fax&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;Donald Trump&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;,&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;YOU&amp;#39;RE fired&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;)&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
-&lt;p&gt;Here&#39;s how we can get this to happen:&lt;/p&gt;
+&lt;p&gt;Here’s how we can get this to happen:&lt;/p&gt;
 &lt;pre class=&quot;giallo z-l-code z-d-code&quot; &gt;&lt;code data-lang=&quot;ruby&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt;class&lt;/span&gt;&lt;span class=&quot;z-l-13 z-l-i z-d-12 z-d-i&quot;&gt; Class&lt;/span&gt;&lt;/span&gt;
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt;  def&lt;/span&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt; delegate_method&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;z-l-14 z-l-i z-d-11 z-d-i&quot;&gt;instance_var_name&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;,&lt;/span&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt; *&lt;/span&gt;&lt;span class=&quot;z-l-14 z-l-i z-d-11 z-d-i&quot;&gt;method_names&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;)&lt;/span&gt;&lt;/span&gt;
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    method_names&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt;each&lt;/span&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt; do&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt; |&lt;/span&gt;&lt;span&gt;method_name&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;|&lt;/span&gt;&lt;/span&gt;
@@ -60,9 +60,9 @@ function for each of these methods, it would be nice to do the following:&lt;/p&
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt;  end&lt;/span&gt;&lt;/span&gt;
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt;end&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
 &lt;p&gt;This solution does have its drawbacks - it will not work for methods which are
-meant to accept blocks. I&#39;m not sure how to get that to happen, short of using
-a string-based &lt;code&gt;class_eval&lt;/code&gt;, which I&#39;m not very fond of. (I find &lt;code&gt;eval&lt;/code&gt; to be,
-well, evil...)&lt;/p&gt;
+meant to accept blocks. I’m not sure how to get that to happen, short of using
+a string-based &lt;code&gt;class_eval&lt;/code&gt;, which I’m not very fond of. (I find &lt;code&gt;eval&lt;/code&gt; to be,
+well, evil…)&lt;/p&gt;
 </content>
         
     </entry>
@@ -84,15 +84,15 @@ well, evil...)&lt;/p&gt;
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;=&amp;gt; nil&lt;/span&gt;&lt;/span&gt;
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;&amp;gt;&amp;gt; inspect_x_and_y(y={&amp;quot;hello&amp;quot; =&amp;gt; &amp;quot;world&amp;quot;},x=[1,2,3])&lt;/span&gt;&lt;/span&gt;
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;x: {&amp;quot;hello&amp;quot;=&amp;gt;&amp;quot;world&amp;quot;}, y: [1, 2, 3]&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
-&lt;p&gt;The bits I didn&#39;t know about:&lt;/p&gt;
+&lt;p&gt;The bits I didn’t know about:&lt;/p&gt;
 &lt;ol&gt;
 &lt;li&gt;&lt;code&gt;&quot;Format strings using a %% sign, %s, %s!&quot; % [ &quot;just like in python&quot;, &quot;but with arrays&quot; ]&lt;/code&gt;&lt;/li&gt;
 &lt;li&gt;The &lt;code&gt;%p&lt;/code&gt; formatting character is the same as &lt;code&gt;inspect&lt;/code&gt;.&lt;/li&gt;
 &lt;li&gt;You can call methods with &lt;code&gt;method_name(param2=val2, param1=val1)&lt;/code&gt;, also like
-in python. &lt;strong&gt;No you can&#39;t! This code sets external variables called y and
+in python. &lt;strong&gt;No you can’t! This code sets external variables called y and
 x.&lt;/strong&gt;&lt;/li&gt;
 &lt;/ol&gt;
-&lt;p&gt;How embarassing... :(&lt;/p&gt;
+&lt;p&gt;How embarassing… :(&lt;/p&gt;
 </content>
         
     </entry>

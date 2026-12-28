@@ -20,44 +20,44 @@ Android phone.&lt;/p&gt;
 &lt;p&gt;Source control is super important. Mistakes will be made, other coders will
 want to join in, and experimental features will want to be in their own
 branches. &lt;a rel=&quot;external&quot; href=&quot;http://git-scm.com/&quot;&gt;Git&lt;/a&gt; is awesome; it does source control
-&lt;em&gt;right&lt;/em&gt;, gives me powerful tools, and isn&#39;t a hassle to set up - even for a
+&lt;em&gt;right&lt;/em&gt;, gives me powerful tools, and isn’t a hassle to set up - even for a
 small project like this. &lt;a rel=&quot;external&quot; href=&quot;http://github.com/&quot;&gt;Github&lt;/a&gt; is also awesome; it makes
 collaboration with other coders - even just one, in my case - easy, organized,
 and fun.&lt;/p&gt;
 &lt;p&gt;One of my favorite git features is &lt;em&gt;revert&lt;/em&gt;. It allows you to automatically
-inverse a previous change. Here&#39;s an example from TransportDroidIL:
+inverse a previous change. Here’s an example from TransportDroidIL:
 &lt;a rel=&quot;external&quot; href=&quot;https://github.com/lutzky/TransportDroidIL/commit/0e194de5b8f24f85a3b4931963a06743525dacf8&quot;&gt;0e194de&lt;/a&gt;.
-This commit reverts a previous &quot;cleanup&quot; commit in the autocompletion code -
+This commit reverts a previous “cleanup” commit in the autocompletion code -
 allegedly, I was keeping two copies of the autocompletion option list for no
 reason: One as a &lt;code&gt;LinkedList&amp;lt;string&amp;gt;&lt;/code&gt;, and one internal to the
 AutoCompleteTextView which I can access via an &lt;code&gt;ArrayAdapter&amp;lt;string&amp;gt;&lt;/code&gt;. Turns out
 that my &lt;code&gt;LinkedList&amp;lt;string&amp;gt;&lt;/code&gt; copy is necessary, because the &lt;code&gt;ArrayAdapter&amp;lt;string&amp;gt;&lt;/code&gt;
-always behaves as though it&#39;s empty, so it cannot truly be read from. Despite
-having performed a few commits since that bad &quot;fix&quot;, git was very helpful in
+always behaves as though it’s empty, so it cannot truly be read from. Despite
+having performed a few commits since that bad “fix”, git was very helpful in
 letting me revert that particular change, showing me the conflicts this
 operation causes, and allowing me to fix them. The lesson is an important one:
 Make small, manageable commits. Git is optimized for this, as commits are local
 (no need to contact the server until a &lt;em&gt;push&lt;/em&gt;).&lt;/p&gt;
-&lt;p&gt;Developing for Android makes a lot of sense when using Eclipse. I&#39;m a VIM
+&lt;p&gt;Developing for Android makes a lot of sense when using Eclipse. I’m a VIM
 junkie, and generally dislike IDEs. Eclipse is slow and heavy - but it gets the
-job done, and it does it very well. It&#39;s a bit weird that a plugin is required
-to manage color schemes - but it exists. It&#39;s &lt;strong&gt;very&lt;/strong&gt; weird (and quite
-annoying) that it doesn&#39;t remove end-of-line white-space, and doesn&#39;t have an
+job done, and it does it very well. It’s a bit weird that a plugin is required
+to manage color schemes - but it exists. It’s &lt;strong&gt;very&lt;/strong&gt; weird (and quite
+annoying) that it doesn’t remove end-of-line white-space, and doesn’t have an
 option to do this. This makes git complain. There &lt;em&gt;is&lt;/em&gt; an option to add
-&quot;clean-up&quot; settings which are activated on every save, but this is far too
-cumbersome and might change code I didn&#39;t intend to change (which becomes
+“clean-up” settings which are activated on every save, but this is far too
+cumbersome and might change code I didn’t intend to change (which becomes
 confusing in the revision log). Still, the excellent debugging, JUnit and
 logcat support are worth it.&lt;/p&gt;
 &lt;p&gt;Logcat is another awesome feature of Android. Every logged line has both a
-&quot;Tag&quot; (usually defined per-class) and a severity. Logs can be filtered with a
+“Tag” (usually defined per-class) and a severity. Logs can be filtered with a
 different severity for each tag, and still - one can use the same logcat to
-show messages from anything running on the Android device at the moment. It&#39;s
+show messages from anything running on the Android device at the moment. It’s
 basically Syslog done better.&lt;/p&gt;
 &lt;p&gt;One last point is about Hebrew. This has been a problem with Android for quite
 a while; for example, in a stock Android 2.3.3, numbers embedded in Hebrew
 string appear backwards. Fixes exist, and are implemented in most Israeli ROMs,
-especially the ones distributed by phone carriers - but they&#39;re different, and
-sometimes don&#39;t work for all applications. This causes numbers to appear
+especially the ones distributed by phone carriers - but they’re different, and
+sometimes don’t work for all applications. This causes numbers to appear
 backwards in TransportDroidIL, which in turn caused me to implement an
 &lt;a rel=&quot;external&quot; href=&quot;https://github.com/lutzky/TransportDroidIL/commit/713a9bd89547763776bb8a1c991ceb23bd6426c5&quot;&gt;ugly&lt;/a&gt; &lt;a rel=&quot;external&quot; href=&quot;https://github.com/lutzky/TransportDroidIL/commit/6ba21053a8e981882bd0b1f808f257979a2bf488&quot;&gt;hack&lt;/a&gt;. I hope the upcoming Ice Cream Sandwich
 release fixes this.&lt;/p&gt;
@@ -72,16 +72,16 @@ release fixes this.&lt;/p&gt;
           <description xml:base="https://lutzky.net/pr-preview/pr-6/posts/upcoming-features-in-transportdroidil/">&lt;!-- markdownlint-disable MD013 --&gt;
 &lt;p&gt;Hello everyone, TransportDroidIL 1.0 will be released this month. It has quite a few new features:&lt;/p&gt;
 &lt;ol&gt;
-&lt;li&gt;Separate &quot;Source&quot;, &quot;Destination&quot; and &quot;Time&quot; fields. This is much better for
+&lt;li&gt;Separate “Source”, “Destination” and “Time” fields. This is much better for
 auto-completion as well.&lt;/li&gt;
-&lt;li&gt;Automatic location-based detection of &quot;Source&quot;. Hopefully you&#39;ll find the
+&lt;li&gt;Automatic location-based detection of “Source”. Hopefully you’ll find the
 interface for this unobtrusive.&lt;/li&gt;
-&lt;li&gt;Quick reversal of &quot;Source&quot; and &quot;Destination&quot;, for your return trip.&lt;/li&gt;
+&lt;li&gt;Quick reversal of “Source” and “Destination”, for your return trip.&lt;/li&gt;
 &lt;li&gt;A new settings screen, with:
 &lt;ul&gt;
 &lt;li&gt;Provider selection (currently Egged or MOT)&lt;/li&gt;
 &lt;li&gt;A small attempt at right-to-left fixes for non-supporting devices.&lt;/li&gt;
-&lt;li&gt;A &quot;clear history&quot; button&lt;/li&gt;
+&lt;li&gt;A “clear history” button&lt;/li&gt;
 &lt;/ul&gt;
 &lt;/li&gt;
 &lt;/ol&gt;
@@ -99,8 +99,8 @@ latest sources. You can also report issues there.&lt;/p&gt;
           <author>Ohad Lutzky</author>
           <link>https://lutzky.net/pr-preview/pr-6/posts/transport-droid-il/</link>
           <guid>https://lutzky.net/pr-preview/pr-6/posts/transport-droid-il/</guid>
-          <description xml:base="https://lutzky.net/pr-preview/pr-6/posts/transport-droid-il/">&lt;p&gt;After a couple of days&#39; messing with it, I&#39;m releasing it: &lt;em&gt;Transport Droid
-IL&lt;/em&gt;! It&#39;s a handy little app for querying &lt;a rel=&quot;external&quot; href=&quot;http://egged.co.il/&quot;&gt;Egged&#39;s site&lt;/a&gt;,
+          <description xml:base="https://lutzky.net/pr-preview/pr-6/posts/transport-droid-il/">&lt;p&gt;After a couple of days’ messing with it, I’m releasing it: &lt;em&gt;Transport Droid
+IL&lt;/em&gt;! It’s a handy little app for querying &lt;a rel=&quot;external&quot; href=&quot;http://egged.co.il/&quot;&gt;Egged’s site&lt;/a&gt;,
 as well as the new &lt;a rel=&quot;external&quot; href=&quot;http://bus.gov.il/&quot;&gt;Ministry of Transportation site&lt;/a&gt;, on
 transportation information. This is pretty beta, but seems to work well enough.&lt;/p&gt;
 &lt;p&gt;More info, source code:
@@ -116,11 +116,11 @@ transportation information. This is pretty beta, but seems to work well enough.&
           <link>https://lutzky.net/pr-preview/pr-6/posts/setting-up-hebrew-android-fonts-on-your-avd-emulator/</link>
           <guid>https://lutzky.net/pr-preview/pr-6/posts/setting-up-hebrew-android-fonts-on-your-avd-emulator/</guid>
           <description xml:base="https://lutzky.net/pr-preview/pr-6/posts/setting-up-hebrew-android-fonts-on-your-avd-emulator/">&lt;p&gt;There are several good guides for installing &lt;a rel=&quot;external&quot; href=&quot;http://benyossef.com/&quot;&gt;Gilad
-Ben-Yossef&lt;/a&gt;&#39;s excellent Hebdroid fonts on physical
-Android devices, but those don&#39;t really work with the Android SDK&#39;s emulator -
-changes to the &lt;code&gt;system&lt;/code&gt; directory aren&#39;t persistent. Here&#39;s how to get around
+Ben-Yossef&lt;/a&gt;’s excellent Hebdroid fonts on physical
+Android devices, but those don’t really work with the Android SDK’s emulator -
+changes to the &lt;code&gt;system&lt;/code&gt; directory aren’t persistent. Here’s how to get around
 that:&lt;/p&gt;
-&lt;p&gt;First, a few downloads. You&#39;ll need:&lt;/p&gt;
+&lt;p&gt;First, a few downloads. You’ll need:&lt;/p&gt;
 &lt;!-- markdownlint-disable MD013 --&gt;
 &lt;ol&gt;
 &lt;li&gt;The android emulator (presumably you already have this, if not, you can get
@@ -129,7 +129,7 @@ it at &lt;a rel=&quot;external&quot; href=&quot;http://developer.android.com/&qu
 &lt;li&gt;&lt;a rel=&quot;external&quot; href=&quot;http://code.google.com/p/unyaffs/&quot;&gt;unyaffs&lt;/a&gt;, which will extract the &lt;code&gt;system.img&lt;/code&gt; file&lt;/li&gt;
 &lt;li&gt;&lt;a rel=&quot;external&quot; href=&quot;http://www.aleph1.co.uk/gitweb?p=yaffs2/.git;a=snapshot;h=69808485ec796bfa2b4806f91828281eccd0827b;sf=tgz&quot;&gt;A snapshot of
 yaffs2&lt;/a&gt;,
-which will create our new &lt;code&gt;system.img&lt;/code&gt; file. This is actually today&#39;s
+which will create our new &lt;code&gt;system.img&lt;/code&gt; file. This is actually today’s
 snapshot from the git repository, which worked for me. For later versions,
 take a look at &lt;a rel=&quot;external&quot; href=&quot;http://www.yaffs.net/node/346&quot;&gt;the git repository&lt;/a&gt;.&lt;/li&gt;
 &lt;/ol&gt;
@@ -139,7 +139,7 @@ snapshot, and run &lt;code&gt;make&lt;/code&gt; in the &lt;code&gt;utils&lt;/cod
 somewhere in your &lt;code&gt;$PATH&lt;/code&gt; for convenience.&lt;/p&gt;
 &lt;p&gt;Now we can get to work. First, locate your &lt;code&gt;system.img&lt;/code&gt; file. It should be
 within your Android SDK directory, under &lt;code&gt;platforms/android-3/images&lt;/code&gt; (or
-whatever version you&#39;re emulating). We&#39;ll extract that - create a temporary
+whatever version you’re emulating). We’ll extract that - create a temporary
 directory, say &lt;code&gt;/tmp/system.img.hebdroid&lt;/code&gt;, and &lt;code&gt;cd&lt;/code&gt; to it. Then run:&lt;/p&gt;
 &lt;pre class=&quot;giallo z-l-code z-d-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;unyaffs /path/to/system.img&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
 &lt;p&gt;The whole &lt;code&gt;/system&lt;/code&gt; filesystem should be extracted. Now extract the &lt;code&gt;ttf&lt;/code&gt; files
@@ -159,31 +159,31 @@ work. Happy hacking!&lt;/p&gt;
           <author>Ohad Lutzky</author>
           <link>https://lutzky.net/pr-preview/pr-6/posts/android/</link>
           <guid>https://lutzky.net/pr-preview/pr-6/posts/android/</guid>
-          <description xml:base="https://lutzky.net/pr-preview/pr-6/posts/android/">&lt;p&gt;I&#39;ve finally gotten the chance to get one of those newfangled Android phones.&lt;/p&gt;
-&lt;p&gt;I&#39;ve recently &quot;bought&quot; a &lt;a rel=&quot;external&quot; href=&quot;http://en.wikipedia.org/wiki/Samsung_Galaxy&quot;&gt;Samsung Galaxy
+          <description xml:base="https://lutzky.net/pr-preview/pr-6/posts/android/">&lt;p&gt;I’ve finally gotten the chance to get one of those newfangled Android phones.&lt;/p&gt;
+&lt;p&gt;I’ve recently “bought” a &lt;a rel=&quot;external&quot; href=&quot;http://en.wikipedia.org/wiki/Samsung_Galaxy&quot;&gt;Samsung Galaxy
 Android&lt;/a&gt; phone (the older i7500,
-not the newer i9000 &quot;S&quot;) model. It&#39;s a seriously serious upgrade from my old
+not the newer i9000 “S”) model. It’s a seriously serious upgrade from my old
 &lt;a rel=&quot;external&quot; href=&quot;http://en.wikipedia.org/wiki/Nokia_6120_classic&quot;&gt;Nokia 6120 Classic&lt;/a&gt;, and as I
-broke the 6120&#39;s screen and reverted back to my trusty old &lt;a rel=&quot;external&quot; href=&quot;http://en.wikipedia.org/wiki/Nokia_6070&quot;&gt;Nokia
-6070&lt;/a&gt; (which I couldn&#39;t even get to
+broke the 6120’s screen and reverted back to my trusty old &lt;a rel=&quot;external&quot; href=&quot;http://en.wikipedia.org/wiki/Nokia_6070&quot;&gt;Nokia
+6070&lt;/a&gt; (which I couldn’t even get to
 run the GMail app), I was quite a happy camper switching to a modern phone.&lt;/p&gt;
-&lt;p&gt;The whole idea of Android has always been very appealing to me - Nokia&#39;s
+&lt;p&gt;The whole idea of Android has always been very appealing to me - Nokia’s
 software has been declining in quality, and while Motorola and Samsung have
 always made excellent hardware, they could never get the knack of good
 software. Google has. Problem solved, right?&lt;/p&gt;
-&lt;p&gt;The Android software is miles ahead of anything I&#39;ve ever seen, including
+&lt;p&gt;The Android software is miles ahead of anything I’ve ever seen, including
 iPhone. I now have connectivity everywhere, and apps to sync all of my favorite
 things - GMail and Google Calendar are included, GTasks is great for tasks,
 Paperdroid is great for Read It Later, NewsRob is great for Google Reader. The
 Facebook and Twidroyd applications are also quite nice, and the convenience has
 me using those networks more. I even have nifty stuff like Transdroid, a
 Transmission web client which is actually very good at &lt;strong&gt;adding&lt;/strong&gt; torrents
-while I&#39;m away, so they&#39;re done by the time I get home. I get my reading done
+while I’m away, so they’re done by the time I get home. I get my reading done
 with Aldiko and ACV (for comics). Even Israeli sites have some good
 applications up, such as YNet and &lt;a rel=&quot;external&quot; href=&quot;http://d.co.il/&quot;&gt;Dapei Zahav&lt;/a&gt; have a nice
-Android app, though not as nice as their iPhone ones. And of course, there&#39;s
+Android app, though not as nice as their iPhone ones. And of course, there’s
 the wonderful &lt;a rel=&quot;external&quot; href=&quot;http://waze.co.il/&quot;&gt;Waze&lt;/a&gt;, which is the most Israeli solution to
-the road congestion problem I&#39;ve ever seen. I&#39;ve even had the chance to do some
+the road congestion problem I’ve ever seen. I’ve even had the chance to do some
 on-foot navigation with Google Maps, which is also handy.&lt;/p&gt;
 &lt;p&gt;The phone itself has a beautiful AMOLED screen, great audio quality (comes with
 quite a good set of headphones as well), and looks sleek. The touchscreen is
@@ -191,32 +191,32 @@ responsive enough (though not anywhere near new Android devices nor the
 iPhone/iPod touch), and it even comes with a free extra 8GB SD card, for a
 total of 16GB.&lt;/p&gt;
 &lt;p&gt;And now, to rant.&lt;/p&gt;
-&lt;p&gt;Battery life isn&#39;t what is should be - the phone is awesome, I want to use it,
-and it can barely get through the day - especially if I&#39;m doing heavy stuff
-like Waze (GPS + Data + screen is always on + voice), but even if I&#39;m just
+&lt;p&gt;Battery life isn’t what is should be - the phone is awesome, I want to use it,
+and it can barely get through the day - especially if I’m doing heavy stuff
+like Waze (GPS + Data + screen is always on + voice), but even if I’m just
 surfing casually. The unlock button is located inconveniently on the bottom
 part of the right side, just above the camera button. The home button is
-located between the Back and Send buttons, meaning it&#39;s very easy to hit by
-accident; it&#39;s not even labeled. The CPU isn&#39;t always fast enough to keep
+located between the Back and Send buttons, meaning it’s very easy to hit by
+accident; it’s not even labeled. The CPU isn’t always fast enough to keep
 everything completely smooth, and while this is generally acceptable, it gets
 rather irksome in odd places: If you turn on screen auto-rotation (which uses
 more battery power), rotation takes a while and might be accidental. However,
 there is no &lt;em&gt;manual&lt;/em&gt; screen rotation option as far as I can tell.&lt;/p&gt;
 &lt;p&gt;As a music player (relating to my previous post), the device works well enough -
-but I couldn&#39;t, for the life of me, get Hebrew support in ID3 tags (no matter
+but I couldn’t, for the life of me, get Hebrew support in ID3 tags (no matter
 what the encoding is), and only a limited subset of ID3 tag versions is
 supported, and everything works much better with Ogg files.&lt;/p&gt;
-&lt;p&gt;The flaws I&#39;ve mentioned are relatively minor and nitpicky - for Waze, you can
+&lt;p&gt;The flaws I’ve mentioned are relatively minor and nitpicky - for Waze, you can
 use the car charger (which comes with the phone, thankfully). The buttons are
 OK after some getting used to (and installing the excellent AnySoftKeyboard),
-and operation is generally smooth. However, there is a major issue I can&#39;t wrap
+and operation is generally smooth. However, there is a major issue I can’t wrap
 my head around - the shipped firmware is 1.5 cupcake, and there are absolutely
 zero updates available from Samsung. There is a semi-official leaked 1.6 update
-which, as I&#39;ve heard, is quite buggy. An awesome guy called
+which, as I’ve heard, is quite buggy. An awesome guy called
 &lt;a rel=&quot;external&quot; href=&quot;http://www.drakaz.com/&quot;&gt;drakaz&lt;/a&gt; has been working on a Froyo (2.2) port for the
-Galaxy, which I really should check out, but Samsung&#39;s behavior on this topic
+Galaxy, which I really should check out, but Samsung’s behavior on this topic
 is inexcusable in my opinion.&lt;/p&gt;
-&lt;p&gt;All-in-all, however, I&#39;m happy with my phone. It&#39;s a joy to use, and the price
+&lt;p&gt;All-in-all, however, I’m happy with my phone. It’s a joy to use, and the price
 is hard to beat - free with my phone plan, provided I can rake up a bill of
 150₪ (which I can, with some help from the 70₪ 1GB data plan, which comes in
 quite handy). My next phone will, however, probably not be a Samsung.&lt;/p&gt;

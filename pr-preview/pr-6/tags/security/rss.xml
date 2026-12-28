@@ -17,15 +17,15 @@
           <description xml:base="https://lutzky.net/pr-preview/pr-6/posts/clevis-tang-proxmox/">&lt;!-- markdownlint-disable MD052 --&gt;
 &lt;!-- cSpell: word Shamir LUKS Technion homelab oneshot --&gt;
 &lt;p&gt;I run a few small home servers, some of which contain sensitive personal
-backups. I want to protect against the &quot;physical server burglary&quot; threat
+backups. I want to protect against the “physical server burglary” threat
 vector, but also want to avoid entering passwords as much as I can. In &lt;a href=&quot;https://lutzky.net/pr-preview/pr-6/posts/preload-key/&quot;&gt;a
-previous post&lt;/a&gt;, I set up an &quot;enter password before rebooting&quot;
-mechanism, that works reasonably well if you &lt;em&gt;know in advance&lt;/em&gt; you&#39;re going to
-reboot. I&#39;ve since refined my approach, and am happier with the solution.&lt;/p&gt;
+previous post&lt;/a&gt;, I set up an “enter password before rebooting”
+mechanism, that works reasonably well if you &lt;em&gt;know in advance&lt;/em&gt; you’re going to
+reboot. I’ve since refined my approach, and am happier with the solution.&lt;/p&gt;
 &lt;p&gt;The main idea is using &lt;a rel=&quot;external&quot; href=&quot;https://github.com/latchset/clevis&quot;&gt;clevis and tang&lt;/a&gt;.
 This is a system that allows a variety of encryption systems (including
 whole-disk LUKS encryption) to decrypt themselves using a network host running a
-&quot;tang&quot; server. This server doesn&#39;t actually hold the full keys - instead, &lt;em&gt;Superb
+“tang” server. This server doesn’t actually hold the full keys - instead, &lt;em&gt;Superb
 &lt;a rel=&quot;external&quot; href=&quot;https://en.wikipedia.org/wiki/Adi_Shamir&quot;&gt;Shamir&lt;/a&gt; Shenanigans&lt;/em&gt; are used to share
 the secret between the client and server, so both need to be available for
 decryption.&lt;/p&gt;
@@ -37,28 +37,28 @@ running on the machine; he was probably outlining his paper &lt;a rel=&quot;exte
 Countermeasures: the Case of AES&lt;/a&gt;.
 Because this was for an undergrad audience, he gave a quick introduction about
 how CPU caches work; the entire talk was easy-to-follow and super-engaging.
-Later that day, we had an ordinary &quot;computer architecture&quot; class, where the
+Later that day, we had an ordinary “computer architecture” class, where the
 professor struggled to explain, in two hours, how a CPU cache works - to a
-lower level of detail than Shamir&#39;s talk, and much less clearly. This is not a
+lower level of detail than Shamir’s talk, and much less clearly. This is not a
 dig at the second professor - Shamir is just that good.&lt;/p&gt;
 &lt;/blockquote&gt;
 &lt;p&gt;I run my various homelab servers as VMs on a &lt;a rel=&quot;external&quot; href=&quot;https://www.proxmox.com&quot;&gt;proxmox&lt;/a&gt; host. Specifically, I
 run:&lt;/p&gt;
 &lt;ul&gt;
-&lt;li&gt;Several non-encrypted machines, so any outage in the decryption system doesn&#39;t
+&lt;li&gt;Several non-encrypted machines, so any outage in the decryption system doesn’t
 affect their reliability&lt;/li&gt;
 &lt;li&gt;A tang host, whole-disk encrypted with LUKS, which requires a passkey on boot&lt;/li&gt;
-&lt;li&gt;One or more &quot;ordinary&quot; encrypted machines (also whole-disk encrypted with
+&lt;li&gt;One or more “ordinary” encrypted machines (also whole-disk encrypted with
 LUKS), which, on boot, look for the tang host for decryption&lt;sup class=&quot;footnote-reference&quot; id=&quot;fr-also-passkey-1&quot;&gt;&lt;a href=&quot;https://lutzky.net/pr-preview/pr-6/posts/clevis-tang-proxmox/#fn-also-passkey&quot;&gt;[1]&lt;/a&gt;&lt;/sup&gt;&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;This system is quite effective:&lt;/p&gt;
 &lt;ul&gt;
-&lt;li&gt;If anyone steals my machine, even though it includes the tang server, it&#39;d
-still be useless to them - they wouldn&#39;t be able to boot it.&lt;/li&gt;
-&lt;li&gt;If I reboot any VM, including the &quot;ordinary&quot; encrypted machines, no password
+&lt;li&gt;If anyone steals my machine, even though it includes the tang server, it’d
+still be useless to them - they wouldn’t be able to boot it.&lt;/li&gt;
+&lt;li&gt;If I reboot any VM, including the “ordinary” encrypted machines, no password
 is required.&lt;/li&gt;
-&lt;li&gt;A password &lt;em&gt;is&lt;/em&gt; required for rebooting the tang host - but since that&#39;s &lt;em&gt;all&lt;/em&gt;
-it runs, it&#39;s very rare I need to reboot it. Thanks to &lt;a rel=&quot;external&quot; href=&quot;https://ubuntu.com/security/livepatch&quot;&gt;LivePatch&lt;/a&gt;, it even
+&lt;li&gt;A password &lt;em&gt;is&lt;/em&gt; required for rebooting the tang host - but since that’s &lt;em&gt;all&lt;/em&gt;
+it runs, it’s very rare I need to reboot it. Thanks to &lt;a rel=&quot;external&quot; href=&quot;https://ubuntu.com/security/livepatch&quot;&gt;LivePatch&lt;/a&gt;, it even
 gets kernel updates without rebooting.&lt;/li&gt;
 &lt;li&gt;If I need to reboot the entire proxmox host, all non-encrypted machines will
 still work immediately. Because proxmox itself is accessible (with my
@@ -66,11 +66,11 @@ password), I can remote in and input the passphrase for the tang host.&lt;/li&gt
 &lt;/ul&gt;
 &lt;blockquote class=&quot;markdown-alert-important&quot;&gt;
 &lt;p&gt;Although you can use the proxmox mobile app to input the password on the tang
-host, it (at the time of writing) seems to handle the &quot;shift&quot; key incorrectly;
-I just use a (longer) passphrase which doesn&#39;t require that key (i.e. mostly
+host, it (at the time of writing) seems to handle the “shift” key incorrectly;
+I just use a (longer) passphrase which doesn’t require that key (i.e. mostly
 lowercase letters, dashes, numbers).&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;p&gt;Clevis and tang can also be used outside of LUKS. I&#39;ve cobbled together some ZFS
+&lt;p&gt;Clevis and tang can also be used outside of LUKS. I’ve cobbled together some ZFS
 support, which I run on my NAS. First, I create my half-key local file:&lt;/p&gt;
 &lt;pre class=&quot;giallo z-l-code z-d-code&quot; &gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt;$&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; read&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; -&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;s&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt; |&lt;/span&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt; clevis&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; encrypt&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; tang&lt;/span&gt;&lt;span class=&quot;z-l-15 z-d-16&quot;&gt; \&lt;/span&gt;&lt;/span&gt;
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;    &amp;#39;&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;{&amp;quot;url&amp;quot;:&amp;quot;http://tang-server.localdomain&amp;quot;}&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;&amp;#39;&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; -&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;y&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt; &amp;gt;&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; zfs_key.jwe&lt;/span&gt;&lt;/span&gt;
@@ -98,11 +98,11 @@ support, which I run on my NAS. First, I create my half-key local file:&lt;/p&gt
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;[Install]&lt;/span&gt;&lt;/span&gt;
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;WantedBy&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;=&lt;/span&gt;&lt;span&gt;zfs-mount.service&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
 &lt;p&gt;With zfs as well, I can still manually input the key if necessary; I keep my
-keys in &lt;a rel=&quot;external&quot; href=&quot;https://github.com/dani-garcia/vaultwarden&quot;&gt;VaultWarden&lt;/a&gt; as well, meaning they&#39;re backed up on multiple
+keys in &lt;a rel=&quot;external&quot; href=&quot;https://github.com/dani-garcia/vaultwarden&quot;&gt;VaultWarden&lt;/a&gt; as well, meaning they’re backed up on multiple
 devices.&lt;/p&gt;
 &lt;p&gt;Overall, this seems like a fairly solid tradeoff between security, reliability,
 and convenience. It is significantly more robust than &lt;a href=&quot;https://lutzky.net/pr-preview/pr-6/posts/preload-key/&quot;&gt;my previous
-solution&lt;/a&gt;, and I&#39;m quite happy with it.&lt;/p&gt;
+solution&lt;/a&gt;, and I’m quite happy with it.&lt;/p&gt;
 &lt;section class=&quot;footnotes&quot;&gt;
 &lt;ol class=&quot;footnotes-list&quot;&gt;
 &lt;li id=&quot;fn-also-passkey&quot;&gt;
@@ -124,9 +124,9 @@ solution&lt;/a&gt;, and I&#39;m quite happy with it.&lt;/p&gt;
 &lt;li&gt;Store the key on the same server as the encrypted disk&lt;/li&gt;
 &lt;li&gt;Store the key on detachable media, attached to the same server as the encrypted disk&lt;/li&gt;
 &lt;li&gt;Store the key on a different server&lt;/li&gt;
-&lt;li&gt;Store the key in your brain (this is known as a &quot;passphrase&quot; or &quot;password&quot;)&lt;/li&gt;
+&lt;li&gt;Store the key in your brain (this is known as a “passphrase” or “password”)&lt;/li&gt;
 &lt;/ul&gt;
-&lt;p&gt;Using a separate server is a bit more complicated than I&#39;d like to go (and is not always supported, e.g. in the free version of TrueNAS Core), and storing the key on the same server won&#39;t protect me in case the server is stolen. For my usecase, it&#39;s an easily burgler-accessible NUC. Detchable media will have to remain attached, as I want to be able to reboot remotely (I&#39;ve heard some interesting suggestions, e.g. &quot;store the key in a USB key glued to your desk so the burgler will probably just disconnect it from the server&quot;). The last option is the simplest and most convenient, except when rebooting.&lt;/p&gt;
+&lt;p&gt;Using a separate server is a bit more complicated than I’d like to go (and is not always supported, e.g. in the free version of TrueNAS Core), and storing the key on the same server won’t protect me in case the server is stolen. For my usecase, it’s an easily burgler-accessible NUC. Detchable media will have to remain attached, as I want to be able to reboot remotely (I’ve heard some interesting suggestions, e.g. “store the key in a USB key glued to your desk so the burgler will probably just disconnect it from the server”). The last option is the simplest and most convenient, except when rebooting.&lt;/p&gt;
 &lt;p&gt;When rebooting an encrypted system that uses a passphrase, you essentially have to do the following:&lt;/p&gt;
 &lt;ol&gt;
 &lt;li&gt;Learn that a reboot is required (about once every 12 days on my server, for a kernel security update)&lt;/li&gt;
@@ -134,17 +134,17 @@ solution&lt;/a&gt;, and I&#39;m quite happy with it.&lt;/p&gt;
 &lt;li&gt;Wait for it to reboot&lt;/li&gt;
 &lt;li&gt;Connect to the server again to input the passphrases&lt;/li&gt;
 &lt;/ol&gt;
-&lt;p&gt;I always hate actions with a &quot;wait&quot; part to them, so I figured - wouldn&#39;t it be nice to input the passphrases as part of the reboot process? That way I essentially shave off steps 3 and 4. The idea is to allow &lt;em&gt;just the next boot&lt;/em&gt; to load the encrypted bits without entering any passwords, authorized by, well, someone who knows the relevant passwords. Hopefully burglars aren&#39;t sophisticated enough to target my machine on kernel patch days.&lt;/p&gt;
+&lt;p&gt;I always hate actions with a “wait” part to them, so I figured - wouldn’t it be nice to input the passphrases as part of the reboot process? That way I essentially shave off steps 3 and 4. The idea is to allow &lt;em&gt;just the next boot&lt;/em&gt; to load the encrypted bits without entering any passwords, authorized by, well, someone who knows the relevant passwords. Hopefully burglars aren’t sophisticated enough to target my machine on kernel patch days.&lt;/p&gt;
 &lt;p&gt;My particular system uses ZFS-on-linux with a couple of encrypted filesystems, and the following is an implementation using systemd and Go. I do think the idea is useful enough for other passphrase-encrypted systems (e.g. LUKS).&lt;/p&gt;
 &lt;p&gt;The overall design is:&lt;/p&gt;
 &lt;ol&gt;
 &lt;li&gt;Before rebooting, you run the go binary on the server as root. It will:
 &lt;ol&gt;
 &lt;li&gt;Figure out which ZFS filesystems currently have a loaded key&lt;/li&gt;
-&lt;li&gt;Ask for the password for those (and check that it&#39;s correct)&lt;/li&gt;
+&lt;li&gt;Ask for the password for those (and check that it’s correct)&lt;/li&gt;
 &lt;li&gt;Create &lt;code&gt;/zfs-reboot-passphrase.sh&lt;/code&gt; with the passphrases embedded
 &lt;ul&gt;
-&lt;li&gt;&lt;code&gt;shellescape&lt;/code&gt; turns out to be useful, as &lt;code&gt;fmt.Sprintf(&quot;%q&quot;, password)&lt;/code&gt; insists on using double quotes, which doesn&#39;t prevent bash from interpreting strings.&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;shellescape&lt;/code&gt; turns out to be useful, as &lt;code&gt;fmt.Sprintf(&quot;%q&quot;, password)&lt;/code&gt; insists on using double quotes, which doesn’t prevent bash from interpreting strings.&lt;/li&gt;
 &lt;/ul&gt;
 &lt;/li&gt;
 &lt;/ol&gt;
@@ -156,7 +156,7 @@ solution&lt;/a&gt;, and I&#39;m quite happy with it.&lt;/p&gt;
 &lt;/ol&gt;
 &lt;/li&gt;
 &lt;/ol&gt;
-&lt;p&gt;The specific implementation isn&#39;t super-clean nor important, but I&#39;m attaching it as-is (buyer beware) for completeness. Hopefully it serves as inspiration for something useful.&lt;/p&gt;
+&lt;p&gt;The specific implementation isn’t super-clean nor important, but I’m attaching it as-is (buyer beware) for completeness. Hopefully it serves as inspiration for something useful.&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;&lt;code&gt;/lib/systemd/system/zfs-reboot-passphrase.service&lt;/code&gt;:&lt;/strong&gt;&lt;/p&gt;
 &lt;pre class=&quot;giallo z-l-code z-d-code&quot; &gt;&lt;code data-lang=&quot;ini&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;[&lt;/span&gt;&lt;span class=&quot;z-l-13 z-d-12&quot;&gt;Unit&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;]&lt;/span&gt;&lt;/span&gt;
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;Description&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;=&lt;/span&gt;&lt;span&gt;Mount remaining ZFS filesystems with passphrase&lt;/span&gt;&lt;/span&gt;
@@ -319,7 +319,7 @@ solution&lt;/a&gt;, and I&#39;m quite happy with it.&lt;/p&gt;
           <link>https://lutzky.net/pr-preview/pr-6/posts/security-project/</link>
           <guid>https://lutzky.net/pr-preview/pr-6/posts/security-project/</guid>
           <description xml:base="https://lutzky.net/pr-preview/pr-6/posts/security-project/">&lt;p&gt;This site gets indexed by the almighty google. &lt;a rel=&quot;external&quot; href=&quot;http://lebmtg.hyperphp.com&quot;&gt;This
-link&lt;/a&gt; is part of a security project I&#39;m doing for
+link&lt;/a&gt; is part of a security project I’m doing for
 my CS degree.&lt;/p&gt;
 &lt;blockquote&gt;
 &lt;p&gt;The was part of project BadSense. See the &lt;a rel=&quot;external&quot; href=&quot;http://webcourse.cs.technion.ac.il/236349/Winter2012-2013/ho/WCFiles/2007-2-google_hacking_report.pdf&quot;&gt;BadSense report&lt;/a&gt;&lt;/p&gt;
@@ -332,7 +332,7 @@ my CS degree.&lt;/p&gt;
           <author>Ohad Lutzky</author>
           <link>https://lutzky.net/pr-preview/pr-6/posts/why-vista-worries-me/</link>
           <guid>https://lutzky.net/pr-preview/pr-6/posts/why-vista-worries-me/</guid>
-          <description xml:base="https://lutzky.net/pr-preview/pr-6/posts/why-vista-worries-me/">&lt;p&gt;I&#39;ve heard &lt;a rel=&quot;external&quot; href=&quot;http://www.twit.tv/sn77&quot;&gt;the latest Security Now&lt;/a&gt;, regarding the
+          <description xml:base="https://lutzky.net/pr-preview/pr-6/posts/why-vista-worries-me/">&lt;p&gt;I’ve heard &lt;a rel=&quot;external&quot; href=&quot;http://www.twit.tv/sn77&quot;&gt;the latest Security Now&lt;/a&gt;, regarding the
 debate between Dave Marsh and Peter Guttman on DRM in Windows Vista. While a
 few good points were made, the major one - in my opinion - was not.&lt;/p&gt;
 &lt;p&gt;DRM, in a practical sense, is deeply flawed: The idea is to give you your
@@ -342,46 +342,46 @@ the decryption key for the media, and the idea is that Media Player will verify
 that you are allowed to listen to the song, and only then decrypt it - as it is
 played.&lt;/p&gt;
 &lt;p&gt;However, something is clearly wrong here - both the encrypted media and the
-decryption key are sitting locally on your computer. It&#39;s like giving you a
+decryption key are sitting locally on your computer. It’s like giving you a
 locked box, as well as a butler (which will live in your house, where you
 presumably have a shotgun) with the key, and telling the butler not to open the
 box for anyone unauthorized. That is, you can open the Windows Media Player
 executable with your favorite hex editor, and dig away for the key. This is, of
 course, very complicated to do - but there are advanced ways of finding these
-keys, and once they&#39;re found - they&#39;re out. That&#39;s why we keep hearing about
-WMA and iTunes&#39; equivalent format being cracked every once in a while, when
+keys, and once they’re found - they’re out. That’s why we keep hearing about
+WMA and iTunes’ equivalent format being cracked every once in a while, when
 they change it. No matter how sophisticated the DRM, you still get both the
 locked box and the key. They might build bigger butlers, but we can build
 deadlier shotguns. (Sorry for the violent analogy, but DRM kinda does that to
 me ;))&lt;/p&gt;
 &lt;p&gt;So, what can the *AA/Microsoft/Apple/DRM scapegoats inc. do about this? Well,
 they could supposedly have Windows recognize that you are trying to view the
-Windows Media Player executable, and stop you (I&#39;d be surprised if they haven&#39;t
+Windows Media Player executable, and stop you (I’d be surprised if they haven’t
 done this yet). However, currently you can still, for example, run Linux on the
 computer, and use that to view the executable. And if, by some crazy
 coincidence, all variants of Linux stop you from viewing the executable - you
-can pick your favorite, change the source code so it doesn&#39;t, and use that. To
+can pick your favorite, change the source code so it doesn’t, and use that. To
 stop you from running whatever unprotected operating system you want, changes
 to the hardware must be made.&lt;/p&gt;
 &lt;p&gt;This is exactly what worries me about Vista. For the first time, we are seeing
 major effects like HDMI/HDCP, where the operating system interacts with the
-hardware directly to figure out exactly what the user is or isn&#39;t allowed to
-do. Also, Vista boasts the &quot;Trustworthy Computing&quot; project, which is all too
-reminiscent of &quot;Trusted Computing&quot; - a project in which, through integrating
+hardware directly to figure out exactly what the user is or isn’t allowed to
+do. Also, Vista boasts the “Trustworthy Computing” project, which is all too
+reminiscent of “Trusted Computing” - a project in which, through integrating
 protection from the bottom of the hardware (with a TPM, Trusted Platform Module
 chip) to the top of the software, the computer verifies that it is only running
 authorized operating systems, which run only authorized programs.&lt;/p&gt;
-&lt;p&gt;Now, the media companies would love this. Say HD-DVD&#39;s been completely cracked,
+&lt;p&gt;Now, the media companies would love this. Say HD-DVD’s been completely cracked,
 and an alternative, open-source, unprotected player has been released. If your
-system is TPM-protected, it simply won&#39;t allow this software to run. Your own
+system is TPM-protected, it simply won’t allow this software to run. Your own
 compiled applications can be forbidden from running as well, seeing as their
 source code just might be the HD-DVD cracking code. Unauthorized operating
 systems would, naturally, not be allowed to run.&lt;/p&gt;
-&lt;p&gt;Now, I&#39;m not explicitly blaming Microsoft for this. Fact of the matter is, the
-protection they&#39;ve built into Vista, although probably (for the reasons I&#39;ve
+&lt;p&gt;Now, I’m not explicitly blaming Microsoft for this. Fact of the matter is, the
+protection they’ve built into Vista, although probably (for the reasons I’ve
 mentioned) insufficient, was required by the media companies in order for
 HD-DVD support to be (legally/technically) possible in Vista. Would Microsoft
-go so far as to enable the horror scenario I&#39;ve pictured above? Probably not.
+go so far as to enable the horror scenario I’ve pictured above? Probably not.
 But I do believe we all need to be aware of the risks, just to be on the safe
 side.&lt;/p&gt;
 </description>
@@ -392,7 +392,7 @@ side.&lt;/p&gt;
           <author>Ohad Lutzky</author>
           <link>https://lutzky.net/pr-preview/pr-6/posts/i-know-where-waldo-is/</link>
           <guid>https://lutzky.net/pr-preview/pr-6/posts/i-know-where-waldo-is/</guid>
-          <description xml:base="https://lutzky.net/pr-preview/pr-6/posts/i-know-where-waldo-is/">&lt;p&gt;Well, penny knows. But I have proof she knows...&lt;/p&gt;
+          <description xml:base="https://lutzky.net/pr-preview/pr-6/posts/i-know-where-waldo-is/">&lt;p&gt;Well, penny knows. But I have proof she knows…&lt;/p&gt;
 &lt;p&gt;&lt;a rel=&quot;external&quot; href=&quot;http://www.wisdom.weizmann.ac.il/~naor/PUZZLES/waldo.html&quot;&gt;http://www.wisdom.weizmann.ac.il/~naor/PUZZLES/waldo.html&lt;/a&gt;&lt;/p&gt;
 </description>
       </item>

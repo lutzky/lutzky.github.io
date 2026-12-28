@@ -20,9 +20,9 @@
         <id>https://lutzky.net/pr-preview/pr-6/posts/multiple-library-versions/</id>
         
         <content type="html" xml:base="https://lutzky.net/pr-preview/pr-6/posts/multiple-library-versions/">&lt;!-- markdownlint-disable MD013 --&gt;
-&lt;p&gt;Working with vendor code in C can get very tricky, especially when you except breaking changes to occur. Especially when you have multiple binaries depending on that vendor code, updating at different times, necessitating different live versions. Let&#39;s explore.&lt;/p&gt;
+&lt;p&gt;Working with vendor code in C can get very tricky, especially when you except breaking changes to occur. Especially when you have multiple binaries depending on that vendor code, updating at different times, necessitating different live versions. Let’s explore.&lt;/p&gt;
 &lt;h2 id=&quot;introduction&quot;&gt;Introduction&lt;/h2&gt;
-&lt;p&gt;Assume you&#39;re working with an external vendor, who is providing you with code
+&lt;p&gt;Assume you’re working with an external vendor, who is providing you with code
 for a wonderful function &lt;code&gt;getFoo&lt;/code&gt;:&lt;/p&gt;
 &lt;pre class=&quot;giallo z-l-code z-d-code&quot; &gt;&lt;code data-lang=&quot;cpp&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-8 z-l-i z-d-5 z-d-i&quot;&gt;//&lt;/span&gt;&lt;span class=&quot;z-l-8 z-l-i z-d-5 z-d-i&quot;&gt; foo.h version 1.2.3&lt;/span&gt;&lt;/span&gt;
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
@@ -58,7 +58,7 @@ However, this library will change in the future, in several ways:&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;For C, this is usually caused by changes to macros&lt;/li&gt;
 &lt;li&gt;For C++, a plethora of reasons: Virtual function reimplementation, function
-inlining, new private data members...&lt;/li&gt;
+inlining, new private data members…&lt;/li&gt;
 &lt;/ul&gt;
 &lt;/li&gt;
 &lt;li&gt;Source-incompatible changes - these will require you to change your source
@@ -80,7 +80,7 @@ servers and developer boxes will need to be able to have multiple versions of
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt;objdump&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; -&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;x&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; libfoo.so.1.2.3&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt; |&lt;/span&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt; grep&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; SONAME&lt;/span&gt;&lt;/span&gt;
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-8 z-l-i z-d-5 z-d-i&quot;&gt;#&lt;/span&gt;&lt;span class=&quot;z-l-8 z-l-i z-d-5 z-d-i&quot;&gt; SONAME               libfoo.so.1&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
 &lt;p&gt;The guarantee the upstream vendor should give is this: As long as &lt;code&gt;SONAME&lt;/code&gt;
-doesn&#39;t change, binary compatibility will be retained.&lt;/p&gt;
+doesn’t change, binary compatibility will be retained.&lt;/p&gt;
 &lt;p&gt;Now, you (or, preferably, your package manager) should install the package on your machine like so:&lt;/p&gt;
 &lt;pre class=&quot;giallo z-l-code z-d-code&quot; &gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt;mkdir&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; -&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;p&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; /usr/include/foo1&lt;/span&gt;&lt;/span&gt;
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt;cp&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; foo.h&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; /usr/include/foo1&lt;/span&gt;&lt;/span&gt;
@@ -88,7 +88,7 @@ doesn&#39;t change, binary compatibility will be retained.&lt;/p&gt;
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt;ldconfig&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; -&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;v&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt; |&lt;/span&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt; grep&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; libfoo&lt;/span&gt;&lt;/span&gt;
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-8 z-l-i z-d-5 z-d-i&quot;&gt;#&lt;/span&gt;&lt;span class=&quot;z-l-8 z-l-i z-d-5 z-d-i&quot;&gt; libfoo.so.1 -&amp;gt; libfoo.so.1.2.3&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
 &lt;p&gt;Now, traditionally &lt;em&gt;another&lt;/em&gt; symlink &lt;code&gt;libfoo.so&lt;/code&gt; -&amp;gt; &lt;code&gt;libfoo.so.1.2.3&lt;/code&gt; would be
-created, so you could compile &lt;code&gt;barApp&lt;/code&gt; with &lt;code&gt;-lfoo&lt;/code&gt;. However, here&#39;s an
+created, so you could compile &lt;code&gt;barApp&lt;/code&gt; with &lt;code&gt;-lfoo&lt;/code&gt;. However, here’s an
 alternative:&lt;/p&gt;
 &lt;pre class=&quot;giallo z-l-code z-d-code&quot; &gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt;gcc&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; -&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;I/usr/include/foo1&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; -&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;l:libfoo.so.1&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; barApp.c&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; -&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;o&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; barApp&lt;/span&gt;&lt;/span&gt;
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt;ldd&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; barApp&lt;/span&gt;&lt;/span&gt;
@@ -124,7 +124,7 @@ headers. No problem:&lt;/p&gt;
 &lt;p&gt;The &lt;a rel=&quot;external&quot; href=&quot;http://www.debian.org/doc/debian-policy/ch-sharedlibs.html#s-sharedlibs-runtime&quot;&gt;Debian policy guide&lt;/a&gt; states that &lt;code&gt;-dev&lt;/code&gt; packages should include
 the &lt;code&gt;libfoo.so&lt;/code&gt; symlink. However, this would cause a conflict between the
 &lt;code&gt;-dev&lt;/code&gt; packages for two different generations of &lt;code&gt;libfoo&lt;/code&gt;. I am curious as to
-how this problem is solved &quot;in the wild&quot;, as I&#39;m sure Debian have good reasons
+how this problem is solved “in the wild”, as I’m sure Debian have good reasons
 for suggesting this.&lt;/p&gt;
 </content>
         
@@ -141,17 +141,17 @@ for suggesting this.&lt;/p&gt;
         <link rel="alternate" type="text/html" href="https://lutzky.net/pr-preview/pr-6/posts/faster-languages/"/>
         <id>https://lutzky.net/pr-preview/pr-6/posts/faster-languages/</id>
         
-        <content type="html" xml:base="https://lutzky.net/pr-preview/pr-6/posts/faster-languages/">&lt;p&gt;Due to an exercise in an AI course, I&#39;m forced to confront an old nemesis -
+        <content type="html" xml:base="https://lutzky.net/pr-preview/pr-6/posts/faster-languages/">&lt;p&gt;Due to an exercise in an AI course, I’m forced to confront an old nemesis -
 C++. Part of the reason is that the exercise contains a time-limited
 tournament, and the code needs to run very quickly. Another reason is, I guess,
 the fact that C++ serves as a sort of lowest common denominator in the course
 (which used, by the way, to be taught in LISP, along with the language).&lt;/p&gt;
-&lt;p&gt;I never liked C++ language much. As a matter of fact, I prefer C. I&#39;ve been
+&lt;p&gt;I never liked C++ language much. As a matter of fact, I prefer C. I’ve been
 going over some old code for a project, which needed to use DBus to talk to
 NetworkManager. &lt;a href=&quot;/2007/09/16/exception-handling-decorators-and-python/&quot;&gt;Back then&lt;/a&gt; I wrote it using Python, embedded in C - it
 seemed easier at the time, due to lack of documentation. After hunting around,
-I figured out how to do most of the stuff I wanted in C, using DBus&#39;s GLib API.&lt;/p&gt;
-&lt;p&gt;In this process, the most helpful bit of documentation turned out to be GLib&#39;s.
+I figured out how to do most of the stuff I wanted in C, using DBus’s GLib API.&lt;/p&gt;
+&lt;p&gt;In this process, the most helpful bit of documentation turned out to be GLib’s.
 GLib looks like a wonderful library to get big-program stuff done relatively
 nicely in C, without mucking about in C++. Exception handling (of sorts),
 object-oriented programming (of sorts) as well as garbage collection (of sorts)
@@ -187,7 +187,7 @@ are implemented in a usable way, and extremely well-documented.&lt;/p&gt;
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt;        if&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt; _nm_dbus_exception&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;(&lt;/span&gt;&lt;span&gt;e&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;,&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;NoDevices&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;)&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;:&lt;/span&gt;&lt;/span&gt;
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt;            return&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt; [&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;]&lt;/span&gt;&lt;span class=&quot;z-l-8 z-l-i z-d-5 z-d-i&quot;&gt; #&lt;/span&gt;&lt;span class=&quot;z-l-8 z-l-i z-d-5 z-d-i&quot;&gt; No devices means list of devices is empty&lt;/span&gt;&lt;/span&gt;
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt;        else&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt; raise&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
-&lt;p&gt;...into this C gem:&lt;/p&gt;
+&lt;p&gt;…into this C gem:&lt;/p&gt;
 &lt;pre class=&quot;giallo z-l-code z-d-code&quot; &gt;&lt;code data-lang=&quot;cpp&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-13 z-d-12&quot;&gt;#&lt;/span&gt;&lt;span class=&quot;z-l-13 z-d-12&quot;&gt;define&lt;/span&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt; DBUS_SERVICE_NM&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;org.freedesktop.NetworkManager&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-13 z-d-12&quot;&gt;#&lt;/span&gt;&lt;span class=&quot;z-l-13 z-d-12&quot;&gt;define&lt;/span&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt; DBUS_PATH_NM&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;/org/freedesktop/NetworkManager&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-13 z-d-12&quot;&gt;#&lt;/span&gt;&lt;span class=&quot;z-l-13 z-d-12&quot;&gt;define&lt;/span&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt; DBUS_INTERFACE_NM&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;org.freedesktop.NetworkManager&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;

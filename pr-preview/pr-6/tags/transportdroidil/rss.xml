@@ -26,15 +26,15 @@
 &lt;p&gt;לצערי, האפליקציה TransportDroidIL הפסיקה לפעול, והסיבה היא כזו שלא מאפשרת תיקון. אני ממליץ בחום על החלופה &lt;a rel=&quot;external&quot; href=&quot;https://play.google.com/store/apps/details?id=com.google.android.apps.maps&quot;&gt;Google Maps&lt;/a&gt;.&lt;/p&gt;
 &lt;h2 id=&quot;sh-lvt-vtshvbvt&quot;&gt;שאלות ותשובות&lt;/h2&gt;
 &lt;h3 id=&quot;lmh-h-plyqtsyh-hpsyqh-l-bvd&quot;&gt;למה האפליקציה הפסיקה לעבוד?&lt;/h3&gt;
-&lt;p&gt;האפליקציה TransportDroidIL פועלת ע&quot;י בקשת נתונים מאתר אגד או משרד אתר התחבורה, תוך שימוש במנגנון ה&quot;שפה חופשית&quot;. שני האתרים השתנו בצורות שונות, שלא מאפשרות לאפליקציה לפעול יותר:&lt;/p&gt;
+&lt;p&gt;האפליקציה TransportDroidIL פועלת ע“י בקשת נתונים מאתר אגד או משרד אתר התחבורה, תוך שימוש במנגנון ה“שפה חופשית“. שני האתרים השתנו בצורות שונות, שלא מאפשרות לאפליקציה לפעול יותר:&lt;/p&gt;
 &lt;ul&gt;
-&lt;li&gt;ב&lt;a rel=&quot;external&quot; href=&quot;http://bus.gov.il&quot;&gt;אתר משרד התחבורה&lt;/a&gt;, מנגנון ה&quot;שפה חופשית&quot; כבר לא עובד כלל - קופצת ההודעה &lt;code&gt;[object Object]&lt;/code&gt;, ומאחורי הקלעים ניתן לראות שהאתר לא מקבל מרכיב ה&quot;שפה החופשית&quot; תשובה.&lt;/li&gt;
-&lt;li&gt;באתר &lt;a rel=&quot;external&quot; href=&quot;http://egged.co.il&quot;&gt;אגד&lt;/a&gt;, מנגנון ה&quot;שפה החופשית&quot; עדיין פועל,והשתנה יחסית מעט, ויכול בהחלט להיות אפשרי לגרום לאפליקציה לעבוד איתו שוב, אבל...&lt;/li&gt;
+&lt;li&gt;ב&lt;a rel=&quot;external&quot; href=&quot;http://bus.gov.il&quot;&gt;אתר משרד התחבורה&lt;/a&gt;, מנגנון ה“שפה חופשית“ כבר לא עובד כלל - קופצת ההודעה &lt;code&gt;[object Object]&lt;/code&gt;, ומאחורי הקלעים ניתן לראות שהאתר לא מקבל מרכיב ה“שפה החופשית“ תשובה.&lt;/li&gt;
+&lt;li&gt;באתר &lt;a rel=&quot;external&quot; href=&quot;http://egged.co.il&quot;&gt;אגד&lt;/a&gt;, מנגנון ה“שפה החופשית“ עדיין פועל,והשתנה יחסית מעט, ויכול בהחלט להיות אפשרי לגרום לאפליקציה לעבוד איתו שוב, אבל…&lt;/li&gt;
 &lt;/ul&gt;
 &lt;h3 id=&quot;rg-rg-b-tsm-h-plyqtsyh-l-vshh-shvm-dbr-vmby-h-t-kl-hntvnym-m-trym-qyymym-z-lmh-ktbt-vth&quot;&gt;רגע רגע, בעצם האפליקציה לא עושה שום דבר ומביאה את כל הנתונים מאתרים קיימים? אז למה כתבת אותה?&lt;/h3&gt;
 &lt;p&gt;נכון! הסיבה שכתבתי את האפליקציה הייתה שהאתרים האלה, בספטמבר 2010, לא היו מותאמים לטלפונים ניידים והשימוש בהם מהנייד היה כאב-ראש מוחלט. למעשה, &lt;a rel=&quot;external&quot; href=&quot;http://bus.gov.il&quot;&gt;אתר משרד התחבורה&lt;/a&gt; עדיין לא מותאם, ונראה כיום דומה מאוד לאיך שאתר אגד נראה ב-2010. האפליקציה הייתה מיועדת אך ורק לתת ממשק משתמש נוח יותר לאותם האתרים.&lt;/p&gt;
-&lt;p&gt;למרבה השמחה, אתר &lt;a rel=&quot;external&quot; href=&quot;http://egged.co.il&quot;&gt;אגד&lt;/a&gt; מותאם כיום בצורה פחות-או-יותר סבירה לטלפונים ניידים. לא מושלם, אבל בהחלט שמיש. אך, חשוב מכל...&lt;/p&gt;
-&lt;h3 id=&quot;btkl-s-ysh-plyqtsyvt-yvtr-mvtslkhvt-kmv-google-maps-z-lmh-lhshtmsh-b-trym-h-lh-bkll&quot;&gt;בתכל&#39;ס יש אפליקציות יותר מוצלחות, כמו Google Maps, אז למה להשתמש באתרים האלה בכלל?&lt;/h3&gt;
+&lt;p&gt;למרבה השמחה, אתר &lt;a rel=&quot;external&quot; href=&quot;http://egged.co.il&quot;&gt;אגד&lt;/a&gt; מותאם כיום בצורה פחות-או-יותר סבירה לטלפונים ניידים. לא מושלם, אבל בהחלט שמיש. אך, חשוב מכל…&lt;/p&gt;
+&lt;h3 id=&quot;btkl-s-ysh-plyqtsyvt-yvtr-mvtslkhvt-kmv-google-maps-z-lmh-lhshtmsh-b-trym-h-lh-bkll&quot;&gt;בתכל’ס יש אפליקציות יותר מוצלחות, כמו Google Maps, אז למה להשתמש באתרים האלה בכלל?&lt;/h3&gt;
 &lt;p&gt;אין יותר סיבה! ב-2010 Google Maps אמנם לא סיפקה מידע תחבורה ציבורית בישראל, אבל כיום המידע קיים שם בצורה מלאה ומקיפה. המידע מגיע לגוגל ישירות מ&lt;a rel=&quot;external&quot; href=&quot;https://data.gov.il/dataset/383&quot;&gt;אתר מאגרי המידע הממשלתיים&lt;/a&gt;, בפורמט GTFS המותאם לכך. זו האפליקציה בה אני משתמש כיום.&lt;/p&gt;
 &lt;p&gt;המידע המסופק הוא, כמו תמיד, מידע של לוחות זמנים ולא מידע זמן-אמת. כולי תקווה שחברות האוטובוסים יתחילו לפרסם מידע זמן-אמת בפורמט &lt;a rel=&quot;external&quot; href=&quot;https://developers.google.com/transit/gtfs-realtime/?hl=en&quot;&gt;GTFS-realtime&lt;/a&gt;, אשר יגרום לכך ש-Google Maps ואפליקציות אחרות יוכלו להראות מידע מציאות יותר על זמן הגעת האוטובוסים.&lt;/p&gt;
 &lt;h3 id=&quot;my-pytkh-t-h-plyqtsyh-vmh-hqshr-shlv-l-nyyn&quot;&gt;מי פיתח את האפליקציה ומה הקשר שלו לעניין?&lt;/h3&gt;
@@ -57,44 +57,44 @@ Android phone.&lt;/p&gt;
 &lt;p&gt;Source control is super important. Mistakes will be made, other coders will
 want to join in, and experimental features will want to be in their own
 branches. &lt;a rel=&quot;external&quot; href=&quot;http://git-scm.com/&quot;&gt;Git&lt;/a&gt; is awesome; it does source control
-&lt;em&gt;right&lt;/em&gt;, gives me powerful tools, and isn&#39;t a hassle to set up - even for a
+&lt;em&gt;right&lt;/em&gt;, gives me powerful tools, and isn’t a hassle to set up - even for a
 small project like this. &lt;a rel=&quot;external&quot; href=&quot;http://github.com/&quot;&gt;Github&lt;/a&gt; is also awesome; it makes
 collaboration with other coders - even just one, in my case - easy, organized,
 and fun.&lt;/p&gt;
 &lt;p&gt;One of my favorite git features is &lt;em&gt;revert&lt;/em&gt;. It allows you to automatically
-inverse a previous change. Here&#39;s an example from TransportDroidIL:
+inverse a previous change. Here’s an example from TransportDroidIL:
 &lt;a rel=&quot;external&quot; href=&quot;https://github.com/lutzky/TransportDroidIL/commit/0e194de5b8f24f85a3b4931963a06743525dacf8&quot;&gt;0e194de&lt;/a&gt;.
-This commit reverts a previous &quot;cleanup&quot; commit in the autocompletion code -
+This commit reverts a previous “cleanup” commit in the autocompletion code -
 allegedly, I was keeping two copies of the autocompletion option list for no
 reason: One as a &lt;code&gt;LinkedList&amp;lt;string&amp;gt;&lt;/code&gt;, and one internal to the
 AutoCompleteTextView which I can access via an &lt;code&gt;ArrayAdapter&amp;lt;string&amp;gt;&lt;/code&gt;. Turns out
 that my &lt;code&gt;LinkedList&amp;lt;string&amp;gt;&lt;/code&gt; copy is necessary, because the &lt;code&gt;ArrayAdapter&amp;lt;string&amp;gt;&lt;/code&gt;
-always behaves as though it&#39;s empty, so it cannot truly be read from. Despite
-having performed a few commits since that bad &quot;fix&quot;, git was very helpful in
+always behaves as though it’s empty, so it cannot truly be read from. Despite
+having performed a few commits since that bad “fix”, git was very helpful in
 letting me revert that particular change, showing me the conflicts this
 operation causes, and allowing me to fix them. The lesson is an important one:
 Make small, manageable commits. Git is optimized for this, as commits are local
 (no need to contact the server until a &lt;em&gt;push&lt;/em&gt;).&lt;/p&gt;
-&lt;p&gt;Developing for Android makes a lot of sense when using Eclipse. I&#39;m a VIM
+&lt;p&gt;Developing for Android makes a lot of sense when using Eclipse. I’m a VIM
 junkie, and generally dislike IDEs. Eclipse is slow and heavy - but it gets the
-job done, and it does it very well. It&#39;s a bit weird that a plugin is required
-to manage color schemes - but it exists. It&#39;s &lt;strong&gt;very&lt;/strong&gt; weird (and quite
-annoying) that it doesn&#39;t remove end-of-line white-space, and doesn&#39;t have an
+job done, and it does it very well. It’s a bit weird that a plugin is required
+to manage color schemes - but it exists. It’s &lt;strong&gt;very&lt;/strong&gt; weird (and quite
+annoying) that it doesn’t remove end-of-line white-space, and doesn’t have an
 option to do this. This makes git complain. There &lt;em&gt;is&lt;/em&gt; an option to add
-&quot;clean-up&quot; settings which are activated on every save, but this is far too
-cumbersome and might change code I didn&#39;t intend to change (which becomes
+“clean-up” settings which are activated on every save, but this is far too
+cumbersome and might change code I didn’t intend to change (which becomes
 confusing in the revision log). Still, the excellent debugging, JUnit and
 logcat support are worth it.&lt;/p&gt;
 &lt;p&gt;Logcat is another awesome feature of Android. Every logged line has both a
-&quot;Tag&quot; (usually defined per-class) and a severity. Logs can be filtered with a
+“Tag” (usually defined per-class) and a severity. Logs can be filtered with a
 different severity for each tag, and still - one can use the same logcat to
-show messages from anything running on the Android device at the moment. It&#39;s
+show messages from anything running on the Android device at the moment. It’s
 basically Syslog done better.&lt;/p&gt;
 &lt;p&gt;One last point is about Hebrew. This has been a problem with Android for quite
 a while; for example, in a stock Android 2.3.3, numbers embedded in Hebrew
 string appear backwards. Fixes exist, and are implemented in most Israeli ROMs,
-especially the ones distributed by phone carriers - but they&#39;re different, and
-sometimes don&#39;t work for all applications. This causes numbers to appear
+especially the ones distributed by phone carriers - but they’re different, and
+sometimes don’t work for all applications. This causes numbers to appear
 backwards in TransportDroidIL, which in turn caused me to implement an
 &lt;a rel=&quot;external&quot; href=&quot;https://github.com/lutzky/TransportDroidIL/commit/713a9bd89547763776bb8a1c991ceb23bd6426c5&quot;&gt;ugly&lt;/a&gt; &lt;a rel=&quot;external&quot; href=&quot;https://github.com/lutzky/TransportDroidIL/commit/6ba21053a8e981882bd0b1f808f257979a2bf488&quot;&gt;hack&lt;/a&gt;. I hope the upcoming Ice Cream Sandwich
 release fixes this.&lt;/p&gt;
@@ -109,16 +109,16 @@ release fixes this.&lt;/p&gt;
           <description xml:base="https://lutzky.net/pr-preview/pr-6/posts/upcoming-features-in-transportdroidil/">&lt;!-- markdownlint-disable MD013 --&gt;
 &lt;p&gt;Hello everyone, TransportDroidIL 1.0 will be released this month. It has quite a few new features:&lt;/p&gt;
 &lt;ol&gt;
-&lt;li&gt;Separate &quot;Source&quot;, &quot;Destination&quot; and &quot;Time&quot; fields. This is much better for
+&lt;li&gt;Separate “Source”, “Destination” and “Time” fields. This is much better for
 auto-completion as well.&lt;/li&gt;
-&lt;li&gt;Automatic location-based detection of &quot;Source&quot;. Hopefully you&#39;ll find the
+&lt;li&gt;Automatic location-based detection of “Source”. Hopefully you’ll find the
 interface for this unobtrusive.&lt;/li&gt;
-&lt;li&gt;Quick reversal of &quot;Source&quot; and &quot;Destination&quot;, for your return trip.&lt;/li&gt;
+&lt;li&gt;Quick reversal of “Source” and “Destination”, for your return trip.&lt;/li&gt;
 &lt;li&gt;A new settings screen, with:
 &lt;ul&gt;
 &lt;li&gt;Provider selection (currently Egged or MOT)&lt;/li&gt;
 &lt;li&gt;A small attempt at right-to-left fixes for non-supporting devices.&lt;/li&gt;
-&lt;li&gt;A &quot;clear history&quot; button&lt;/li&gt;
+&lt;li&gt;A “clear history” button&lt;/li&gt;
 &lt;/ul&gt;
 &lt;/li&gt;
 &lt;/ol&gt;
@@ -136,8 +136,8 @@ latest sources. You can also report issues there.&lt;/p&gt;
           <author>Ohad Lutzky</author>
           <link>https://lutzky.net/pr-preview/pr-6/posts/transport-droid-il/</link>
           <guid>https://lutzky.net/pr-preview/pr-6/posts/transport-droid-il/</guid>
-          <description xml:base="https://lutzky.net/pr-preview/pr-6/posts/transport-droid-il/">&lt;p&gt;After a couple of days&#39; messing with it, I&#39;m releasing it: &lt;em&gt;Transport Droid
-IL&lt;/em&gt;! It&#39;s a handy little app for querying &lt;a rel=&quot;external&quot; href=&quot;http://egged.co.il/&quot;&gt;Egged&#39;s site&lt;/a&gt;,
+          <description xml:base="https://lutzky.net/pr-preview/pr-6/posts/transport-droid-il/">&lt;p&gt;After a couple of days’ messing with it, I’m releasing it: &lt;em&gt;Transport Droid
+IL&lt;/em&gt;! It’s a handy little app for querying &lt;a rel=&quot;external&quot; href=&quot;http://egged.co.il/&quot;&gt;Egged’s site&lt;/a&gt;,
 as well as the new &lt;a rel=&quot;external&quot; href=&quot;http://bus.gov.il/&quot;&gt;Ministry of Transportation site&lt;/a&gt;, on
 transportation information. This is pretty beta, but seems to work well enough.&lt;/p&gt;
 &lt;p&gt;More info, source code:

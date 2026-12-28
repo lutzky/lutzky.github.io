@@ -15,7 +15,7 @@
           <link>https://lutzky.net/pr-preview/pr-6/posts/fakefile/</link>
           <guid>https://lutzky.net/pr-preview/pr-6/posts/fakefile/</guid>
           <description xml:base="https://lutzky.net/pr-preview/pr-6/posts/fakefile/">&lt;!-- markdownlint-disable MD013 --&gt;
-&lt;p&gt;I&#39;ve recently been rewriting a mess of bash, tcsh and Python code as a Python script, and this has proven interesting to test. I&#39;ve written a tiny Python library called &lt;code&gt;fakefile&lt;/code&gt; to help out with it, so I can write code like this:&lt;/p&gt;
+&lt;p&gt;I’ve recently been rewriting a mess of bash, tcsh and Python code as a Python script, and this has proven interesting to test. I’ve written a tiny Python library called &lt;code&gt;fakefile&lt;/code&gt; to help out with it, so I can write code like this:&lt;/p&gt;
 &lt;pre class=&quot;giallo z-l-code z-d-code&quot; &gt;&lt;code data-lang=&quot;python&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt;import&lt;/span&gt;&lt;span&gt; fakefile&lt;/span&gt;&lt;/span&gt;
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt;import&lt;/span&gt;&lt;span&gt; unittest&lt;/span&gt;&lt;/span&gt;
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt;import&lt;/span&gt;&lt;span&gt; mock&lt;/span&gt;&lt;/span&gt;
@@ -38,7 +38,7 @@
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-8 z-l-i z-d-5 z-d-i&quot;&gt;                                    #&lt;/span&gt;&lt;span class=&quot;z-l-8 z-l-i z-d-5 z-d-i&quot;&gt; No file &amp;quot;existing_file&amp;quot; will be read!&lt;/span&gt;&lt;/span&gt;
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-10 z-l-i z-d-10 z-d-i&quot;&gt;        self&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;assertEquals&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;(&lt;/span&gt;&lt;span&gt;faker&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;z-l-14 z-l-i z-d-11 z-d-i&quot;&gt;files&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;[&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-5 z-l-i z-d-7 z-d-i&quot;&gt;somefile&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;]&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;.&lt;/span&gt;&lt;span&gt;file_contents&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;,&lt;/span&gt;&lt;/span&gt;
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;                          &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;correct output&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;)&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
-&lt;p&gt;The library is available on github as &lt;a rel=&quot;external&quot; href=&quot;http://github.com/lutzky/fakefile&quot;&gt;lutzky/fakefile&lt;/a&gt;. Naturally, however, it turns out I&#39;ve been outdone by Google&#39;s &lt;a rel=&quot;external&quot; href=&quot;https://pypi.python.org/pypi/pyfakefs&quot;&gt;pyfakefs&lt;/a&gt;. They have some clever bast^H^H^H^Hgooglers working there!&lt;/p&gt;
+&lt;p&gt;The library is available on github as &lt;a rel=&quot;external&quot; href=&quot;http://github.com/lutzky/fakefile&quot;&gt;lutzky/fakefile&lt;/a&gt;. Naturally, however, it turns out I’ve been outdone by Google’s &lt;a rel=&quot;external&quot; href=&quot;https://pypi.python.org/pypi/pyfakefs&quot;&gt;pyfakefs&lt;/a&gt;. They have some clever bast^H^H^H^Hgooglers working there!&lt;/p&gt;
 </description>
       </item>
       <item>
@@ -47,20 +47,20 @@
           <author>Ohad Lutzky</author>
           <link>https://lutzky.net/pr-preview/pr-6/posts/translationese/</link>
           <guid>https://lutzky.net/pr-preview/pr-6/posts/translationese/</guid>
-          <description xml:base="https://lutzky.net/pr-preview/pr-6/posts/translationese/">&lt;p&gt;As part of my M.Sc. studies, I&#39;ve recently completed a small laboratory project
-in natural language processing. I&#39;ve learned quite a bit from it, and had a
+          <description xml:base="https://lutzky.net/pr-preview/pr-6/posts/translationese/">&lt;p&gt;As part of my M.Sc. studies, I’ve recently completed a small laboratory project
+in natural language processing. I’ve learned quite a bit from it, and had a
 chance to use a few of my favorite technologies.&lt;/p&gt;
 &lt;p&gt;The project was coded in Python, which is &lt;em&gt;not&lt;/em&gt; my favorite programming
 language - Ruby is. However, since Python is more popular at my workplace, and
-seems to have a richer ecosystem around it (sometimes, at any rate), I&#39;ve grown
-to love it almost as much over the years. It&#39;s quick, easy, and has fantastic
+seems to have a richer ecosystem around it (sometimes, at any rate), I’ve grown
+to love it almost as much over the years. It’s quick, easy, and has fantastic
 libraries; specifically, for this project, we made heavy use of the &lt;a rel=&quot;external&quot; href=&quot;http://nltk.org&quot;&gt;Natural
 Language Toolkit&lt;/a&gt;. We used Git for source control and Github
 for hosting, Travis for continuous integration, and ReadTheDocs for
 documentation. All of these culminate in the project being handed in as a
 single link: &lt;a rel=&quot;external&quot; href=&quot;http://github.com/lutzky/translationese&quot;&gt;http://github.com/lutzky/translationese&lt;/a&gt;.&lt;/p&gt;
 &lt;p&gt;The translationese project is a re-implementation of the concepts presented in
-&quot;On The Features Of Translationese&quot;, an article describing an attempt to
+“On The Features Of Translationese”, an article describing an attempt to
 automatically distinguish between texts written in English originally, and
 texts translated to English from a different language. Since this turned to be
 an easy problem, the focus was to determine what specific &lt;em&gt;features&lt;/em&gt; of a given
@@ -75,44 +75,44 @@ coded only after a (failing) unit test for it was written. This helped keep the
 code modular, and made refactoring (which happened quite a bit) easy and safe.
 The resulting design proved to be quite flexible, as I will shortly explain.&lt;/p&gt;
 &lt;p&gt;&lt;a rel=&quot;external&quot; href=&quot;http://en.wikipedia.org/wiki/Support_vector_machine&quot;&gt;SVM&lt;/a&gt; is a form of
-&lt;em&gt;machine learning&lt;/em&gt;. Simply put, it&#39;s a method of teaching a machine to
-distinguish between two categories of &quot;points&quot; (in our case, &quot;translated&quot; and
-&quot;original&quot;). The SVM is given two such sets, and tries to draw a &quot;line&quot; (or,
+&lt;em&gt;machine learning&lt;/em&gt;. Simply put, it’s a method of teaching a machine to
+distinguish between two categories of “points” (in our case, “translated” and
+“original”). The SVM is given two such sets, and tries to draw a “line” (or,
 generally, a hyperplane) separating them. Afterwards, it should be able to
 classify new points (without being told which set they belong to) by which side
 of the line they are. The following image (Wikipedia) shows a simple,
 two-dimensional case (the red line properly distinguishing the two sets):&lt;/p&gt;
 &lt;p&gt;&lt;img src=&quot;http://upload.wikimedia.org/wikipedia/commons/b/b5/Svm_separating_hyperplanes_%28SVG%29.svg&quot; alt=&quot;SVM Separating hyperplanes&quot; /&gt;&lt;/p&gt;
-&lt;p&gt;For our case, each &lt;em&gt;&quot;property&quot;&lt;/em&gt; took a block of text, and translated it to an
+&lt;p&gt;For our case, each &lt;em&gt;“property”&lt;/em&gt; took a block of text, and translated it to an
 &lt;em&gt;n&lt;/em&gt;-dimensional point. For some properties, the dimension was quite extreme.
 For example, the property of character trigrams gives each coordinate the value
-of &quot;how many times does each permutation of three consecutive letters appear in
-the text&quot;. There are 17,576 such permutations, so each text became a point in a
+of “how many times does each permutation of three consecutive letters appear in
+the text”. There are 17,576 such permutations, so each text became a point in a
 17,576-dimensional space. These points were fed into an SVM algorithm
 implemented in &lt;a rel=&quot;external&quot; href=&quot;http://www.cs.waikato.ac.nz/ml/weka&quot;&gt;Weka&lt;/a&gt;.&lt;/p&gt;
 &lt;p&gt;During the final presentation of the project, we explained that the
 particularly high-dimensionality properties proved to be too much for Weka (it
 would use up all available RAM), so smaller sample sizes were used for those.
-However, we were told that using sparse vector representation as Weka&#39;s input
+However, we were told that using sparse vector representation as Weka’s input
 could allow it to be more efficient. Fortunately, our design proved to be
 robust enough that I could implement (and test) the change during the
 presentation (&lt;a rel=&quot;external&quot; href=&quot;https://github.com/lutzky/translationese/commit/12786459ef41d64963fd19433ba86dd71acc0e92&quot;&gt;1278645&lt;/a&gt;).  Indeed, we now had no problems with the
 high-dimensionality properties, and repeated our runs, updating the
-documentation (after we were given our grade...)&lt;/p&gt;
-&lt;p&gt;There&#39;s a somewhat eerie aspect to this project. Having used SVM, I have no
+documentation (after we were given our grade…)&lt;/p&gt;
+&lt;p&gt;There’s a somewhat eerie aspect to this project. Having used SVM, I have no
 idea how it works. While I know exactly how my Python code works, and exactly
-what the SVM algorithm does, I still don&#39;t know how to tell a translated text
+what the SVM algorithm does, I still don’t know how to tell a translated text
 from one written in English originally. Even looking at the SVM output, which
 details exactly what the resulting classifier does, the data is the result of
-analyzing thousands of texts, and something of an &quot;intuition&quot; the classifier
-has generated from its &quot;experience&quot;; certainly not a formal algorithm that I
+analyzing thousands of texts, and something of an “intuition” the classifier
+has generated from its “experience”; certainly not a formal algorithm that I
 can read and understand. While I could read it and painstakingly apply it
-manually to text, I&#39;d be blindly following a program which I do not understand,
-much like a Rubik&#39;s Cube novice following an algorithm, not (yet) understanding
+manually to text, I’d be blindly following a program which I do not understand,
+much like a Rubik’s Cube novice following an algorithm, not (yet) understanding
 why it solves the cube, and being quite surprised when it does. With the high
 complexity of the resulting classifier (for example - for every three letters,
-look up its index in a 17,576-entry list and increment it by a factor), I&#39;d
-have no chance of ever understanding how it works. In essence, I&#39;ve written
+look up its index in a 17,576-entry list and increment it by a factor), I’d
+have no chance of ever understanding how it works. In essence, I’ve written
 code to have my computer learn how to do something, but it cannot practically
 teach me what it has learned.&lt;/p&gt;
 </description>
@@ -123,17 +123,17 @@ teach me what it has learned.&lt;/p&gt;
           <author>Ohad Lutzky</author>
           <link>https://lutzky.net/pr-preview/pr-6/posts/faster-languages/</link>
           <guid>https://lutzky.net/pr-preview/pr-6/posts/faster-languages/</guid>
-          <description xml:base="https://lutzky.net/pr-preview/pr-6/posts/faster-languages/">&lt;p&gt;Due to an exercise in an AI course, I&#39;m forced to confront an old nemesis -
+          <description xml:base="https://lutzky.net/pr-preview/pr-6/posts/faster-languages/">&lt;p&gt;Due to an exercise in an AI course, I’m forced to confront an old nemesis -
 C++. Part of the reason is that the exercise contains a time-limited
 tournament, and the code needs to run very quickly. Another reason is, I guess,
 the fact that C++ serves as a sort of lowest common denominator in the course
 (which used, by the way, to be taught in LISP, along with the language).&lt;/p&gt;
-&lt;p&gt;I never liked C++ language much. As a matter of fact, I prefer C. I&#39;ve been
+&lt;p&gt;I never liked C++ language much. As a matter of fact, I prefer C. I’ve been
 going over some old code for a project, which needed to use DBus to talk to
 NetworkManager. &lt;a href=&quot;/2007/09/16/exception-handling-decorators-and-python/&quot;&gt;Back then&lt;/a&gt; I wrote it using Python, embedded in C - it
 seemed easier at the time, due to lack of documentation. After hunting around,
-I figured out how to do most of the stuff I wanted in C, using DBus&#39;s GLib API.&lt;/p&gt;
-&lt;p&gt;In this process, the most helpful bit of documentation turned out to be GLib&#39;s.
+I figured out how to do most of the stuff I wanted in C, using DBus’s GLib API.&lt;/p&gt;
+&lt;p&gt;In this process, the most helpful bit of documentation turned out to be GLib’s.
 GLib looks like a wonderful library to get big-program stuff done relatively
 nicely in C, without mucking about in C++. Exception handling (of sorts),
 object-oriented programming (of sorts) as well as garbage collection (of sorts)
@@ -169,7 +169,7 @@ are implemented in a usable way, and extremely well-documented.&lt;/p&gt;
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt;        if&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt; _nm_dbus_exception&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;(&lt;/span&gt;&lt;span&gt;e&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;,&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;NoDevices&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;)&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;:&lt;/span&gt;&lt;/span&gt;
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt;            return&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt; [&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;]&lt;/span&gt;&lt;span class=&quot;z-l-8 z-l-i z-d-5 z-d-i&quot;&gt; #&lt;/span&gt;&lt;span class=&quot;z-l-8 z-l-i z-d-5 z-d-i&quot;&gt; No devices means list of devices is empty&lt;/span&gt;&lt;/span&gt;
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt;        else&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt; raise&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
-&lt;p&gt;...into this C gem:&lt;/p&gt;
+&lt;p&gt;…into this C gem:&lt;/p&gt;
 &lt;pre class=&quot;giallo z-l-code z-d-code&quot; &gt;&lt;code data-lang=&quot;cpp&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-13 z-d-12&quot;&gt;#&lt;/span&gt;&lt;span class=&quot;z-l-13 z-d-12&quot;&gt;define&lt;/span&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt; DBUS_SERVICE_NM&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;org.freedesktop.NetworkManager&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-13 z-d-12&quot;&gt;#&lt;/span&gt;&lt;span class=&quot;z-l-13 z-d-12&quot;&gt;define&lt;/span&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt; DBUS_PATH_NM&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;/org/freedesktop/NetworkManager&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-13 z-d-12&quot;&gt;#&lt;/span&gt;&lt;span class=&quot;z-l-13 z-d-12&quot;&gt;define&lt;/span&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt; DBUS_INTERFACE_NM&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;org.freedesktop.NetworkManager&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
@@ -234,15 +234,15 @@ original counterpart (which uses embedded python in C).&lt;/p&gt;
 the Global Interpreter Lock - only one Python thread can run at any given
 moment, which makes multi-threading useful only in the case where all modules
 but one actually run C code. However, thanks to the impressive new &lt;a rel=&quot;external&quot; href=&quot;http://pythonmagazine.com&quot;&gt;Python
-Magazine&lt;/a&gt;, I&#39;ve stumbled across a package called
-&lt;code&gt;processing&lt;/code&gt;, paraphrasing python&#39;s built-in &lt;code&gt;threading&lt;/code&gt; package. Essentially,
-the package provides an API identical to Python&#39;s threading, but uses processes
+Magazine&lt;/a&gt;, I’ve stumbled across a package called
+&lt;code&gt;processing&lt;/code&gt;, paraphrasing python’s built-in &lt;code&gt;threading&lt;/code&gt; package. Essentially,
+the package provides an API identical to Python’s threading, but uses processes
 and pipes (or other mechanisms on non-posix operating systems) instead. What
 the magazine does not cover is the fact that this can also benefit GUI
-applications; updating a progressbar in the application doesn&#39;t need to slow
+applications; updating a progressbar in the application doesn’t need to slow
 down heavy computations being done in a separate thread. To show how easy the
 integration is, take the following example which shows usage of either threads
-or processes at the user&#39;s choice:&lt;/p&gt;
+or processes at the user’s choice:&lt;/p&gt;
 &lt;!-- markdownlint-disable MD010 --&gt;
 &lt;pre class=&quot;giallo z-l-code z-d-code&quot; &gt;&lt;code data-lang=&quot;python&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt;import&lt;/span&gt;&lt;span&gt; processing&lt;/span&gt;&lt;/span&gt;
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt;import&lt;/span&gt;&lt;span&gt; threading&lt;/span&gt;&lt;/span&gt;
@@ -310,14 +310,14 @@ or processes at the user&#39;s choice:&lt;/p&gt;
           <author>Ohad Lutzky</author>
           <link>https://lutzky.net/pr-preview/pr-6/posts/exception-handling-decorators-and-python/</link>
           <guid>https://lutzky.net/pr-preview/pr-6/posts/exception-handling-decorators-and-python/</guid>
-          <description xml:base="https://lutzky.net/pr-preview/pr-6/posts/exception-handling-decorators-and-python/">&lt;p&gt;Lately I&#39;ve been working on a project that has me using DBus a lot. After
+          <description xml:base="https://lutzky.net/pr-preview/pr-6/posts/exception-handling-decorators-and-python/">&lt;p&gt;Lately I’ve been working on a project that has me using DBus a lot. After
 trying to figure out how to work DBus with C, and seeing how easy it is to do
-in Python, we figured we&#39;d try to use embedded Python to do this. Fortunately,
-it&#39;s very simple to use - especially thanks to &lt;a rel=&quot;external&quot; href=&quot;http://www.developer.com/lang/other/article.php/2217941&quot;&gt;this guide&lt;/a&gt;.&lt;/p&gt;
+in Python, we figured we’d try to use embedded Python to do this. Fortunately,
+it’s very simple to use - especially thanks to &lt;a rel=&quot;external&quot; href=&quot;http://www.developer.com/lang/other/article.php/2217941&quot;&gt;this guide&lt;/a&gt;.&lt;/p&gt;
 &lt;blockquote&gt;
 &lt;p&gt;It later turned out to be much easier to do in C, as described in &lt;em&gt;&lt;a href=&quot;/2008/04/16/faster-languages&quot;&gt;Faster Languages&lt;/a&gt;&lt;/em&gt;.&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;p&gt;Now, we couldn&#39;t have the Python code throwing exceptions outwards, so we had
+&lt;p&gt;Now, we couldn’t have the Python code throwing exceptions outwards, so we had
 each function return, along with its actual return value (if any), a numeric
 code identifying the error. Unfortunately, this made the code get really big,
 really fast - especially once DBus exceptions are thrown into the mix. But once
@@ -341,10 +341,10 @@ I learned how to use decorators, I accomplished something like this diff:&lt;/p&
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;-&lt;/span&gt;&lt;/span&gt;
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;+&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;    return (try_doing_something_over_dbus(), RET_OK)&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
 &lt;p&gt;Now, the duplicate DBus/non-DBus exception handling, global &lt;code&gt;error_string&lt;/code&gt;,
-etc. - that happened in a lot of functions. Unfortunately, they didn&#39;t all
+etc. - that happened in a lot of functions. Unfortunately, they didn’t all
 return their values in the same way. Some just returned a &lt;code&gt;RET_VALUE&lt;/code&gt;, but most
 had other values before it in the tuple (not the ideal design, come to think of
-it...). Here&#39;s the decorator I wrote:&lt;/p&gt;
+it…). Here’s the decorator I wrote:&lt;/p&gt;
 &lt;pre class=&quot;giallo z-l-code z-d-code&quot; &gt;&lt;code data-lang=&quot;python&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt;class&lt;/span&gt;&lt;span class=&quot;z-l-13 z-l-i z-d-12 z-d-i&quot;&gt; wrap_exceptions&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;:&lt;/span&gt;&lt;/span&gt;
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt;    def&lt;/span&gt;&lt;span class=&quot;z-l-1 z-l-i z-d-4 z-d-i&quot;&gt; __init__&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;z-l-10 z-l-i z-d-10 z-d-i&quot;&gt;self&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;,&lt;/span&gt;&lt;span class=&quot;z-l-14 z-l-i z-d-11 z-d-i&quot;&gt; prepend_tuple&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;=&lt;/span&gt;&lt;span class=&quot;z-l-16 z-d-15&quot;&gt;None&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;)&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;:&lt;/span&gt;&lt;/span&gt;
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-10 z-l-i z-d-10 z-d-i&quot;&gt;        self&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;.&lt;/span&gt;&lt;span&gt;prepend_tuple&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt; =&lt;/span&gt;&lt;span&gt; prepend_tuple&lt;/span&gt;&lt;/span&gt;
@@ -383,16 +383,16 @@ it...). Here&#39;s the decorator I wrote:&lt;/p&gt;
           <author>Ohad Lutzky</author>
           <link>https://lutzky.net/pr-preview/pr-6/posts/ipython/</link>
           <guid>https://lutzky.net/pr-preview/pr-6/posts/ipython/</guid>
-          <description xml:base="https://lutzky.net/pr-preview/pr-6/posts/ipython/">&lt;p&gt;The more I use Python, the nicer it becomes. I&#39;m currently working on a project
+          <description xml:base="https://lutzky.net/pr-preview/pr-6/posts/ipython/">&lt;p&gt;The more I use Python, the nicer it becomes. I’m currently working on a project
 for a course, which involves somewhat heavy-duty database and algorithm work.
-Python is my language of choice for it - let&#39;s hope it works out well.&lt;/p&gt;
-&lt;p&gt;In the meantime, I&#39;ve found a really nice python shell called iPython
+Python is my language of choice for it - let’s hope it works out well.&lt;/p&gt;
+&lt;p&gt;In the meantime, I’ve found a really nice python shell called iPython
 (available in apt) - it adds a bunch of stuff to the python shell which I
 sorely missed from irb - autocompletion, auto-indentation, and - it seems -
 adds a whole lot more.&lt;/p&gt;
-&lt;p&gt;Looks like I&#39;ll have to check django out as well. I&#39;ve been working with Ruby
-on Rails for quite a while now (and that&#39;s how I got introduced to Ruby in the
-first place). Odd as it may be... do I have a new favorite language?&lt;/p&gt;
+&lt;p&gt;Looks like I’ll have to check django out as well. I’ve been working with Ruby
+on Rails for quite a while now (and that’s how I got introduced to Ruby in the
+first place). Odd as it may be… do I have a new favorite language?&lt;/p&gt;
 </description>
       </item>
       <item>
@@ -401,14 +401,14 @@ first place). Odd as it may be... do I have a new favorite language?&lt;/p&gt;
           <author>Ohad Lutzky</author>
           <link>https://lutzky.net/pr-preview/pr-6/posts/really-liking-the-whole-python-thing/</link>
           <guid>https://lutzky.net/pr-preview/pr-6/posts/really-liking-the-whole-python-thing/</guid>
-          <description xml:base="https://lutzky.net/pr-preview/pr-6/posts/really-liking-the-whole-python-thing/">&lt;p&gt;I&#39;ve converted my &lt;em&gt;Antigibberish script&lt;/em&gt;&lt;sup class=&quot;footnote-reference&quot; id=&quot;fr-footnote-1&quot;&gt;&lt;a href=&quot;https://lutzky.net/pr-preview/pr-6/posts/really-liking-the-whole-python-thing/#fn-footnote&quot;&gt;[1]&lt;/a&gt;&lt;/sup&gt;
-(converts &quot;broken hebrew&quot; into proper hebrew, useful for sent-offline ICQ
-messages) to Python... it&#39;s quite a nice language, and the interpreter is FAST!
-I&#39;m really torn between it and Ruby :(&lt;/p&gt;
+          <description xml:base="https://lutzky.net/pr-preview/pr-6/posts/really-liking-the-whole-python-thing/">&lt;p&gt;I’ve converted my &lt;em&gt;Antigibberish script&lt;/em&gt;&lt;sup class=&quot;footnote-reference&quot; id=&quot;fr-footnote-1&quot;&gt;&lt;a href=&quot;https://lutzky.net/pr-preview/pr-6/posts/really-liking-the-whole-python-thing/#fn-footnote&quot;&gt;[1]&lt;/a&gt;&lt;/sup&gt;
+(converts “broken hebrew” into proper hebrew, useful for sent-offline ICQ
+messages) to Python… it’s quite a nice language, and the interpreter is FAST!
+I’m really torn between it and Ruby :(&lt;/p&gt;
 &lt;section class=&quot;footnotes&quot;&gt;
 &lt;ol class=&quot;footnotes-list&quot;&gt;
 &lt;li id=&quot;fn-footnote&quot;&gt;
-&lt;p&gt;Used to have a copy of &lt;code&gt;antigibberish.py&lt;/code&gt;, but it&#39;s been lost in
+&lt;p&gt;Used to have a copy of &lt;code&gt;antigibberish.py&lt;/code&gt;, but it’s been lost in
 the mists of time. It used to do the equivalent of this:&lt;/p&gt;
 &lt;p&gt;&lt;code&gt;iconv -f utf-8 -t iso8859-1 | iconv -f iso8859-8 -t utf-8&lt;/code&gt; &lt;a href=&quot;https://lutzky.net/pr-preview/pr-6/posts/really-liking-the-whole-python-thing/#fr-footnote-1&quot;&gt;↩&lt;/a&gt;&lt;/p&gt;
 &lt;/li&gt;

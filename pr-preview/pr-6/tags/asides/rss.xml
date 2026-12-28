@@ -20,13 +20,13 @@
 annoying mode issues, by using the following setting in &lt;code&gt;.git/config&lt;/code&gt;:&lt;/p&gt;
 &lt;pre class=&quot;giallo z-l-code z-d-code&quot; &gt;&lt;code data-lang=&quot;ini&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;[&lt;/span&gt;&lt;span class=&quot;z-l-13 z-d-12&quot;&gt;core&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;]&lt;/span&gt;&lt;/span&gt;
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;filemode&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt; =&lt;/span&gt;&lt;span&gt; false&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
-&lt;p&gt;What I haven&#39;t figured out is how to do force a chmod in this situation; for
+&lt;p&gt;What I haven’t figured out is how to do force a chmod in this situation; for
 example, if I create a new script, I was hoping to be able to &lt;code&gt;git chmod +x&lt;/code&gt;
 it.&lt;/p&gt;
 &lt;/li&gt;
 &lt;li&gt;
-&lt;p&gt;&lt;a rel=&quot;external&quot; href=&quot;http://cream.sourceforge.net&quot;&gt;Cream&lt;/a&gt; is a very good editor if you&#39;re used
-to Windows applications. It&#39;s a set of plugins for VIM which make it
+&lt;p&gt;&lt;a rel=&quot;external&quot; href=&quot;http://cream.sourceforge.net&quot;&gt;Cream&lt;/a&gt; is a very good editor if you’re used
+to Windows applications. It’s a set of plugins for VIM which make it
 modeless and (very) familiar to Windows users. However, Ctrl-O still has its
 usual job for us ordinary junkies :)&lt;/p&gt;
 &lt;/li&gt;
@@ -42,13 +42,13 @@ usual job for us ordinary junkies :)&lt;/p&gt;
           <author>Ohad Lutzky</author>
           <link>https://lutzky.net/pr-preview/pr-6/posts/sour-chewing-gum/</link>
           <guid>https://lutzky.net/pr-preview/pr-6/posts/sour-chewing-gum/</guid>
-          <description xml:base="https://lutzky.net/pr-preview/pr-6/posts/sour-chewing-gum/">&lt;p&gt;On an online board, friends posted a photo from a party a while back, as I&#39;m
+          <description xml:base="https://lutzky.net/pr-preview/pr-6/posts/sour-chewing-gum/">&lt;p&gt;On an online board, friends posted a photo from a party a while back, as I’m
 chewing some extra-sour chewing gum:&lt;/p&gt;
 &lt;figure&gt;&lt;img src=&quot;dscf6400ff0.jpg&quot; width=&quot;480&quot; height=&quot;640&quot; style=&quot;max-width:min(100%,calc(70vh*480/640))&quot; alt=&quot;חמוצקי נולד&quot; loading=&quot;lazy&quot;&gt;&lt;figcaption&gt;חמוצקי נולד&lt;/figcaption&gt;&lt;/figure&gt;
 &lt;p&gt;I find this suitable for use in macro form. For example, in the Computer
-Security course, we&#39;re going to compromise a windows-based server using a
-buffer overflow vulnerability. Unfortunately, this means we&#39;re going to have to
-use (as per the course&#39;s demands) Visual Studio 2003. My response (now known as חמוצקי):&lt;/p&gt;
+Security course, we’re going to compromise a windows-based server using a
+buffer overflow vulnerability. Unfortunately, this means we’re going to have to
+use (as per the course’s demands) Visual Studio 2003. My response (now known as חמוצקי):&lt;/p&gt;
 &lt;p&gt;&lt;img src=&quot;https://lutzky.net/pr-preview/pr-6/posts/sour-chewing-gum/sourtzky.gif&quot; alt=&quot;חמוצקי&quot; /&gt;&lt;/p&gt;
 </description>
       </item>
@@ -61,9 +61,9 @@ use (as per the course&#39;s demands) Visual Studio 2003. My response (now known
           <description xml:base="https://lutzky.net/pr-preview/pr-6/posts/all-hail-the-cow/">&lt;figure&gt;&lt;img src=&quot;534994007_ef57770ac3.jpg&quot; width=&quot;500&quot; height=&quot;362&quot; style=&quot;max-width:min(100%,calc(70vh*500/362))&quot; alt=&quot;Paradox the cow&quot; loading=&quot;lazy&quot;&gt;&lt;figcaption&gt;&lt;a rel=&quot;external&quot; href=&quot;http://www.flickr.com/photos/paradox_the_cow/&quot;&gt;Paradox the cow&lt;/a&gt;&lt;/figcaption&gt;&lt;/figure&gt;
 &lt;figure&gt;&lt;img src=&quot;535038697_9b471a95b1_o.jpg&quot; width=&quot;640&quot; height=&quot;480&quot; style=&quot;max-width:min(100%,calc(70vh*640/480))&quot; alt=&quot;Another action shot with Paradox&quot; loading=&quot;lazy&quot;&gt;&lt;figcaption&gt;Another action shot with Paradox&lt;/figcaption&gt;&lt;/figure&gt;
 &lt;p&gt;I present to you, the only creature which is more of a celebrity in the
-undergrad CS world than I am... &lt;em&gt;The Cow&lt;/em&gt;. (Paradox)&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;Edit:&lt;/strong&gt; Yes, that&#39;s me. No, that&#39;s not my bass. That&#39;s a very good friend&#39;s
-Fender Fat Stratocaster. So smooooth...&lt;/p&gt;
+undergrad CS world than I am… &lt;em&gt;The Cow&lt;/em&gt;. (Paradox)&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Edit:&lt;/strong&gt; Yes, that’s me. No, that’s not my bass. That’s a very good friend’s
+Fender Fat Stratocaster. So smooooth…&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;Edit:&lt;/strong&gt; Photo by &lt;a rel=&quot;external&quot; href=&quot;http://flickr.com/photos/talgoldman&quot;&gt;some chum&lt;/a&gt; ;)&lt;/p&gt;
 </description>
       </item>
@@ -73,9 +73,9 @@ Fender Fat Stratocaster. So smooooth...&lt;/p&gt;
           <author>Ohad Lutzky</author>
           <link>https://lutzky.net/pr-preview/pr-6/posts/i-do-not-kick-puppies/</link>
           <guid>https://lutzky.net/pr-preview/pr-6/posts/i-do-not-kick-puppies/</guid>
-          <description xml:base="https://lutzky.net/pr-preview/pr-6/posts/i-do-not-kick-puppies/">&lt;p&gt;I do type mesmerizingly fast, though... :)&lt;/p&gt;
+          <description xml:base="https://lutzky.net/pr-preview/pr-6/posts/i-do-not-kick-puppies/">&lt;p&gt;I do type mesmerizingly fast, though… :)&lt;/p&gt;
 &lt;figure&gt;&lt;img src=&quot;https://lutzky.net/pr-preview/pr-6/processed_images/poster.a722d4491824e7eb.webp&quot; width=&quot;800&quot; height=&quot;1066&quot; style=&quot;max-width:min(100%,calc(70vh*800/1066))&quot; data-full=&quot;poster.jpg&quot; alt=&quot;Wanted poster&quot; loading=&quot;lazy&quot;&gt;&lt;figcaption&gt;Wanted poster&lt;/figcaption&gt;&lt;/figure&gt;
-&lt;p&gt;I am told these were scattered around Taub... I haven&#39;t been there to day, but
+&lt;p&gt;I am told these were scattered around Taub… I haven’t been there to day, but
 it feels good to be infamous.&lt;/p&gt;
 </description>
       </item>
@@ -88,19 +88,19 @@ it feels good to be infamous.&lt;/p&gt;
           <description xml:base="https://lutzky.net/pr-preview/pr-6/posts/samurai-jack-ingenious/">&lt;p&gt;When approaching a port, the Scotsman:&lt;/p&gt;
 &lt;blockquote&gt;
 &lt;p&gt;You will never find a more wretched hive of scum and villany. And the crab
-cakes ain&#39;t too bad, either!&lt;/p&gt;
+cakes ain’t too bad, either!&lt;/p&gt;
 &lt;/blockquote&gt;
 &lt;p&gt;Later on:&lt;/p&gt;
 &lt;blockquote&gt;
 &lt;ul&gt;
 &lt;li&gt;Is it fast?&lt;/li&gt;
-&lt;li&gt;It sure is. But it&#39;s gonna cost ya - 10,000 up-front.&lt;/li&gt;
+&lt;li&gt;It sure is. But it’s gonna cost ya - 10,000 up-front.&lt;/li&gt;
 &lt;li&gt;10,000? We could buy our own ship for that!&lt;/li&gt;
-&lt;li&gt;But who&#39;s gonna sail it?&lt;/li&gt;
+&lt;li&gt;But who’s gonna sail it?&lt;/li&gt;
 &lt;li&gt;I can. I piloted (some smaller kind of ship) back when I was a kid.&lt;/li&gt;
 &lt;/ul&gt;
 &lt;/blockquote&gt;
-&lt;p&gt;(and if you haven&#39;t seen Star Wars, you&#39;re just not gonna get it)&lt;/p&gt;
+&lt;p&gt;(and if you haven’t seen Star Wars, you’re just not gonna get it)&lt;/p&gt;
 </description>
       </item>
     </channel>

@@ -19,54 +19,54 @@
         <link rel="alternate" type="text/html" href="https://lutzky.net/pr-preview/pr-6/posts/rust/"/>
         <id>https://lutzky.net/pr-preview/pr-6/posts/rust/</id>
         
-        <content type="html" xml:base="https://lutzky.net/pr-preview/pr-6/posts/rust/">&lt;h2 id=&quot;it-s-december-2022-let-s-try-rust-crab&quot;&gt;It&#39;s December 2022, let&#39;s try Rust 🦀&lt;/h2&gt;
+        <content type="html" xml:base="https://lutzky.net/pr-preview/pr-6/posts/rust/">&lt;h2 id=&quot;it-s-december-2022-let-s-try-rust-crab&quot;&gt;It’s December 2022, let’s try Rust 🦀&lt;/h2&gt;
 &lt;p&gt;As you can tell by previous posts on this blog, I used to be quite a fan of Go;
 I use it at work often, and some features about it are legitimately great:
-Package management, &quot;static duck typing&quot; (structural typing), providing
+Package management, “static duck typing” (structural typing), providing
 interfaces while stepping away from inheritance, all quite nice (and present in
-Rust). I wasn&#39;t too unhappy with the repetitive error handling, generics are
+Rust). I wasn’t too unhappy with the repetitive error handling, generics are
 finally coming into play, and nothing I write is anywhere near
 performance-critical enough for me to care about GC overhead (though I did
 glance firmly at the binary size once in a while). But come December, as I
-decided to give &lt;a rel=&quot;external&quot; href=&quot;https://adventofcode.com&quot;&gt;Advent of Code&lt;/a&gt; a go this year, I figured I&#39;d try to use
+decided to give &lt;a rel=&quot;external&quot; href=&quot;https://adventofcode.com&quot;&gt;Advent of Code&lt;/a&gt; a go this year, I figured I’d try to use
 it to learn a new language: Rust.&lt;/p&gt;
 &lt;p&gt;Now, Rust has been steadily gaining popularity for a while, but two recent
 events caused me to pay attention: In September, a CTO from Microsoft gave Rust
 a &lt;a rel=&quot;external&quot; href=&quot;https://www.theregister.com/2022/09/20/rust_microsoft_c/&quot;&gt;significant endorsement&lt;/a&gt;. In that same month,
 Linus Torvalds effectively announced that &lt;a rel=&quot;external&quot; href=&quot;https://www.zdnet.com/article/linus-torvalds-rust-will-go-into-linux-6-1/&quot;&gt;Rust was coming to the Linux
-kernel&lt;/a&gt;. When those two agree on something, I figured, it&#39;s
+kernel&lt;/a&gt;. When those two agree on something, I figured, it’s
 probably worth paying attention.&lt;/p&gt;
-&lt;p&gt;To my delight, someone else --- &lt;a rel=&quot;external&quot; href=&quot;https://fasterthanli.me&quot;&gt;fasterthanlime&lt;/a&gt; --- was doing Advent of Code in
-Rust. In fact, he was doing a day-by-day &lt;a rel=&quot;external&quot; href=&quot;https://fasterthanli.me/series/advent-of-code-2022&quot;&gt;&quot;let&#39;s learn rust while solving Advent
-of Code&quot;&lt;/a&gt; series. &lt;a rel=&quot;external&quot; href=&quot;https://fasterthanli.me/series/advent-of-code-2022/part-1&quot;&gt;Part 1&lt;/a&gt;
+&lt;p&gt;To my delight, someone else — &lt;a rel=&quot;external&quot; href=&quot;https://fasterthanli.me&quot;&gt;fasterthanlime&lt;/a&gt; — was doing Advent of Code in
+Rust. In fact, he was doing a day-by-day &lt;a rel=&quot;external&quot; href=&quot;https://fasterthanli.me/series/advent-of-code-2022&quot;&gt;“let’s learn rust while solving Advent
+of Code”&lt;/a&gt; series. &lt;a rel=&quot;external&quot; href=&quot;https://fasterthanli.me/series/advent-of-code-2022/part-1&quot;&gt;Part 1&lt;/a&gt;
 includes everything you need to get started, tooling and all, and a delightfully
-unusual introduction to file I/O which I won&#39;t spoil.&lt;/p&gt;
+unusual introduction to file I/O which I won’t spoil.&lt;/p&gt;
 &lt;details class=&quot;admonition tip&quot;&gt;
 &lt;summary&gt;Other ways of getting started with Rust&lt;/summary&gt;
 &lt;p&gt;When getting started with Rust, I tried a few things out from
 &lt;a rel=&quot;external&quot; href=&quot;https://www.rust-lang.org/learn&quot;&gt;https://www.rust-lang.org/learn&lt;/a&gt;, but my recommendation is this: Before
-installing it, before going to the book, before any of that --- go do
+installing it, before going to the book, before any of that — go do
 &lt;a rel=&quot;external&quot; href=&quot;https://github.com/rust-lang/rustlings/&quot;&gt;rustlings&lt;/a&gt;, specifically use their
-Gitpod link. This will set up a free gitpod &quot;cloud IDE&quot; (VSCode-based),
+Gitpod link. This will set up a free gitpod “cloud IDE” (VSCode-based),
 reasonably configured for Rust, and you can get right to live exercises.&lt;/p&gt;
 &lt;/details&gt;
 &lt;p&gt;Having spent some time with Rust, I now see more and more faults with other
 programming languages. Others have written many words about this; fasterthanlime
 has a couple of &lt;a rel=&quot;external&quot; href=&quot;https://fasterthanli.me/articles/i-want-off-mr-golangs-wild-ride&quot;&gt;very&lt;/a&gt; &lt;a rel=&quot;external&quot; href=&quot;https://fasterthanli.me/articles/lies-we-tell-ourselves-to-keep-using-golang&quot;&gt;detailed&lt;/a&gt; posts in this
 direction; the folks at Discord wrote a great post about &lt;a rel=&quot;external&quot; href=&quot;https://discord.com/blog/why-discord-is-switching-from-go-to-rust&quot;&gt;switching from go to
-rust to eliminate GC latency&lt;/a&gt;. But I&#39;d like to talk about
+rust to eliminate GC latency&lt;/a&gt;. But I’d like to talk about
 something far, far simpler.&lt;/p&gt;
-&lt;p&gt;Let&#39;s talk about null checks.&lt;/p&gt;
+&lt;p&gt;Let’s talk about null checks.&lt;/p&gt;
 &lt;h2 id=&quot;things-that-may-or-may-not-be-there&quot;&gt;Things that may or may not be there&lt;/h2&gt;
 &lt;p&gt;My initial sense of Rust is that it involves a lot of fighting with the
-compiler... and the compiler being right. Getting code to build is much more
-difficult than I&#39;m used to, but when it builds --- it works. Not always, but with
-a much higher likelihood than I&#39;ve seen elsewhere. To explain this phenomenon,
-let&#39;s take a look at cases when data is allowed to be absent.&lt;/p&gt;
+compiler… and the compiler being right. Getting code to build is much more
+difficult than I’m used to, but when it builds — it works. Not always, but with
+a much higher likelihood than I’ve seen elsewhere. To explain this phenomenon,
+let’s take a look at cases when data is allowed to be absent.&lt;/p&gt;
 &lt;p&gt;It is often useful, in code, to deal with something that may or may not be
-present. I&#39;ve recently had the unpleasant experience of dealing with
-soccer&lt;sup class=&quot;footnote-reference&quot; id=&quot;fr-soccer-1&quot;&gt;&lt;a href=&quot;https://lutzky.net/pr-preview/pr-6/posts/rust/#fn-soccer&quot;&gt;[1]&lt;/a&gt;&lt;/sup&gt; for work&lt;sup class=&quot;footnote-reference&quot; id=&quot;fr-world_cup-1&quot;&gt;&lt;a href=&quot;https://lutzky.net/pr-preview/pr-6/posts/rust/#fn-world_cup&quot;&gt;[2]&lt;/a&gt;&lt;/sup&gt;; I still don&#39;t quite get it, so this
-example might not make any sense, but bear with me: Let&#39;s imagine that a soccer
+present. I’ve recently had the unpleasant experience of dealing with
+soccer&lt;sup class=&quot;footnote-reference&quot; id=&quot;fr-soccer-1&quot;&gt;&lt;a href=&quot;https://lutzky.net/pr-preview/pr-6/posts/rust/#fn-soccer&quot;&gt;[1]&lt;/a&gt;&lt;/sup&gt; for work&lt;sup class=&quot;footnote-reference&quot; id=&quot;fr-world_cup-1&quot;&gt;&lt;a href=&quot;https://lutzky.net/pr-preview/pr-6/posts/rust/#fn-world_cup&quot;&gt;[2]&lt;/a&gt;&lt;/sup&gt;; I still don’t quite get it, so this
+example might not make any sense, but bear with me: Let’s imagine that a soccer
 &lt;code&gt;Team&lt;/code&gt; has several &lt;code&gt;players&lt;/code&gt; (each of which is a &lt;code&gt;Person&lt;/code&gt; with a &lt;code&gt;name&lt;/code&gt; and
 &lt;code&gt;age&lt;/code&gt;), and may or may not have a &lt;code&gt;coach&lt;/code&gt;, who is also a &lt;code&gt;Person&lt;/code&gt;. In JSON, that
 would look like this:&lt;/p&gt;
@@ -81,7 +81,7 @@ would look like this:&lt;/p&gt;
 &lt;p&gt;Suppose you write some code to handle such a &lt;code&gt;Team&lt;/code&gt;, and, say, return whether or
 not any of the players are older than the coach.&lt;/p&gt;
 &lt;h3 id=&quot;go&quot;&gt;Go&lt;/h3&gt;
-&lt;p&gt;In Go, you&#39;d probably end up doing something like this:&lt;/p&gt;
+&lt;p&gt;In Go, you’d probably end up doing something like this:&lt;/p&gt;
 &lt;pre class=&quot;giallo z-l-code z-d-code&quot; &gt;&lt;code data-lang=&quot;go&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt;struct&lt;/span&gt;&lt;span&gt; Team&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt; {&lt;/span&gt;&lt;/span&gt;
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  Players&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt; [&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;]&lt;/span&gt;&lt;span&gt;Person&lt;/span&gt;&lt;/span&gt;
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  Coach&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt; *&lt;/span&gt;&lt;span&gt;Person&lt;/span&gt;&lt;/span&gt;
@@ -102,7 +102,7 @@ not any of the players are older than the coach.&lt;/p&gt;
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt;  return&lt;/span&gt;&lt;span class=&quot;z-l-16 z-d-15&quot;&gt; false&lt;/span&gt;&lt;/span&gt;
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;}&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
 &lt;p&gt;At some point you will encounter a team without a coach, and your code will
-panic and exit with an error. It won&#39;t even be a useful error message --- it&#39;ll be
+panic and exit with an error. It won’t even be a useful error message — it’ll be
 something like this (but probably with many more goroutines).&lt;/p&gt;
 &lt;pre class=&quot;giallo z-l-code z-d-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;panic: runtime error: invalid memory address or nil pointer dereference&lt;/span&gt;&lt;/span&gt;
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;[signal SIGSEGV: segmentation violation code=0x1 addr=0x0 pc=0x480c76]&lt;/span&gt;&lt;/span&gt;
@@ -113,17 +113,17 @@ something like this (but probably with many more goroutines).&lt;/p&gt;
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;Program exited./Op&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
 &lt;p&gt;The issue is that the null (well, &lt;code&gt;nil&lt;/code&gt;) pointer is used as a way to indicate
-&quot;something that is not there&quot;, and Go --- just like C --- uses pointers both to
-indicate &quot;we&#39;re dealing with pointing at memory addresses&quot; and to indicate
-&quot;we&#39;re dealing with something that may be absent&quot;.&lt;/p&gt;
-&lt;p&gt;Worse yet, because most teams &lt;em&gt;do&lt;/em&gt; have coaches, this will be a rare case. It&#39;ll
-likely be shuffled off into the back of the bug queue as a &quot;rare crash&quot;, waiting
+“something that is not there”, and Go — just like C — uses pointers both to
+indicate “we’re dealing with pointing at memory addresses” and to indicate
+“we’re dealing with something that may be absent”.&lt;/p&gt;
+&lt;p&gt;Worse yet, because most teams &lt;em&gt;do&lt;/em&gt; have coaches, this will be a rare case. It’ll
+likely be shuffled off into the back of the bug queue as a “rare crash”, waiting
 to jump on you when somehow a coach-free team makes it to the world cup finals.&lt;/p&gt;
 &lt;h3 id=&quot;rust&quot;&gt;Rust&lt;/h3&gt;
 &lt;p&gt;Although rust does support pointers (null and otherwise), those are usually
 relegated to &lt;a rel=&quot;external&quot; href=&quot;https://doc.rust-lang.org/std/keyword.unsafe.html&quot;&gt;&lt;code&gt;unsafe&lt;/code&gt;&lt;/a&gt; code. In day-to-day rust, indicating that a
 value might be absent is done using &lt;a rel=&quot;external&quot; href=&quot;https://doc.rust-lang.org/std/option/index.html&quot;&gt;&lt;code&gt;std::Option&lt;/code&gt;&lt;/a&gt;. If you were
-recreating the same naive approach as Go, you&#39;d end up writing something like
+recreating the same naive approach as Go, you’d end up writing something like
 this:&lt;/p&gt;
 &lt;pre class=&quot;giallo z-l-code z-d-code&quot; &gt;&lt;code data-lang=&quot;rust&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt;struct&lt;/span&gt;&lt;span class=&quot;z-l-13 z-l-i z-d-12 z-d-i&quot;&gt; Team&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt; {&lt;/span&gt;&lt;/span&gt;
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    players&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-13 z-l-i z-d-12 z-d-i&quot;&gt; Vec&lt;/span&gt;&lt;span class=&quot;z-l-1 z-d-4&quot;&gt;&amp;lt;&lt;/span&gt;&lt;span class=&quot;z-l-13 z-l-i z-d-12 z-d-i&quot;&gt;Person&lt;/span&gt;&lt;span class=&quot;z-l-1 z-d-4&quot;&gt;&amp;gt;&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;,&lt;/span&gt;&lt;/span&gt;
@@ -145,14 +145,14 @@ this:&lt;/p&gt;
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;  }&lt;/span&gt;&lt;/span&gt;
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;}&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
 &lt;blockquote class=&quot;markdown-alert-note&quot;&gt;
-&lt;p&gt;Yes, Rust&#39;s support for functional-style programming blows Go&#39;s out of the
-water. Yes, I&#39;m salty.&lt;/p&gt;
+&lt;p&gt;Yes, Rust’s support for functional-style programming blows Go’s out of the
+water. Yes, I’m salty.&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;p&gt;The error you&#39;d get for forgetting to check whether &lt;code&gt;coach.as_ref().is_none()&lt;/code&gt;
+&lt;p&gt;The error you’d get for forgetting to check whether &lt;code&gt;coach.as_ref().is_none()&lt;/code&gt;
 is actually a bit better:&lt;/p&gt;
 &lt;pre class=&quot;giallo z-l-code z-d-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;thread &amp;#39;main&amp;#39; panicked at &amp;#39;called `Option::unwrap()` on&lt;/span&gt;&lt;/span&gt;
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;a `None` value&amp;#39;, src/main.rs:13:45&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
-&lt;p&gt;However, there&#39;s an extremely handy smoking gun here --- &lt;code&gt;unwrap&lt;/code&gt; itself. That&#39;s
+&lt;p&gt;However, there’s an extremely handy smoking gun here — &lt;code&gt;unwrap&lt;/code&gt; itself. That’s
 not a function that usually gets used in production&lt;sup class=&quot;footnote-reference&quot; id=&quot;fr-non-production-1&quot;&gt;&lt;a href=&quot;https://lutzky.net/pr-preview/pr-6/posts/rust/#fn-non-production&quot;&gt;[3]&lt;/a&gt;&lt;/sup&gt; code. A
 reviewer or linter should be able to catch it. The function should actually be
 written like this:&lt;/p&gt;
@@ -169,15 +169,15 @@ written like this:&lt;/p&gt;
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;    }&lt;/span&gt;&lt;/span&gt;
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;  }&lt;/span&gt;&lt;/span&gt;
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;}&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
-&lt;p&gt;Importantly, the type of &lt;code&gt;definitely_a_coach&lt;/code&gt; is &lt;em&gt;not&lt;/em&gt; &lt;code&gt;Option&amp;lt;Person&amp;gt;&lt;/code&gt; --- it&#39;s
+&lt;p&gt;Importantly, the type of &lt;code&gt;definitely_a_coach&lt;/code&gt; is &lt;em&gt;not&lt;/em&gt; &lt;code&gt;Option&amp;lt;Person&amp;gt;&lt;/code&gt; — it’s
 &lt;code&gt;Person&lt;/code&gt;. That is, when using &lt;code&gt;match&lt;/code&gt; (which is fairly standard), the guarantee
-that &quot;you made sure the thing is actually there&quot; happens &lt;em&gt;at compile time&lt;/em&gt;.
+that “you made sure the thing is actually there” happens &lt;em&gt;at compile time&lt;/em&gt;.
 Omitting the &lt;code&gt;None&lt;/code&gt; case is a compilation error.&lt;/p&gt;
 &lt;blockquote class=&quot;markdown-alert-note&quot;&gt;
 &lt;p&gt;This is a great example of how Rust moves head-scratches from runtime to
-compile-time. It&#39;s a big part of why it&#39;s harder to get Rust code to build.&lt;/p&gt;
+compile-time. It’s a big part of why it’s harder to get Rust code to build.&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;p&gt;In fact, there&#39;s an equivalent way to write this, shorter, but providing the
+&lt;p&gt;In fact, there’s an equivalent way to write this, shorter, but providing the
 same safety guarantees:&lt;/p&gt;
 &lt;pre class=&quot;giallo z-l-code z-d-code&quot; &gt;&lt;code data-lang=&quot;rust&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt;impl&lt;/span&gt;&lt;span class=&quot;z-l-13 z-l-i z-d-12 z-d-i&quot;&gt; Team&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt; {&lt;/span&gt;&lt;/span&gt;
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt;  fn&lt;/span&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt; any_players_older_than_coach&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;&amp;amp;&lt;/span&gt;&lt;span class=&quot;z-l-10 z-d-10&quot;&gt;self&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;)&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt; -&amp;gt;&lt;/span&gt;&lt;span class=&quot;z-l-13 z-l-i z-d-12 z-d-i&quot;&gt; bool&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt; {&lt;/span&gt;&lt;/span&gt;
@@ -190,22 +190,22 @@ same safety guarantees:&lt;/p&gt;
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;}&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
 &lt;p&gt;Importantly, the syntax that &lt;em&gt;might&lt;/em&gt; panic (&lt;code&gt;unwrap&lt;/code&gt;) is quite different, easy
 to pick out, and does not have to be used at all. In contrast, in other
-languages, like Go, we don&#39;t get the opportunity to notice that it&#39;s happening.
-The &lt;code&gt;coach&lt;/code&gt; pointer gets dereferenced using the same syntax, whether or not it&#39;s
+languages, like Go, we don’t get the opportunity to notice that it’s happening.
+The &lt;code&gt;coach&lt;/code&gt; pointer gets dereferenced using the same syntax, whether or not it’s
 guaranteed to not be &lt;code&gt;nil&lt;/code&gt;.&lt;/p&gt;
 &lt;h3 id=&quot;other-languages&quot;&gt;Other languages&lt;/h3&gt;
 &lt;h4 id=&quot;haskell&quot;&gt;Haskell&lt;/h4&gt;
 &lt;p&gt;This seems to be equivalent to the Haskell &lt;code&gt;Maybe&lt;/code&gt; type. If I were smart enough
-to code in Haskell, I&#39;d be sure. One of the nice things about Rust is that it
+to code in Haskell, I’d be sure. One of the nice things about Rust is that it
 allows writing code in imperative style without understanding monads.&lt;/p&gt;
 &lt;h4 id=&quot;java&quot;&gt;Java&lt;/h4&gt;
 &lt;p&gt;Java 8 introduced &lt;a rel=&quot;external&quot; href=&quot;https://docs.oracle.com/javase/8/docs/api/java/util/Optional.html&quot;&gt;&lt;code&gt;java.util.Optional&lt;/code&gt;&lt;/a&gt;, which does the same
-thing as Rust&#39;s &lt;code&gt;Option&lt;/code&gt;. However, the safety guarantees are more limited:&lt;/p&gt;
+thing as Rust’s &lt;code&gt;Option&lt;/code&gt;. However, the safety guarantees are more limited:&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;
 &lt;p&gt;You can check &lt;code&gt;ifPresent()&lt;/code&gt; and use &lt;code&gt;get()&lt;/code&gt;, but this is no better than
-checking if a standard reference would be &lt;code&gt;null&lt;/code&gt; (that is --- nothing makes sure
-that you did so, and if nothing is there --- &lt;code&gt;get()&lt;/code&gt; throws an exception).&lt;/p&gt;
+checking if a standard reference would be &lt;code&gt;null&lt;/code&gt; (that is — nothing makes sure
+that you did so, and if nothing is there — &lt;code&gt;get()&lt;/code&gt; throws an exception).&lt;/p&gt;
 &lt;blockquote class=&quot;markdown-alert-note&quot;&gt;
 &lt;p&gt;Apparently some external inspectors do check for this, e.g.
 &lt;a rel=&quot;external&quot; href=&quot;https://rules.sonarsource.com/java/RSPEC-3655&quot;&gt;https://rules.sonarsource.com/java/RSPEC-3655&lt;/a&gt;&lt;/p&gt;
@@ -213,17 +213,17 @@ that you did so, and if nothing is there --- &lt;code&gt;get()&lt;/code&gt; thro
 &lt;/li&gt;
 &lt;li&gt;
 &lt;p&gt;You can use &lt;code&gt;orElse(defaultValue)&lt;/code&gt;, which makes sense in some cases, but not
-always (what if it&#39;s a temperature-in-celsius that might be absent? You can&#39;t
+always (what if it’s a temperature-in-celsius that might be absent? You can’t
 use 0° as a default value).&lt;/p&gt;
 &lt;/li&gt;
 &lt;li&gt;
 &lt;p&gt;You can use various other methods like &lt;code&gt;filter&lt;/code&gt; and &lt;code&gt;map&lt;/code&gt;, but that requires
-callback-style programming (which I don&#39;t &lt;em&gt;think&lt;/em&gt; is the norm for Java).&lt;/p&gt;
+callback-style programming (which I don’t &lt;em&gt;think&lt;/em&gt; is the norm for Java).&lt;/p&gt;
 &lt;/li&gt;
 &lt;/ul&gt;
-&lt;p&gt;At the end of the day, Java&#39;s legacy is probably a limiting factor here --- your
+&lt;p&gt;At the end of the day, Java’s legacy is probably a limiting factor here — your
 code likely needs to interoperate with a pile of code that simply uses &lt;code&gt;null&lt;/code&gt;
-the traditional way for &quot;thing that is not there&quot;.&lt;/p&gt;
+the traditional way for “thing that is not there”.&lt;/p&gt;
 &lt;p&gt;Finally, researching for this post showed at least one guide claiming the
 following as &lt;a rel=&quot;external&quot; href=&quot;https://www.baeldung.com/java-optional#misuages&quot;&gt;Misuse of
 &lt;code&gt;Optional&lt;/code&gt;&lt;/a&gt;:&lt;/p&gt;
@@ -233,55 +233,55 @@ following as &lt;a rel=&quot;external&quot; href=&quot;https://www.baeldung.com/
 &lt;!-- markdownlint-disable-next-line MD059 --&gt;
 &lt;ul&gt;
 &lt;li&gt;Having an &lt;code&gt;Optional&lt;/code&gt; field (also discussed &lt;a rel=&quot;external&quot; href=&quot;https://stackoverflow.com/questions/23454952/uses-for-optional&quot;&gt;here&lt;/a&gt;), exactly
-as we&#39;re doing here.&lt;/li&gt;
+as we’re doing here.&lt;/li&gt;
 &lt;/ul&gt;
-&lt;p&gt;...so I guess you&#39;re stuck null-checking for those cases.&lt;/p&gt;
+&lt;p&gt;…so I guess you’re stuck null-checking for those cases.&lt;/p&gt;
 &lt;h4 id=&quot;c&quot;&gt;C++&lt;/h4&gt;
-&lt;p&gt;C++17 adds &lt;a rel=&quot;external&quot; href=&quot;https://en.cppreference.com/w/cpp/utility/optional&quot;&gt;std::optional&lt;/a&gt;. I haven&#39;t tried it out, but judging
+&lt;p&gt;C++17 adds &lt;a rel=&quot;external&quot; href=&quot;https://en.cppreference.com/w/cpp/utility/optional&quot;&gt;std::optional&lt;/a&gt;. I haven’t tried it out, but judging
 from &lt;a rel=&quot;external&quot; href=&quot;https://devblogs.microsoft.com/cppblog/stdoptional-how-when-and-why/&quot;&gt;a quick read&lt;/a&gt;, it appears to be more robust than
-Java&#39;s, but still far less safe than Rust&#39;s: You&#39;re still checking &lt;code&gt;has_value()&lt;/code&gt;
-and risking an exception when calling &lt;code&gt;value()&lt;/code&gt; (...does your codebase even
+Java’s, but still far less safe than Rust’s: You’re still checking &lt;code&gt;has_value()&lt;/code&gt;
+and risking an exception when calling &lt;code&gt;value()&lt;/code&gt; (…does your codebase even
 &lt;a rel=&quot;external&quot; href=&quot;https://google.github.io/styleguide/cppguide.html#Exceptions&quot;&gt;allow for exceptions&lt;/a&gt;?), or using &lt;code&gt;value_or&lt;/code&gt; if a
 sentinel value is acceptable.&lt;/p&gt;
 &lt;h2 id=&quot;why-does-this-matter&quot;&gt;Why does this matter?&lt;/h2&gt;
-&lt;p&gt;Go is often regarded as a memory-safe&lt;sup class=&quot;footnote-reference&quot; id=&quot;fr-gokrazy-1&quot;&gt;&lt;a href=&quot;https://lutzky.net/pr-preview/pr-6/posts/rust/#fn-gokrazy&quot;&gt;[4]&lt;/a&gt;&lt;/sup&gt; language. And that&#39;s technically
-correct in this case --- if you get a null dereference, your code will simply
+&lt;p&gt;Go is often regarded as a memory-safe&lt;sup class=&quot;footnote-reference&quot; id=&quot;fr-gokrazy-1&quot;&gt;&lt;a href=&quot;https://lutzky.net/pr-preview/pr-6/posts/rust/#fn-gokrazy&quot;&gt;[4]&lt;/a&gt;&lt;/sup&gt; language. And that’s technically
+correct in this case — if you get a null dereference, your code will simply
 crash, as opposed to some crazy Undefined Behavior. Presumably your production
-setup is resilient to crashes, and you&#39;ll catch these crashes in pre-production
+setup is resilient to crashes, and you’ll catch these crashes in pre-production
 anyway.&lt;/p&gt;
-&lt;p&gt;...except, it&#39;ll take you a while to do that. And the crash will seem quite
+&lt;p&gt;…except, it’ll take you a while to do that. And the crash will seem quite
 esoteric, and might not even happen in pre-production (does your test data
-contain teams without coaches?)... and, once again, if a coach-free team
+contain teams without coaches?)… and, once again, if a coach-free team
 suddenly plays a very popular match, are you really set up to deal with such
 consistent crashes?&lt;/p&gt;
-&lt;p&gt;It&#39;s possible to build automatic tooling for detecting these cases, and people
+&lt;p&gt;It’s possible to build automatic tooling for detecting these cases, and people
 far smarter than myself are already doing so. Unfortunately, applying them to
-legacy code is an even harder. I&#39;ve seen such a &quot;you did not check for null&quot;
+legacy code is an even harder. I’ve seen such a “you did not check for null”
 static analyzer completely miss a case quite similar to the above; and while we
 did catch it in pre-production, a lot of people wasted a lot of needless time on
 it.&lt;/p&gt;
 &lt;p&gt;This is also only one (relatively-simple) example of what Rust does about
-safety. A more elaborate example is &lt;a rel=&quot;external&quot; href=&quot;https://doc.rust-lang.org/std/sync/struct.Mutex.html&quot;&gt;mutexes&lt;/a&gt;: A rust mutex &quot;holds&quot;
+safety. A more elaborate example is &lt;a rel=&quot;external&quot; href=&quot;https://doc.rust-lang.org/std/sync/struct.Mutex.html&quot;&gt;mutexes&lt;/a&gt;: A rust mutex “holds”
 the protected data, requiring you to &lt;code&gt;lock()&lt;/code&gt; it to even access the data. This
-means that the type-system guarantees that the mutex protects whatever it&#39;s
+means that the type-system guarantees that the mutex protects whatever it’s
 meant to protect. In Go, however, the protected value just &lt;a rel=&quot;external&quot; href=&quot;https://dmitri.shuralyov.com/idiomatic-go#mutex-hat&quot;&gt;wears the mutex as a
-hat&lt;/a&gt; --- so the compiler has no clue. (There&#39;s at least one person
+hat&lt;/a&gt; — so the compiler has no clue. (There’s at least one person
 &lt;a rel=&quot;external&quot; href=&quot;https://github.com/dragazo/rustex&quot;&gt;porting this idea into C++&lt;/a&gt;)&lt;/p&gt;
-&lt;p&gt;So examine your programming language; see what safety guarantees you&#39;d like it
+&lt;p&gt;So examine your programming language; see what safety guarantees you’d like it
 to have (try to use the ones it already does!); and perhaps look at Rust for a
 bit of inspiration.&lt;/p&gt;
 &lt;section class=&quot;footnotes&quot;&gt;
 &lt;ol class=&quot;footnotes-list&quot;&gt;
 &lt;li id=&quot;fn-soccer&quot;&gt;
-&lt;p&gt;Short for --- did you know? --- Association Football. I live in Ireland,
-which plays multiple kinds of football, so I find &quot;soccer&quot; to be the more
+&lt;p&gt;Short for — did you know? — Association Football. I live in Ireland,
+which plays multiple kinds of football, so I find “soccer” to be the more
 specific term. &lt;a href=&quot;https://lutzky.net/pr-preview/pr-6/posts/rust/#fr-soccer-1&quot;&gt;↩&lt;/a&gt;&lt;/p&gt;
 &lt;/li&gt;
 &lt;li id=&quot;fn-world_cup&quot;&gt;
-&lt;p&gt;I really don&#39;t like watching any kind of sportsball, but there was
+&lt;p&gt;I really don’t like watching any kind of sportsball, but there was
 a fair bit of excitement around the recent FIFA World Cup, and my
 involvement extended to having to watch some of those matches. Live 🙄. In
-contrast, to relax in the evenings, I did AoC --- so I effectively watch
+contrast, to relax in the evenings, I did AoC — so I effectively watch
 soccer for a living and code for fun. &lt;a href=&quot;https://lutzky.net/pr-preview/pr-6/posts/rust/#fr-world_cup-1&quot;&gt;↩&lt;/a&gt;&lt;/p&gt;
 &lt;/li&gt;
 &lt;li id=&quot;fn-non-production&quot;&gt;

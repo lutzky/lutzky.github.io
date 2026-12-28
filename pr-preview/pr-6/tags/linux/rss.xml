@@ -15,35 +15,35 @@
           <link>https://lutzky.net/pr-preview/pr-6/posts/fun-with-file-descriptor-leaks/</link>
           <guid>https://lutzky.net/pr-preview/pr-6/posts/fun-with-file-descriptor-leaks/</guid>
           <description xml:base="https://lutzky.net/pr-preview/pr-6/posts/fun-with-file-descriptor-leaks/">&lt;!-- markdownlint-disable MD013 --&gt;
-&lt;p&gt;Here&#39;s a fun little bash script:&lt;/p&gt;
+&lt;p&gt;Here’s a fun little bash script:&lt;/p&gt;
 &lt;pre class=&quot;giallo z-l-code z-d-code&quot; &gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-15 z-l-i z-d-16 z-d-i&quot;&gt;#!&lt;/span&gt;&lt;span class=&quot;z-l-15 z-l-i z-d-16 z-d-i&quot;&gt;/bin/bash&lt;/span&gt;&lt;/span&gt;
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;(&lt;/span&gt;&lt;/span&gt;
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt;  sleep&lt;/span&gt;&lt;span class=&quot;z-l-16 z-d-15&quot;&gt; 20&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt; &amp;amp;&lt;/span&gt;&lt;/span&gt;
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;)&lt;/span&gt;&lt;/span&gt;
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt;ps&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; -&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;f&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt; $(&lt;/span&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt;pidof&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; sleep&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;)&lt;/span&gt;&lt;/span&gt;
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-10 z-l-i z-d-10 z-d-i&quot;&gt;echo&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;Bye&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
-&lt;p&gt;Run it, and you&#39;ll notice a few things:&lt;/p&gt;
+&lt;p&gt;Run it, and you’ll notice a few things:&lt;/p&gt;
 &lt;ul&gt;
-&lt;li&gt;Because the subshell running &lt;code&gt;sleep&lt;/code&gt; dies immediately, &lt;code&gt;sleep&lt;/code&gt; gets reparented to &lt;code&gt;init&lt;/code&gt;. (Interestingly enough, on newer Ubuntu releases this isn&#39;t PID 1...), so the script doesn&#39;t have any child processes by the time it prints &quot;Bye&quot;.&lt;/li&gt;
-&lt;li&gt;After &quot;Bye&quot; is shown, the script exits immediately, returning control to the shell.&lt;/li&gt;
+&lt;li&gt;Because the subshell running &lt;code&gt;sleep&lt;/code&gt; dies immediately, &lt;code&gt;sleep&lt;/code&gt; gets reparented to &lt;code&gt;init&lt;/code&gt;. (Interestingly enough, on newer Ubuntu releases this isn’t PID 1…), so the script doesn’t have any child processes by the time it prints “Bye”.&lt;/li&gt;
+&lt;li&gt;After “Bye” is shown, the script exits immediately, returning control to the shell.&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;Now, call the script &lt;code&gt;pied_piper.sh&lt;/code&gt;, and try the following:&lt;/p&gt;
 &lt;pre class=&quot;giallo z-l-code z-d-code&quot; &gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt;./pied_piper.sh&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt; |&lt;/span&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt; cat&lt;/span&gt;&lt;/span&gt;
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt;./pied_piper.sh&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt; |&lt;/span&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt; ts&lt;/span&gt;&lt;span class=&quot;z-l-8 z-l-i z-d-5 z-d-i&quot;&gt;  #&lt;/span&gt;&lt;span class=&quot;z-l-8 z-l-i z-d-5 z-d-i&quot;&gt; Awesome timestamping utility, same problem though&lt;/span&gt;&lt;/span&gt;
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt;ssh&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; localhost&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; ./pied_piper.sh&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
-&lt;p&gt;Annoying, isn&#39;t it? These commands won&#39;t finish for 20 seconds! The problem is that &lt;code&gt;sleep&lt;/code&gt; is keeping its &lt;code&gt;stdout&lt;/code&gt; open, which is the input pipe for &lt;code&gt;cat&lt;/code&gt;, &lt;code&gt;ts&lt;/code&gt;, &lt;code&gt;ssh&lt;/code&gt;, or whatever else you&#39;re piping to (this is very annoying on Jenkins jobs as well).&lt;/p&gt;
+&lt;p&gt;Annoying, isn’t it? These commands won’t finish for 20 seconds! The problem is that &lt;code&gt;sleep&lt;/code&gt; is keeping its &lt;code&gt;stdout&lt;/code&gt; open, which is the input pipe for &lt;code&gt;cat&lt;/code&gt;, &lt;code&gt;ts&lt;/code&gt;, &lt;code&gt;ssh&lt;/code&gt;, or whatever else you’re piping to (this is very annoying on Jenkins jobs as well).&lt;/p&gt;
 &lt;p&gt;If a third-party product is pissing you off this way - that is, it died, but somehow still keeps its pipe open, you can find the culprit like so:&lt;/p&gt;
 &lt;pre class=&quot;giallo z-l-code z-d-code&quot; &gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt;fuser&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; -&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;v&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; /proc/&lt;/span&gt;&lt;span&gt;$&lt;/span&gt;&lt;span&gt;PID_OF_PROCESS_WITH_OPEN_PIPE&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;/fd/0&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
-&lt;p&gt;This will usually yield a &lt;code&gt;sleep&lt;/code&gt; process as the culprit, with the useless parent information of &lt;code&gt;init&lt;/code&gt; (as per my example). The only information you have is the precise delay - in my experience, it helps to find all &quot;sleep&quot; commands lurking about, and tinker with the delay amounts: Found a &lt;code&gt;sleep 30&lt;/code&gt;? Change it to &lt;code&gt;sleep 29&lt;/code&gt;, see if that&#39;s what shows up.&lt;/p&gt;
-&lt;p&gt;Here&#39;s how to actually fix the problem:&lt;/p&gt;
+&lt;p&gt;This will usually yield a &lt;code&gt;sleep&lt;/code&gt; process as the culprit, with the useless parent information of &lt;code&gt;init&lt;/code&gt; (as per my example). The only information you have is the precise delay - in my experience, it helps to find all “sleep” commands lurking about, and tinker with the delay amounts: Found a &lt;code&gt;sleep 30&lt;/code&gt;? Change it to &lt;code&gt;sleep 29&lt;/code&gt;, see if that’s what shows up.&lt;/p&gt;
+&lt;p&gt;Here’s how to actually fix the problem:&lt;/p&gt;
 &lt;pre class=&quot;giallo z-l-code z-d-code&quot; &gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-15 z-l-i z-d-16 z-d-i&quot;&gt;#!&lt;/span&gt;&lt;span class=&quot;z-l-15 z-l-i z-d-16 z-d-i&quot;&gt;/bin/bash&lt;/span&gt;&lt;/span&gt;
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;(&lt;/span&gt;&lt;/span&gt;
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt;  sleep&lt;/span&gt;&lt;span class=&quot;z-l-16 z-d-15&quot;&gt; 20&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt; &amp;gt;&amp;amp;&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;-&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt; 2&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;&amp;gt;&amp;amp;&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;-&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt; &amp;lt;&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;&amp;amp;&lt;/span&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt;-&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt; &amp;amp;&lt;/span&gt;&lt;/span&gt;
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;)&lt;/span&gt;&lt;/span&gt;
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt;ps&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; -&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;f&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt; $(&lt;/span&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt;pidof&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; sleep&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;)&lt;/span&gt;&lt;/span&gt;
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-10 z-l-i z-d-10 z-d-i&quot;&gt;echo&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;Bye&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
-&lt;p&gt;This will close &lt;code&gt;stdout&lt;/code&gt;, &lt;code&gt;stderr&lt;/code&gt; and &lt;code&gt;stdin&lt;/code&gt;. As a friend pointed out, it&#39;s often safer to do &lt;code&gt;&amp;gt; /dev/null&lt;/code&gt; rather than &lt;code&gt;&amp;gt;&amp;amp;-&lt;/code&gt;, as some processes will crap out if they don&#39;t have some semblence of an &lt;code&gt;stdout&lt;/code&gt;. However, &lt;code&gt;&amp;gt;&amp;amp;-&lt;/code&gt; is shorter, faster, and perfectly safe for &lt;code&gt;sleep&lt;/code&gt;.&lt;/p&gt;
-&lt;p&gt;Of course, it&#39;s better to save the PID for this &lt;code&gt;sleep&lt;/code&gt; and kill it when appropriate from within the script - otherwise, you might be accumulating many useless &lt;code&gt;sleep&lt;/code&gt; processes.&lt;/p&gt;
+&lt;p&gt;This will close &lt;code&gt;stdout&lt;/code&gt;, &lt;code&gt;stderr&lt;/code&gt; and &lt;code&gt;stdin&lt;/code&gt;. As a friend pointed out, it’s often safer to do &lt;code&gt;&amp;gt; /dev/null&lt;/code&gt; rather than &lt;code&gt;&amp;gt;&amp;amp;-&lt;/code&gt;, as some processes will crap out if they don’t have some semblence of an &lt;code&gt;stdout&lt;/code&gt;. However, &lt;code&gt;&amp;gt;&amp;amp;-&lt;/code&gt; is shorter, faster, and perfectly safe for &lt;code&gt;sleep&lt;/code&gt;.&lt;/p&gt;
+&lt;p&gt;Of course, it’s better to save the PID for this &lt;code&gt;sleep&lt;/code&gt; and kill it when appropriate from within the script - otherwise, you might be accumulating many useless &lt;code&gt;sleep&lt;/code&gt; processes.&lt;/p&gt;
 </description>
       </item>
       <item>
@@ -53,9 +53,9 @@
           <link>https://lutzky.net/pr-preview/pr-6/posts/multiple-library-versions/</link>
           <guid>https://lutzky.net/pr-preview/pr-6/posts/multiple-library-versions/</guid>
           <description xml:base="https://lutzky.net/pr-preview/pr-6/posts/multiple-library-versions/">&lt;!-- markdownlint-disable MD013 --&gt;
-&lt;p&gt;Working with vendor code in C can get very tricky, especially when you except breaking changes to occur. Especially when you have multiple binaries depending on that vendor code, updating at different times, necessitating different live versions. Let&#39;s explore.&lt;/p&gt;
+&lt;p&gt;Working with vendor code in C can get very tricky, especially when you except breaking changes to occur. Especially when you have multiple binaries depending on that vendor code, updating at different times, necessitating different live versions. Let’s explore.&lt;/p&gt;
 &lt;h2 id=&quot;introduction&quot;&gt;Introduction&lt;/h2&gt;
-&lt;p&gt;Assume you&#39;re working with an external vendor, who is providing you with code
+&lt;p&gt;Assume you’re working with an external vendor, who is providing you with code
 for a wonderful function &lt;code&gt;getFoo&lt;/code&gt;:&lt;/p&gt;
 &lt;pre class=&quot;giallo z-l-code z-d-code&quot; &gt;&lt;code data-lang=&quot;cpp&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-8 z-l-i z-d-5 z-d-i&quot;&gt;//&lt;/span&gt;&lt;span class=&quot;z-l-8 z-l-i z-d-5 z-d-i&quot;&gt; foo.h version 1.2.3&lt;/span&gt;&lt;/span&gt;
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
@@ -91,7 +91,7 @@ However, this library will change in the future, in several ways:&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;For C, this is usually caused by changes to macros&lt;/li&gt;
 &lt;li&gt;For C++, a plethora of reasons: Virtual function reimplementation, function
-inlining, new private data members...&lt;/li&gt;
+inlining, new private data members…&lt;/li&gt;
 &lt;/ul&gt;
 &lt;/li&gt;
 &lt;li&gt;Source-incompatible changes - these will require you to change your source
@@ -113,7 +113,7 @@ servers and developer boxes will need to be able to have multiple versions of
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt;objdump&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; -&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;x&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; libfoo.so.1.2.3&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt; |&lt;/span&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt; grep&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; SONAME&lt;/span&gt;&lt;/span&gt;
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-8 z-l-i z-d-5 z-d-i&quot;&gt;#&lt;/span&gt;&lt;span class=&quot;z-l-8 z-l-i z-d-5 z-d-i&quot;&gt; SONAME               libfoo.so.1&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
 &lt;p&gt;The guarantee the upstream vendor should give is this: As long as &lt;code&gt;SONAME&lt;/code&gt;
-doesn&#39;t change, binary compatibility will be retained.&lt;/p&gt;
+doesn’t change, binary compatibility will be retained.&lt;/p&gt;
 &lt;p&gt;Now, you (or, preferably, your package manager) should install the package on your machine like so:&lt;/p&gt;
 &lt;pre class=&quot;giallo z-l-code z-d-code&quot; &gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt;mkdir&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; -&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;p&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; /usr/include/foo1&lt;/span&gt;&lt;/span&gt;
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt;cp&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; foo.h&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; /usr/include/foo1&lt;/span&gt;&lt;/span&gt;
@@ -121,7 +121,7 @@ doesn&#39;t change, binary compatibility will be retained.&lt;/p&gt;
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt;ldconfig&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; -&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;v&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt; |&lt;/span&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt; grep&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; libfoo&lt;/span&gt;&lt;/span&gt;
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-8 z-l-i z-d-5 z-d-i&quot;&gt;#&lt;/span&gt;&lt;span class=&quot;z-l-8 z-l-i z-d-5 z-d-i&quot;&gt; libfoo.so.1 -&amp;gt; libfoo.so.1.2.3&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
 &lt;p&gt;Now, traditionally &lt;em&gt;another&lt;/em&gt; symlink &lt;code&gt;libfoo.so&lt;/code&gt; -&amp;gt; &lt;code&gt;libfoo.so.1.2.3&lt;/code&gt; would be
-created, so you could compile &lt;code&gt;barApp&lt;/code&gt; with &lt;code&gt;-lfoo&lt;/code&gt;. However, here&#39;s an
+created, so you could compile &lt;code&gt;barApp&lt;/code&gt; with &lt;code&gt;-lfoo&lt;/code&gt;. However, here’s an
 alternative:&lt;/p&gt;
 &lt;pre class=&quot;giallo z-l-code z-d-code&quot; &gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt;gcc&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; -&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;I/usr/include/foo1&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; -&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;l:libfoo.so.1&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; barApp.c&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; -&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;o&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; barApp&lt;/span&gt;&lt;/span&gt;
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt;ldd&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; barApp&lt;/span&gt;&lt;/span&gt;
@@ -157,7 +157,7 @@ headers. No problem:&lt;/p&gt;
 &lt;p&gt;The &lt;a rel=&quot;external&quot; href=&quot;http://www.debian.org/doc/debian-policy/ch-sharedlibs.html#s-sharedlibs-runtime&quot;&gt;Debian policy guide&lt;/a&gt; states that &lt;code&gt;-dev&lt;/code&gt; packages should include
 the &lt;code&gt;libfoo.so&lt;/code&gt; symlink. However, this would cause a conflict between the
 &lt;code&gt;-dev&lt;/code&gt; packages for two different generations of &lt;code&gt;libfoo&lt;/code&gt;. I am curious as to
-how this problem is solved &quot;in the wild&quot;, as I&#39;m sure Debian have good reasons
+how this problem is solved “in the wild”, as I’m sure Debian have good reasons
 for suggesting this.&lt;/p&gt;
 </description>
       </item>
@@ -167,7 +167,7 @@ for suggesting this.&lt;/p&gt;
           <author>Ohad Lutzky</author>
           <link>https://lutzky.net/pr-preview/pr-6/posts/timezones-are-fickle/</link>
           <guid>https://lutzky.net/pr-preview/pr-6/posts/timezones-are-fickle/</guid>
-          <description xml:base="https://lutzky.net/pr-preview/pr-6/posts/timezones-are-fickle/">&lt;p&gt;I&#39;ve been trying to work out a system to be able to cleanly switch between IST
+          <description xml:base="https://lutzky.net/pr-preview/pr-6/posts/timezones-are-fickle/">&lt;p&gt;I’ve been trying to work out a system to be able to cleanly switch between IST
 (Israel Standard Time, GMT+2:00) and IDT (Israel Daylight savings Time,
 GMT+3:00) on command. The logical way to do this, in my opinion, is to have two
 separate files in &lt;code&gt;/usr/share/zoneinfo&lt;/code&gt;, say &lt;code&gt;IsraelIST&lt;/code&gt; and
@@ -198,7 +198,7 @@ want it to:&lt;/p&gt;
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;&amp;#39;At Sun Dec 31 22:00:00 1939, switch to IDT&amp;#39;]&lt;/span&gt;&lt;/span&gt;
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;Types: [&amp;lt;tztype dst=&amp;quot;True&amp;quot; idt:=&amp;quot;&amp;quot; utc+10800=&amp;quot;&amp;quot;&amp;gt;,&lt;/span&gt;&lt;/span&gt;
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;&amp;lt;tztype dst=&amp;quot;False&amp;quot; ist:=&amp;quot;&amp;quot; utc+7200=&amp;quot;&amp;quot;&amp;gt;]&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
-&lt;p&gt;However, it still doesn&#39;t work. A test program:&lt;/p&gt;
+&lt;p&gt;However, it still doesn’t work. A test program:&lt;/p&gt;
 &lt;pre class=&quot;giallo z-l-code z-d-code&quot; &gt;&lt;code data-lang=&quot;cpp&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt;int&lt;/span&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt; main&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;)&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt; {&lt;/span&gt;&lt;/span&gt;
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt;    tzset&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;)&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;;&lt;/span&gt;&lt;/span&gt;
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt;    time_t&lt;/span&gt;&lt;span&gt; t&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt; =&lt;/span&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt; time&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;z-l-10 z-d-10&quot;&gt;NULL&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;)&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;;&lt;/span&gt;&lt;/span&gt;
@@ -216,15 +216,15 @@ want it to:&lt;/p&gt;
 &lt;p&gt;Or, as I described it to a friend:&lt;/p&gt;
 &lt;blockquote&gt;
 &lt;p&gt;Me: Hi computer, do you know what timezone are we in?&lt;/p&gt;
-&lt;p&gt;Computer: Yeah, it&#39;s Israel Daylight Savings time, GMT+2:00 for standard time.&lt;/p&gt;
+&lt;p&gt;Computer: Yeah, it’s Israel Daylight Savings time, GMT+2:00 for standard time.&lt;/p&gt;
 &lt;p&gt;Me: OK, and what time is it?&lt;/p&gt;
 &lt;p&gt;Computer: 14:42&lt;/p&gt;
-&lt;p&gt;Me: No, that&#39;s 3 hours late. What timezone are we in?&lt;/p&gt;
-&lt;p&gt;Computer: Umm... UTC?&lt;/p&gt;
+&lt;p&gt;Me: No, that’s 3 hours late. What timezone are we in?&lt;/p&gt;
+&lt;p&gt;Computer: Umm… UTC?&lt;/p&gt;
 &lt;p&gt;Me: You just said IDT.&lt;/p&gt;
 &lt;p&gt;Computer: Nuh-uh.&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;p&gt;I&#39;ll get to the bottom of this eventually :/&lt;/p&gt;
+&lt;p&gt;I’ll get to the bottom of this eventually :/&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;Addendum:&lt;/strong&gt; It seems that the problem is even more complicated. For the
 following timezone file, C programs seem to work fine:&lt;/p&gt;
 &lt;pre class=&quot;giallo z-l-code z-d-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;# Rule  NAME    FROM  TO    TYPE  IN   ON       AT    SAVE  LETTER/S&lt;/span&gt;&lt;/span&gt;
@@ -235,7 +235,7 @@ following timezone file, C programs seem to work fine:&lt;/p&gt;
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;# Zone    NAME                GMTOFF  RULES/SAVE  FORMAT  [UNTIL]&lt;/span&gt;&lt;/span&gt;
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;Zone      IsraelIDT           2:00    ZionIDT     I%sT&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
 &lt;p&gt;However, Python programs still show &lt;code&gt;timezone = -10800&lt;/code&gt;. Examining
-Python&#39;s code, I found this:&lt;/p&gt;
+Python’s code, I found this:&lt;/p&gt;
 &lt;pre class=&quot;giallo z-l-code z-d-code&quot; &gt;&lt;code data-lang=&quot;cpp&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt;if&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;(&lt;/span&gt;&lt;span&gt; janzone&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt; &amp;lt;&lt;/span&gt;&lt;span&gt; julyzone&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt; )&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt; {&lt;/span&gt;&lt;/span&gt;
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-8 z-l-i z-d-5 z-d-i&quot;&gt;    /*&lt;/span&gt;&lt;span class=&quot;z-l-8 z-l-i z-d-5 z-d-i&quot;&gt; DST is reversed in the southern hemisphere &lt;/span&gt;&lt;span class=&quot;z-l-8 z-l-i z-d-5 z-d-i&quot;&gt;*/&lt;/span&gt;&lt;/span&gt;
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt;    PyModule_AddIntConstant&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;(&lt;/span&gt;&lt;span&gt;m&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;,&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;timezone&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;,&lt;/span&gt;&lt;span&gt; julyzone&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;)&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;;&lt;/span&gt;&lt;/span&gt;
@@ -254,14 +254,14 @@ Python&#39;s code, I found this:&lt;/p&gt;
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt;            Py_BuildValue&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;(zz)&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;,&lt;/span&gt;&lt;/span&gt;
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;            janname&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;,&lt;/span&gt;&lt;span&gt; julyname&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;)&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;)&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;;&lt;/span&gt;&lt;/span&gt;
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;}&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
-&lt;p&gt;And since June and July have the same timezone in our case, there&#39;s a good
-chance that this is what&#39;s going wrong. The moral of the story seems to be
-this - I should go with the first, simplest &quot;always-DST&quot; solution. Programs
-should ignore the &lt;code&gt;timezone&lt;/code&gt; variable, as in our context it isn&#39;t reliable. In
+&lt;p&gt;And since June and July have the same timezone in our case, there’s a good
+chance that this is what’s going wrong. The moral of the story seems to be
+this - I should go with the first, simplest “always-DST” solution. Programs
+should ignore the &lt;code&gt;timezone&lt;/code&gt; variable, as in our context it isn’t reliable. In
 general, all internal time handling should be done in UTC; when reading times
 from the outside world, if they are in local time - use &lt;code&gt;mktime&lt;/code&gt;. If
 they are in a specified timezone, use &lt;code&gt;timegm&lt;/code&gt; and compensate manually.
-I&#39;d love to hear better ideas in the comments.&lt;/p&gt;
+I’d love to hear better ideas in the comments.&lt;/p&gt;
 </description>
       </item>
       <item>
@@ -270,13 +270,13 @@ I&#39;d love to hear better ideas in the comments.&lt;/p&gt;
           <author>Ohad Lutzky</author>
           <link>https://lutzky.net/pr-preview/pr-6/posts/automatically-starting-rtorrent-within-screen/</link>
           <guid>https://lutzky.net/pr-preview/pr-6/posts/automatically-starting-rtorrent-within-screen/</guid>
-          <description xml:base="https://lutzky.net/pr-preview/pr-6/posts/automatically-starting-rtorrent-within-screen/">&lt;p&gt;These days I don&#39;t stay at home often, but I do have an RSS/BitTorrent combo
+          <description xml:base="https://lutzky.net/pr-preview/pr-6/posts/automatically-starting-rtorrent-within-screen/">&lt;p&gt;These days I don’t stay at home often, but I do have an RSS/BitTorrent combo
 fetching me all kinds of neat stuff for me, so I can have it ready for me on
 the weekend. I love &lt;a rel=&quot;external&quot; href=&quot;http://libtorrent.rakshasa.no/&quot;&gt;rtorrent&lt;/a&gt;, especially due
 to the fact that I can run it in &lt;code&gt;screen&lt;/code&gt;, ssh home and see how things are
 doing (or add more torrent to the download). However, sometimes my net
 connection breaks down, computers gets shut off, or things like that. This week
-my router broke down, so I can&#39;t even ssh home to manually start up rtorrent.
+my router broke down, so I can’t even ssh home to manually start up rtorrent.
 My solution: A small script, which checks whether rtorrent is already running,
 and if not - runs it in a detached screen session. Run this with your favorite
 &lt;code&gt;cron&lt;/code&gt; software.&lt;/p&gt;
@@ -294,15 +294,15 @@ and if not - runs it in a detached screen session. Run this with your favorite
           <link>https://lutzky.net/pr-preview/pr-6/posts/quick-time-tracking-hack/</link>
           <guid>https://lutzky.net/pr-preview/pr-6/posts/quick-time-tracking-hack/</guid>
           <description xml:base="https://lutzky.net/pr-preview/pr-6/posts/quick-time-tracking-hack/">&lt;p&gt;Gnome 2.24 adds a new Time Tracking feature, which I would have found useful. I
-don&#39;t have Gnome 2.24 at work, but I do have a Unix-based operating system...
-Here&#39;s my new &lt;code&gt;~/bin/track&lt;/code&gt;:&lt;/p&gt;
+don’t have Gnome 2.24 at work, but I do have a Unix-based operating system…
+Here’s my new &lt;code&gt;~/bin/track&lt;/code&gt;:&lt;/p&gt;
 &lt;pre class=&quot;giallo z-l-code z-d-code&quot; &gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-15 z-l-i z-d-16 z-d-i&quot;&gt;#!&lt;/span&gt;&lt;span class=&quot;z-l-15 z-l-i z-d-16 z-d-i&quot;&gt;/bin/bash&lt;/span&gt;&lt;/span&gt;
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt;date&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt; &amp;gt;&amp;gt;&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; ~/time_tracking&lt;/span&gt;&lt;/span&gt;
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt;vim&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; ~/time_tracking&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; +&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
-&lt;p&gt;Now, if I could only get vim to automatically hit &quot;A&quot; and space for me
-afterwards... (I&#39;m betting there&#39;s a way to do it, but AFAIK vim can only
+&lt;p&gt;Now, if I could only get vim to automatically hit “A” and space for me
+afterwards… (I’m betting there’s a way to do it, but AFAIK vim can only
 receive ex-mode commands as parameters).&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;Edit:&lt;/strong&gt; ...and, of course it&#39;s possible. Here&#39;s the new version:&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Edit:&lt;/strong&gt; …and, of course it’s possible. Here’s the new version:&lt;/p&gt;
 &lt;pre class=&quot;giallo z-l-code z-d-code&quot; &gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-15 z-l-i z-d-16 z-d-i&quot;&gt;#!&lt;/span&gt;&lt;span class=&quot;z-l-15 z-l-i z-d-16 z-d-i&quot;&gt;/bin/bash&lt;/span&gt;&lt;/span&gt;
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-10 z-l-i z-d-10 z-d-i&quot;&gt;echo&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;`&lt;/span&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt;date&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;`&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt; &amp;gt;&amp;gt;&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; ~/time_tracking&lt;/span&gt;&lt;/span&gt;
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt;vim&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; ~/time_tracking&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; +&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; -&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;c&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; &amp;#39;&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;startinsert!&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;&amp;#39;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;</description>
@@ -319,13 +319,13 @@ receive ex-mode commands as parameters).&lt;/p&gt;
 annoying mode issues, by using the following setting in &lt;code&gt;.git/config&lt;/code&gt;:&lt;/p&gt;
 &lt;pre class=&quot;giallo z-l-code z-d-code&quot; &gt;&lt;code data-lang=&quot;ini&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;[&lt;/span&gt;&lt;span class=&quot;z-l-13 z-d-12&quot;&gt;core&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;]&lt;/span&gt;&lt;/span&gt;
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;filemode&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt; =&lt;/span&gt;&lt;span&gt; false&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
-&lt;p&gt;What I haven&#39;t figured out is how to do force a chmod in this situation; for
+&lt;p&gt;What I haven’t figured out is how to do force a chmod in this situation; for
 example, if I create a new script, I was hoping to be able to &lt;code&gt;git chmod +x&lt;/code&gt;
 it.&lt;/p&gt;
 &lt;/li&gt;
 &lt;li&gt;
-&lt;p&gt;&lt;a rel=&quot;external&quot; href=&quot;http://cream.sourceforge.net&quot;&gt;Cream&lt;/a&gt; is a very good editor if you&#39;re used
-to Windows applications. It&#39;s a set of plugins for VIM which make it
+&lt;p&gt;&lt;a rel=&quot;external&quot; href=&quot;http://cream.sourceforge.net&quot;&gt;Cream&lt;/a&gt; is a very good editor if you’re used
+to Windows applications. It’s a set of plugins for VIM which make it
 modeless and (very) familiar to Windows users. However, Ctrl-O still has its
 usual job for us ordinary junkies :)&lt;/p&gt;
 &lt;/li&gt;
@@ -343,8 +343,8 @@ usual job for us ordinary junkies :)&lt;/p&gt;
           <guid>https://lutzky.net/pr-preview/pr-6/posts/deskbar-and-firefox-3/</guid>
           <description xml:base="https://lutzky.net/pr-preview/pr-6/posts/deskbar-and-firefox-3/">&lt;p&gt;&lt;a rel=&quot;external&quot; href=&quot;http://raphael.slinckx.net/deskbar/&quot;&gt;Deskbar&lt;/a&gt; has a really neat plugin which allows
 you to search your browsing history and bookmarks. Firefox 3 has switched the
-storage format to an sqlite-based one. I&#39;ve been working on a new plugin to
-make use of that - so far it&#39;s very enjoyable to use :)&lt;/p&gt;
+storage format to an sqlite-based one. I’ve been working on a new plugin to
+make use of that - so far it’s very enjoyable to use :)&lt;/p&gt;
 &lt;p&gt;» &lt;a rel=&quot;external&quot; href=&quot;http://github.com/lutzky/deskbar_ff3&quot;&gt;Deskbar_FF3&lt;/a&gt;&lt;/p&gt;
 </description>
       </item>
@@ -355,15 +355,15 @@ make use of that - so far it&#39;s very enjoyable to use :)&lt;/p&gt;
           <link>https://lutzky.net/pr-preview/pr-6/posts/hebrew-spell-checking-in-pidgin/</link>
           <guid>https://lutzky.net/pr-preview/pr-6/posts/hebrew-spell-checking-in-pidgin/</guid>
           <description xml:base="https://lutzky.net/pr-preview/pr-6/posts/hebrew-spell-checking-in-pidgin/">&lt;p&gt;This one took me a while to figure out, which is reason enough to post it here.&lt;/p&gt;
-&lt;p&gt;First of all, you&#39;ll need &lt;code&gt;aspell-he&lt;/code&gt;, as pidgin uses &lt;code&gt;gtkspell&lt;/code&gt; (which, in
+&lt;p&gt;First of all, you’ll need &lt;code&gt;aspell-he&lt;/code&gt;, as pidgin uses &lt;code&gt;gtkspell&lt;/code&gt; (which, in
 turn, uses &lt;code&gt;aspell&lt;/code&gt;) rather than &lt;code&gt;enchant&lt;/code&gt; (which supports &lt;code&gt;hspell&lt;/code&gt;). There is
-a patch for &lt;code&gt;gtkspell&lt;/code&gt; which gets it to use &lt;code&gt;enchant&lt;/code&gt;, but I don&#39;t know of a
+a patch for &lt;code&gt;gtkspell&lt;/code&gt; which gets it to use &lt;code&gt;enchant&lt;/code&gt;, but I don’t know of a
 simple way to get it to work in my distribution of choice, Ubuntu.&lt;/p&gt;
 &lt;p&gt;Now you need a neat little plugin from the
 &lt;a rel=&quot;external&quot; href=&quot;http://plugins.guifications.org/&quot;&gt;Guifications&lt;/a&gt; plugin pack, called
-SwitchSpell. Unfortunately, it&#39;s in version 2.3.0 of the pack, whereas the
-current Ubuntu version is 2.0.0. It&#39;s not complicated to install this from
-source though: I&#39;ve detailed the precise installation procedure below; the
+SwitchSpell. Unfortunately, it’s in version 2.3.0 of the pack, whereas the
+current Ubuntu version is 2.0.0. It’s not complicated to install this from
+source though: I’ve detailed the precise installation procedure below; the
 confusing thing is that if you forget to install &lt;code&gt;libgtkspell-dev&lt;/code&gt; or
 &lt;code&gt;libaspell-dev&lt;/code&gt;, SwitchSpell will not be built, but the &lt;code&gt;configure&lt;/code&gt; script
 tells you that it &lt;em&gt;will&lt;/em&gt;.&lt;/p&gt;
@@ -385,9 +385,9 @@ conversation for choosing the dictionary in use. Enjoy!&lt;/p&gt;
           <author>Ohad Lutzky</author>
           <link>https://lutzky.net/pr-preview/pr-6/posts/my-alarm-clock/</link>
           <guid>https://lutzky.net/pr-preview/pr-6/posts/my-alarm-clock/</guid>
-          <description xml:base="https://lutzky.net/pr-preview/pr-6/posts/my-alarm-clock/">&lt;p&gt;YNet was running a story on how to use your computer as an alarm clock. Here&#39;s
+          <description xml:base="https://lutzky.net/pr-preview/pr-6/posts/my-alarm-clock/">&lt;p&gt;YNet was running a story on how to use your computer as an alarm clock. Here’s
 what I do, for our commandline junkies :)&lt;/p&gt;
-&lt;p&gt;Here&#39;s &lt;code&gt;~/bin/run_alarm.sh&lt;/code&gt;:&lt;/p&gt;
+&lt;p&gt;Here’s &lt;code&gt;~/bin/run_alarm.sh&lt;/code&gt;:&lt;/p&gt;
 &lt;pre class=&quot;giallo z-l-code z-d-code&quot; &gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-15 z-l-i z-d-16 z-d-i&quot;&gt;#!&lt;/span&gt;&lt;span class=&quot;z-l-15 z-l-i z-d-16 z-d-i&quot;&gt;/bin/bash&lt;/span&gt;&lt;/span&gt;
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt;find&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; ~/music/&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; -&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;name&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; &amp;#39;&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;*.mp3&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;&amp;#39;&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; -&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;print0&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt; |&lt;/span&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt; xargs&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; -&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;0&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; mplayer&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; -&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;shuffle&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt; &amp;amp;&lt;/span&gt;&lt;/span&gt;
@@ -421,14 +421,14 @@ around it for my comfort:&lt;/p&gt;
           <link>https://lutzky.net/pr-preview/pr-6/posts/grub-menu-lst-editor/</link>
           <guid>https://lutzky.net/pr-preview/pr-6/posts/grub-menu-lst-editor/</guid>
           <description xml:base="https://lutzky.net/pr-preview/pr-6/posts/grub-menu-lst-editor/">&lt;p&gt;A lot of people ask me how to change the default operating system booted after
-installing Linux. The answer they get in Ubuntu&#39;s case, &quot;Edit
-&lt;code&gt;/boot/grub/menu.lst&lt;/code&gt;, it&#39;s self-explanatory&quot;, is often unsatisfactory.
+installing Linux. The answer they get in Ubuntu’s case, “Edit
+&lt;code&gt;/boot/grub/menu.lst&lt;/code&gt;, it’s self-explanatory”, is often unsatisfactory.
 Attached is the solution :)&lt;/p&gt;
 &lt;blockquote&gt;
-&lt;p&gt;Actual script lost in the mists of time...&lt;/p&gt;
+&lt;p&gt;Actual script lost in the mists of time…&lt;/p&gt;
 &lt;/blockquote&gt;
 &lt;p&gt;Download the file, open a terminal, and run &lt;code&gt;gksudo python grubmenu.py&lt;/code&gt;&lt;/p&gt;
-&lt;p&gt;I&#39;ll try and make a package of this soon, so it becomes a menu entry and that
+&lt;p&gt;I’ll try and make a package of this soon, so it becomes a menu entry and that
 much easier to use.&lt;/p&gt;
 </description>
       </item>
@@ -442,8 +442,8 @@ much easier to use.&lt;/p&gt;
 shortage of network ports in the server room. From the acpid log:&lt;/p&gt;
 &lt;p&gt;&lt;code&gt;[Sun Apr 15 18:53:07 2007] received event &quot;button/power PWRF 00000080 00000001&quot;&lt;/code&gt;&lt;/p&gt;
 &lt;p&gt;That is, at 18:53, someone simply pushed the power button. The server promptly
-closed all processes and properly shut itself down. I&#39;ve moved it into the
-server room now...&lt;/p&gt;
+closed all processes and properly shut itself down. I’ve moved it into the
+server room now…&lt;/p&gt;
 </description>
       </item>
       <item>
@@ -463,8 +463,8 @@ for the Linux desktop.&lt;/p&gt;
           <author>Ohad Lutzky</author>
           <link>https://lutzky.net/pr-preview/pr-6/posts/pmount-hal-cd/</link>
           <guid>https://lutzky.net/pr-preview/pr-6/posts/pmount-hal-cd/</guid>
-          <description xml:base="https://lutzky.net/pr-preview/pr-6/posts/pmount-hal-cd/">&lt;p&gt;If you&#39;re like me, and don&#39;t use Gnome or KDE, then you probably use the pmount
-or pmount-hal applications to mount removable media. Here&#39;s a neat thing to add
+          <description xml:base="https://lutzky.net/pr-preview/pr-6/posts/pmount-hal-cd/">&lt;p&gt;If you’re like me, and don’t use Gnome or KDE, then you probably use the pmount
+or pmount-hal applications to mount removable media. Here’s a neat thing to add
 to your &lt;code&gt;.bash_aliases&lt;/code&gt;:&lt;/p&gt;
 &lt;pre class=&quot;giallo z-l-code z-d-code&quot; &gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt;function&lt;/span&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt; pmh&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt; {&lt;/span&gt;&lt;/span&gt;
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt;    pmount-hal&lt;/span&gt;&lt;span class=&quot;z-l-14 z-l-i z-d-11 z-d-i&quot;&gt; $&lt;/span&gt;&lt;span class=&quot;z-l-14 z-l-i z-d-11 z-d-i&quot;&gt;1&lt;/span&gt;&lt;/span&gt;

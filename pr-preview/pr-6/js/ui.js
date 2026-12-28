@@ -114,7 +114,7 @@
     plain:        { name: "Text",    svg: "" },
   };
 
-  document.querySelectorAll(".content pre").forEach((pre) => {
+  document.querySelectorAll(".content pre.giallo").forEach((pre) => {
     const code = pre.querySelector("code");
     const lang = (code?.dataset.lang || "plain").toLowerCase();
     const info = LANG_META[lang] || { name: lang, svg: "" };

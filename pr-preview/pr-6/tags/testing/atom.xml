@@ -20,7 +20,7 @@
         <id>https://lutzky.net/pr-preview/pr-6/posts/fakefile/</id>
         
         <content type="html" xml:base="https://lutzky.net/pr-preview/pr-6/posts/fakefile/">&lt;!-- markdownlint-disable MD013 --&gt;
-&lt;p&gt;I&#39;ve recently been rewriting a mess of bash, tcsh and Python code as a Python script, and this has proven interesting to test. I&#39;ve written a tiny Python library called &lt;code&gt;fakefile&lt;/code&gt; to help out with it, so I can write code like this:&lt;/p&gt;
+&lt;p&gt;I’ve recently been rewriting a mess of bash, tcsh and Python code as a Python script, and this has proven interesting to test. I’ve written a tiny Python library called &lt;code&gt;fakefile&lt;/code&gt; to help out with it, so I can write code like this:&lt;/p&gt;
 &lt;pre class=&quot;giallo z-l-code z-d-code&quot; &gt;&lt;code data-lang=&quot;python&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt;import&lt;/span&gt;&lt;span&gt; fakefile&lt;/span&gt;&lt;/span&gt;
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt;import&lt;/span&gt;&lt;span&gt; unittest&lt;/span&gt;&lt;/span&gt;
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt;import&lt;/span&gt;&lt;span&gt; mock&lt;/span&gt;&lt;/span&gt;
@@ -43,7 +43,7 @@
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-8 z-l-i z-d-5 z-d-i&quot;&gt;                                    #&lt;/span&gt;&lt;span class=&quot;z-l-8 z-l-i z-d-5 z-d-i&quot;&gt; No file &amp;quot;existing_file&amp;quot; will be read!&lt;/span&gt;&lt;/span&gt;
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-10 z-l-i z-d-10 z-d-i&quot;&gt;        self&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;assertEquals&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;(&lt;/span&gt;&lt;span&gt;faker&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;z-l-14 z-l-i z-d-11 z-d-i&quot;&gt;files&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;[&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-5 z-l-i z-d-7 z-d-i&quot;&gt;somefile&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;]&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;.&lt;/span&gt;&lt;span&gt;file_contents&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;,&lt;/span&gt;&lt;/span&gt;
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;                          &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;correct output&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;)&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
-&lt;p&gt;The library is available on github as &lt;a rel=&quot;external&quot; href=&quot;http://github.com/lutzky/fakefile&quot;&gt;lutzky/fakefile&lt;/a&gt;. Naturally, however, it turns out I&#39;ve been outdone by Google&#39;s &lt;a rel=&quot;external&quot; href=&quot;https://pypi.python.org/pypi/pyfakefs&quot;&gt;pyfakefs&lt;/a&gt;. They have some clever bast^H^H^H^Hgooglers working there!&lt;/p&gt;
+&lt;p&gt;The library is available on github as &lt;a rel=&quot;external&quot; href=&quot;http://github.com/lutzky/fakefile&quot;&gt;lutzky/fakefile&lt;/a&gt;. Naturally, however, it turns out I’ve been outdone by Google’s &lt;a rel=&quot;external&quot; href=&quot;https://pypi.python.org/pypi/pyfakefs&quot;&gt;pyfakefs&lt;/a&gt;. They have some clever bast^H^H^H^Hgooglers working there!&lt;/p&gt;
 </content>
         
     </entry>
@@ -60,9 +60,9 @@
         <id>https://lutzky.net/pr-preview/pr-6/posts/asserting-string-equality/</id>
         
         <content type="html" xml:base="https://lutzky.net/pr-preview/pr-6/posts/asserting-string-equality/">&lt;!-- markdownlint-disable MD013 --&gt;
-&lt;p&gt;I&#39;ve had several opportunities to write unit tests for code that outputs large
-strings. It&#39;s important that your unit-testing framework handles this well.&lt;/p&gt;
-&lt;p&gt;Here&#39;s my example data:&lt;/p&gt;
+&lt;p&gt;I’ve had several opportunities to write unit tests for code that outputs large
+strings. It’s important that your unit-testing framework handles this well.&lt;/p&gt;
+&lt;p&gt;Here’s my example data:&lt;/p&gt;
 &lt;pre class=&quot;giallo z-l-code z-d-code&quot; &gt;&lt;code data-lang=&quot;python&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;STRING_A&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt; =&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; &amp;quot;&amp;quot;&amp;quot;&lt;/span&gt;&lt;/span&gt;
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce ut tempus dui.&lt;/span&gt;&lt;/span&gt;
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;Suspendisse ut augue placerat, venenatis ante a, aliquam nibh. Sed vitae massa&lt;/span&gt;&lt;/span&gt;
@@ -87,18 +87,18 @@ strings. It&#39;s important that your unit-testing framework handles this well.&
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;ultrices gravida vel et orci. Suspendisse potenti.&lt;/span&gt;&lt;/span&gt;
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;&amp;quot;&amp;quot;&amp;quot;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
 &lt;p&gt;&lt;code&gt;STRING_A&lt;/code&gt; and &lt;code&gt;STRING_B&lt;/code&gt; are different, by one character. Can you tell which
-one?  If you&#39;d use your unit testing framework&#39;s equivalent of
+one?  If you’d use your unit testing framework’s equivalent of
 &lt;code&gt;assertEqual(STRING_A, STRING_B)&lt;/code&gt;, it would correctly report that they are
 different. But would it help you identify the difference?&lt;/p&gt;
 &lt;p&gt;C#, for example, is quite horrible with this. It outputs both strings in their
-entirety. In Visual Studio, it doesn&#39;t even seem to be possible to copy the
+entirety. In Visual Studio, it doesn’t even seem to be possible to copy the
 output into an external comparison tool. This has caused some developers
-(myself included) to implement an ad-hoc &quot;character-by-character string
-equality tester&quot;.&lt;/p&gt;
-&lt;p&gt;For C++, if testing with Google&#39;s gtest library, the result is the same - the
+(myself included) to implement an ad-hoc “character-by-character string
+equality tester”.&lt;/p&gt;
+&lt;p&gt;For C++, if testing with Google’s gtest library, the result is the same - the
 entire strings are shown, and an external tool needs to be used to get a
 reasonable indication of what the difference is.&lt;/p&gt;
-&lt;p&gt;Python 2.7&#39;s &lt;code&gt;assertMultiLineEqual&lt;/code&gt; gives a good solution to the problem (in
+&lt;p&gt;Python 2.7’s &lt;code&gt;assertMultiLineEqual&lt;/code&gt; gives a good solution to the problem (in
 Python 3, this becomes the default behavior for standard &lt;code&gt;assertEqual&lt;/code&gt;). There
 are similar comparison methods for other large data types.&lt;/p&gt;
 &lt;p&gt;Output:&lt;/p&gt;
@@ -149,7 +149,7 @@ This is something you can and should demand of it.&lt;/p&gt;
         <id>https://lutzky.net/pr-preview/pr-6/posts/test-driven-procrastination/</id>
         
         <content type="html" xml:base="https://lutzky.net/pr-preview/pr-6/posts/test-driven-procrastination/">&lt;!-- markdownlint-disable MD013 --&gt;
-&lt;p&gt;A conversation with a friend reminded me that, in fact, I&#39;ve been doing
+&lt;p&gt;A conversation with a friend reminded me that, in fact, I’ve been doing
 test-driven development long before I knew it was called that. Back in
 Introduction to Systems Programming (a second-semester course revolving around
 abstract data types in C, introduction to C++, and hands-on experience building
@@ -175,34 +175,34 @@ this:&lt;/p&gt;
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;Banana 2.30&lt;/span&gt;&lt;/span&gt;
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;Tomato 1.20&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
 &lt;p&gt;Of course, error messages, sorting and spacing for the output would be part of
-the spec. That provided an effective way of checking your program&#39;s
+the spec. That provided an effective way of checking your program’s
 correctness: Run it on a given input, and compare its output - using &lt;code&gt;diff&lt;/code&gt; - to
 expected output. Some TAs even provided simple test files (input + expected output) for this exact method
-(but not revealing the &quot;real&quot; test files which would they use while grading),
-but the &quot;serious&quot; tests happened in the student-run &quot;homework help&quot; forum (ah,
-phpbb...), where students would regularly place gargantuan test files to
+(but not revealing the “real” test files which would they use while grading),
+but the “serious” tests happened in the student-run “homework help” forum (ah,
+phpbb…), where students would regularly place gargantuan test files to
 compare your program against (these were very helpful in finding memory
 handling errors).&lt;/p&gt;
-&lt;p&gt;For an advanced technique, I wrote a &quot;reference&quot; implementation in Python (this
+&lt;p&gt;For an advanced technique, I wrote a “reference” implementation in Python (this
 is much shorter than the C version, and probably less bug-prone). I then
 generated random input files, fed them into both programs, and whenever the
-output would differ between the two - I&#39;d found in a bug (in one of the
+output would differ between the two - I’d found in a bug (in one of the
 versions).&lt;/p&gt;
-&lt;p&gt;I recall a certain student festival, a friend ran up to me, and exclaimed: &quot;I&#39;m
-totally wasted. I&#39;ve had no sleep for the past two days, but I&#39;ve finally
-finished the exercise. &lt;code&gt;diff&lt;/code&gt; [outputs] 0 [lines of difference]!  Whoo!&quot; He
+&lt;p&gt;I recall a certain student festival, a friend ran up to me, and exclaimed: “I’m
+totally wasted. I’ve had no sleep for the past two days, but I’ve finally
+finished the exercise. &lt;code&gt;diff&lt;/code&gt; [outputs] 0 [lines of difference]!  Whoo!” He
 ran off at this point.&lt;/p&gt;
 &lt;p&gt;What does all of this have to do with test-driven development? It became
-&quot;known&quot; that it&#39;s better to start the exercises later, so that early-bird
+“known” that it’s better to start the exercises later, so that early-bird
 students will have test data up on the forum before you start. Then, just code
 until the tests pass. Ah, the excuses we students come up with for
-procrastination...&lt;/p&gt;
-&lt;p&gt;I&#39;ve been striving to do test-driven development ever since, with the help of
-proper unit testing frameworks, and it&#39;s hard for me to think of having ever
+procrastination…&lt;/p&gt;
+&lt;p&gt;I’ve been striving to do test-driven development ever since, with the help of
+proper unit testing frameworks, and it’s hard for me to think of having ever
 coded without it. There are plenty of resources online explaining why
-unit-testing is such a helpful idea... all I&#39;m saying is that you might already
+unit-testing is such a helpful idea… all I’m saying is that you might already
 be testing your code, not realizing that a nice framework can help. But more on
-that later...&lt;/p&gt;
+that later…&lt;/p&gt;
 </content>
         
     </entry>
