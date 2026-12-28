@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+
+{% block title %}{{ section.title }} | {{ config.title }}{% endblock title %}
+
+{% block content %}
+<header class="archive-header">
+  <div>
+    <h1>{{ section.title }}</h1>
+    {% if section.pages | length > 0 %}
+      <p class="archive-subtitle" id="archive-count">{{ section.pages | length }} posts</p>
+    {% endif %}
+  </div>
+  <div class="archive-filter-wrap">
+    {% set name = "search" %}{% include "icon.html" %}
+    <input id="archive-filter" type="search" placeholder="Filter by title, tag, or year..." autocomplete="off" aria-label="Filter posts">
+  </div>
+</header>
+
+{% if section.content %}
+  <div class="content">{{ section.content | safe }}</div>
+{% endif %}
+
+<div id="archive-groups">
+{% set grouped = section.pages | group_by(attribute="year") %}
+{% for year in grouped | keys | sort | reverse %}
+  {% set posts = grouped[year] %}
+  <section class="year-group" data-year="{{ year }}">
+    <h2 class="year-heading">
+      <span>{{ year }}</span>
+      <span class="year-count">{{ posts | length }}</span>
+    </h2>
+    <ul class="archive-list">
+      {% for post in posts %}
+        <li class="archive-item" data-search="{{ post.title | lower }} {{ year }} {% if post.taxonomies.tags %}{{ post.taxonomies.tags | join(sep=' ') | lower }}{% endif %}">
+          <span class="archive-date">{{ post.date | date(format="%Y-%m-%d") }}</span>
+          <a class="archive-title" href="{{ post.permalink }}">{{ post.title }}</a>
+          <span class="archive-meta">
+            {% if post.extra.featured_image %}
+              {% set img_name = post.extra.featured_image %}
+              {% if ".svg" in img_name or ".gif" in img_name %}
+                {% set mini_url = post.permalink ~ img_name %}
+              {% else %}
+                {% set resized = resize_image(path=post.colocated_path ~ img_name, width=120, op="fit_width", format="webp", quality=80) %}
+                {% set mini_url = resized.url %}
+              {% endif %}
+              <a class="archive-thumb" href="{{ post.permalink }}" tabindex="-1" aria-hidden="true">
+                <img src="{{ mini_url }}" alt="" loading="lazy">
+              </a>
+            {% endif %}
+            {% if post.taxonomies.tags %}
+              <span class="archive-tags">
+                {% for tag in post.taxonomies.tags %}
+                  <a class="tag" href="{{ get_taxonomy_url(kind='tags', name=tag) }}">#{{ tag }}</a>
+                {% endfor %}
+              </span>
+            {% endif %}
+            <span class="archive-readtime" title="Estimated reading time: {{ post.reading_time }} min">
+              {% set name = "clock" %}{% include "icon.html" %}
+              <span>{{ post.reading_time }}m</span>
+            </span>
+          </span>
+        </li>
+      {% endfor %}
+    </ul>
+  </section>
+{% endfor %}
+</div>
+
+<p id="archive-empty" class="archive-empty" style="display:none;">No matching posts.</p>
+
+<script>
+(function() {
+  var input = document.getElementById("archive-filter");
+  var countEl = document.getElementById("archive-count");
+  var emptyEl = document.getElementById("archive-empty");
+  if (!input) return;
+
+  var groups = Array.from(document.querySelectorAll("#archive-groups .year-group"));
+  var total = document.querySelectorAll("#archive-groups .archive-item").length;
+
+  input.addEventListener("input", function() {
+    var terms = input.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    var visibleTotal = 0;
+
+    groups.forEach(function(group) {
+      var items = Array.from(group.querySelectorAll(".archive-item"));
+      var visibleInGroup = 0;
+      items.forEach(function(item) {
+        var hay = item.getAttribute("data-search") || "";
+        var match = terms.every(function(t) { return hay.indexOf(t) !== -1; });
+        item.style.display = match ? "" : "none";
+        if (match) visibleInGroup++;
+      });
+      group.style.display = visibleInGroup > 0 ? "" : "none";
+      var badge = group.querySelector(".year-count");
+      if (badge) badge.textContent = visibleInGroup;
+      visibleTotal += visibleInGroup;
+    });
+
+    if (countEl) {
+      countEl.textContent = terms.length
+        ? "Showing " + visibleTotal + " of " + total + " posts"
+        : total + " posts";
+    }
+    if (emptyEl) emptyEl.style.display = visibleTotal === 0 ? "" : "none";
+  });
+
+  input.addEventListener("keydown", function(e) {
+    if (e.key === "Escape" && input.value) {
+      input.value = "";
+      input.dispatchEvent(new Event("input"));
+    }
+  });
+})();
+</script>
+{% endblock content %}

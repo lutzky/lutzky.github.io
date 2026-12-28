@@ -1,0 +1,16 @@
+<div class="post-meta">
+  {% if page.date %}
+    <span class="meta-item">{% set name = "calendar" %}{% include "icon.html" %}<time datetime="{{ page.date }}">{{ page.date | date(format="%Y-%m-%d") }}</time></span>
+  {% endif %}
+  {% if page.updated %}
+    <span class="meta-item">Updated {{ page.updated | date(format="%Y-%m-%d") }}</span>
+  {% endif %}
+  <span class="meta-item">{% set name = "clock" %}{% include "icon.html" %}{{ page.reading_time }} min read</span>
+  {% if page.taxonomies.tags %}
+    <span class="tags">
+      {% for tag in page.taxonomies.tags %}
+        <a class="tag" href="{{ get_taxonomy_url(kind='tags', name=tag) }}">{% set name = "tag" %}{% include "icon.html" %}{{ tag }}</a>
+      {% endfor %}
+    </span>
+  {% endif %}
+</div>

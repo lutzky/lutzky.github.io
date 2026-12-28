@@ -1,0 +1,28 @@
+{# Responsive figure component.
+   Usage: {{<figure src="photo.webp" caption="..." page={page} />}}
+   Why `page={page}` is required: in Zola 0.23 / Tera 2, components run in an
+   isolated scope and do not inherit the caller's `page` context; we need
+   `page.colocated_path` to resolve co-located images for `get_image_metadata`
+   and `resize_image`.
+   Emits HTML width/height + max-width:min(100%,calc(70vh*W/H)) so the browser
+   reserves the exact final box before the image loads (preventing CLS/pop-scroll)
+   while still capping tall portrait photos to 70vh without needing CSS width:auto. #}
+{% component figure(src, page, caption="", alt="") -%}
+{%- if alt -%}{% set alt_text = alt %}{%- else -%}{% set alt_text = caption %}{%- endif -%}
+{%- if ".svg" in src or ".gif" in src or "http" in src -%}
+<figure><img src="{{ src }}" alt="{{ alt_text }}" loading="lazy">{% if caption %}<figcaption>{{ caption | markdown(inline=true) | safe }}</figcaption>{% endif %}</figure>
+{%- else -%}
+{%- set full_path = page.colocated_path ~ src -%}
+{%- set meta = get_image_metadata(path=full_path) -%}
+{%- if meta.width > 1600 -%}
+{%- set img_1x = resize_image(path=full_path, width=800, op="fit_width", format="webp", quality=82) -%}
+{%- set img_2x = resize_image(path=full_path, width=1600, op="fit_width", format="webp", quality=82) -%}
+<figure><img src="{{ img_1x.url }}" srcset="{{ img_1x.url }} 800w, {{ img_2x.url }} 1600w" sizes="(max-width: 840px) 100vw, 800px" width="{{ img_1x.width }}" height="{{ img_1x.height }}" style="max-width:min(100%,calc(70vh*{{ img_1x.width }}/{{ img_1x.height }}))" data-full="{{ src }}" alt="{{ alt_text }}" loading="lazy">{% if caption %}<figcaption>{{ caption | markdown(inline=true) | safe }}</figcaption>{% endif %}</figure>
+{%- elif meta.width > 800 -%}
+{%- set img_1x = resize_image(path=full_path, width=800, op="fit_width", format="webp", quality=82) -%}
+<figure><img src="{{ img_1x.url }}" width="{{ img_1x.width }}" height="{{ img_1x.height }}" style="max-width:min(100%,calc(70vh*{{ img_1x.width }}/{{ img_1x.height }}))" data-full="{{ src }}" alt="{{ alt_text }}" loading="lazy">{% if caption %}<figcaption>{{ caption | markdown(inline=true) | safe }}</figcaption>{% endif %}</figure>
+{%- else -%}
+<figure><img src="{{ src }}" width="{{ meta.width }}" height="{{ meta.height }}" style="max-width:min(100%,calc(70vh*{{ meta.width }}/{{ meta.height }}))" alt="{{ alt_text }}" loading="lazy">{% if caption %}<figcaption>{{ caption | markdown(inline=true) | safe }}</figcaption>{% endif %}</figure>
+{%- endif -%}
+{%- endif -%}
+{%- endcomponent %}

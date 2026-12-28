@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ config.title }}{% endblock title %}</title>
+  <meta name="description" content="{% block description %}{{ config.description }}{% endblock description %}">
+  <link rel="canonical" href="{% block canonical %}{{ config.base_url }}{% endblock canonical %}">
+
+  <!-- Open Graph / Social Embeds -->
+  <meta property="og:site_name" content="{{ config.title }}">
+  <meta property="og:type" content="{% block og_type %}website{% endblock og_type %}">
+  <meta property="og:title" content="{% block og_title %}{{ config.title }}{% endblock og_title %}">
+  <meta property="og:description" content="{% block og_description %}{{ config.description }}{% endblock og_description %}">
+  <meta property="og:url" content="{% block og_url %}{{ config.base_url }}{% endblock og_url %}">
+  <meta property="og:image" content="{% block og_image %}{{ get_url(path=config.extra.avatar) }}{% endblock og_image %}">
+  <meta name="twitter:card" content="{% block twitter_card %}summary{% endblock twitter_card %}">
+  <meta name="twitter:title" content="{% block twitter_title %}{{ config.title }}{% endblock twitter_title %}">
+  <meta name="twitter:description" content="{% block twitter_description %}{{ config.description }}{% endblock twitter_description %}">
+  <meta name="twitter:image" content="{% block twitter_image %}{{ get_url(path=config.extra.avatar) }}{% endblock twitter_image %}">
+
+  {% set fav32 = resize_image(path="icon.png", width=32, height=32, op="fill", format="png") %}
+  {% set fav16 = resize_image(path="icon.png", width=16, height=16, op="fill", format="png") %}
+  {% set fav180 = resize_image(path="icon.png", width=180, height=180, op="fill", format="png") %}
+  <link rel="icon" type="image/png" sizes="32x32" href="{{ fav32.url }}">
+  <link rel="icon" type="image/png" sizes="16x16" href="{{ fav16.url }}">
+  <link rel="apple-touch-icon" sizes="180x180" href="{{ fav180.url }}">
+  <link rel="alternate" type="application/rss+xml" title="{{ config.title }} (RSS)" href="{{ get_url(path='rss.xml') }}">
+  <link rel="alternate" type="application/atom+xml" title="{{ config.title }} (Atom)" href="{{ get_url(path='atom.xml') }}">
+
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/iosevka@5/400.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/iosevka@5/400-italic.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/iosevka@5/500.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/iosevka@5/700.css">
+  <link rel="stylesheet" href="{{ get_url(path='style.css') }}">
+  <link id="giallo-light" rel="stylesheet" href="{{ get_url(path='giallo-light.css') }}">
+  <link id="giallo-dark" rel="stylesheet" href="{{ get_url(path='giallo-dark.css') }}" disabled>
+  {% block head_extra %}{% endblock head_extra %}
+
+  <script>
+    (function() {
+      var saved = localStorage.getItem("theme");
+      var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      var theme = saved || (prefersDark ? "dark" : "light");
+      document.documentElement.setAttribute("data-theme", theme);
+      if (theme === "dark") {
+        document.getElementById("giallo-light").disabled = true;
+        document.getElementById("giallo-dark").disabled = false;
+      }
+    })();
+  </script>
+
+  {% if config.extra.google_analytics %}
+  <script async src="https://www.googletagmanager.com/gtag/js?id={{ config.extra.google_analytics }}"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', '{{ config.extra.google_analytics }}');
+  </script>
+  {% endif %}
+</head>
+<body class="{% block body_class %}{% endblock body_class %}">
+  <header id="site-header" class="site-header">
+    <div class="container header-inner">
+      <a class="site-title" href="{{ config.base_url }}">{{ config.title }}</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <div class="nav-links">
+          {% for item in config.extra.nav %}
+            <a href="{{ get_url(path=item.url) }}">{{ item.name }}</a>
+          {% endfor %}
+        </div>
+        <div class="nav-actions">
+          <button id="search-btn" class="icon-btn" type="button" title="Search (/ or Ctrl+K)" aria-label="Search">
+            {% set name = "search" %}{% include "icon.html" %}
+            <span class="btn-label">Search</span>
+            <kbd class="kbd-hint">/</kbd>
+          </button>
+          <button id="theme-toggle" class="icon-btn" type="button" title="Toggle light/dark mode" aria-label="Toggle dark mode">
+            {% set name = "sun" %}{% include "icon.html" %}
+            {% set name = "moon" %}{% include "icon.html" %}
+          </button>
+          <button id="menu-toggle" class="icon-btn mobile-menu-btn" type="button" title="Menu" aria-label="Toggle navigation menu" aria-expanded="false">
+            {% set name = "menu" %}{% include "icon.html" %}
+          </button>
+        </div>
+      </nav>
+    </div>
+    <div id="mobile-nav" class="mobile-nav" aria-label="Mobile navigation">
+      <div class="container mobile-nav-inner">
+        {% for item in config.extra.nav %}
+          <a href="{{ get_url(path=item.url) }}">{{ item.name }}</a>
+        {% endfor %}
+      </div>
+    </div>
+  </header>
+
+  <main>
+    {% block before_container %}{% endblock before_container %}
+    <div class="{% block container_class %}container{% endblock container_class %}">
+      {% block content %}{% endblock content %}
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>&copy; {{ config.extra.author }} &middot; Built with <a href="https://www.getzola.org/">Zola</a></span>
+      <span class="social-links">
+        {% for link in config.extra.social %}
+          <a href="{% if 'http' in link.url %}{{ link.url }}{% else %}{{ get_url(path=link.url) }}{% endif %}"{% if link.rel %} rel="{{ link.rel }}"{% endif %} title="{{ link.name }}">
+            {% set name = link.icon %}{% include "icon.html" %}
+            <span>{{ link.name }}</span>
+          </a>
+        {% endfor %}
+      </span>
+    </div>
+  </footer>
+
+  <div id="search-modal" class="search-modal" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-box">
+      <div class="search-input-wrap">
+        {% set name = "search" %}{% include "icon.html" %}
+        <input id="search-input" type="search" placeholder="Search posts..." autocomplete="off">
+        <button id="search-close" class="icon-btn" type="button">Esc</button>
+      </div>
+      <ul id="search-results" class="search-results"></ul>
+    </div>
+  </div>
+
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Image preview">
+    <div class="lightbox-toolbar">
+      <a id="lightbox-open" class="lightbox-open" href="#" target="_blank" rel="noopener">Open full size &nearr;</a>
+      <button id="lightbox-close" class="lightbox-close" type="button" aria-label="Close">&times;</button>
+    </div>
+    <img id="lightbox-img" src="" alt="">
+    <div id="lightbox-caption" class="lightbox-caption"></div>
+  </div>
+
+  <script src="{{ get_url(path='js/ui.js') }}" defer></script>
+  <script src="{{ get_url(path='js/search.js') }}" data-base-url="{{ get_url(path='') }}" defer></script>
+</body>
+</html>

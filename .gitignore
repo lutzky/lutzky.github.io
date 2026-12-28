@@ -1,4 +1,5 @@
 /public/
+/static/processed_images/
 /resources/_gen/
 
 Thumbs.db
@@ -7,4 +8,3 @@ Thumbs.db
 !.gitkeep
 
 .*.swp
-.hugo_build.lock
