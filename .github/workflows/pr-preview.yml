@@ -17,24 +17,18 @@ jobs:
       pull-requests: write
     steps:
       - uses: actions/checkout@v4
-        with:
-          submodules: true  # Fetch Hugo themes (true OR recursive)
-          fetch-depth: 0    # Fetch all history for .GitInfo and .Lastmod
 
-      - name: Read Hugo version
-        id: hugo-version
-        run: echo "version=$(tr -d '[:space:]' < .hugo-version)" >> "$GITHUB_OUTPUT"
-
-      - name: Setup Hugo
-        uses: peaceiris/actions-hugo@v3
-        with:
-          hugo-version: ${{ steps.hugo-version.outputs.version }}
-          extended: true
+      - name: Install Zola
+        run: |
+          ZOLA_VERSION="$(tr -d '[:space:]' < .zola-version)"
+          curl -fsSL "https://github.com/getzola/zola/releases/download/v${ZOLA_VERSION}/zola-v${ZOLA_VERSION}-x86_64-unknown-linux-gnu.tar.gz" \
+            | tar -xz -C /usr/local/bin zola
+          zola --version
 
       - name: Build preview
         env:
           PR_NUMBER: ${{ github.event.pull_request.number }}
-        run: hugo --minify -D -F --baseURL "https://lutzky.net/pr-preview/pr-${PR_NUMBER}/"
+        run: zola build --minify --drafts --base-url "https://lutzky.net/pr-preview/pr-${PR_NUMBER}/"
 
       - name: Deploy preview
         if: github.event.pull_request.head.repo.full_name == github.repository
@@ -59,7 +53,7 @@ jobs:
               marker,
               `PR preview deployed for \`${sha}\`: ${url}`,
               '',
-              '*(Includes drafts and future-dated posts. Automatically removed when this PR is closed.)*',
+              '*(Includes drafts. Automatically removed when this PR is closed.)*',
             ].join('\n');
 
             const { data: comments } = await github.rest.issues.listComments({
@@ -141,4 +135,4 @@ jobs:
               });
             }
 
-# cSpell: word peaceiris lutzky
+# cSpell: word peaceiris lutzky zola
