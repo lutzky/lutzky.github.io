@@ -1,0 +1,3 @@
+{% set posts_section = get_section(path="posts/_index.md") %}{
+{% for post in posts_section.pages %}  "{{ post.permalink }}": "{{ post.date | date(format="%Y-%m-%d") }}"{% if not loop.last %},{% endif %}
+{% endfor %}}

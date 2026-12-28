@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}#{{ term.name }} | {{ config.title }}{% endblock title %}
+
+{% block content %}
+<h1>#{{ term.name }}</h1>
+<p class="post-meta">{{ term.pages | length }} posts</p>
+
+{% set grouped = term.pages | group_by(attribute="year") %}
+{% for year in grouped | keys | sort | reverse %}
+  {% set posts = grouped[year] %}
+  <section class="year-group">
+    <h2>{{ year }}</h2>
+    <ul class="archive-list">
+      {% for post in posts %}
+        <li>
+          <span class="archive-date">{{ post.date | date(format="%Y-%m-%d") }}</span>
+          <a class="archive-title" href="{{ post.permalink }}">{{ post.title }}</a>
+          <span class="archive-readtime" title="Estimated reading time: {{ post.reading_time }} min">
+            {% set name = "clock" %}{% include "icon.html" %}
+            <span>{{ post.reading_time }}m</span>
+          </span>
+        </li>
+      {% endfor %}
+    </ul>
+  </section>
+{% endfor %}
+{% endblock content %}

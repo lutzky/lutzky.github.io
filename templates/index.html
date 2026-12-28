@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero">
+  {% if config.extra.avatar %}
+    <img class="hero-avatar" src="{{ get_url(path=config.extra.avatar) }}" alt="{{ config.extra.author }}">
+  {% endif %}
+  <div>
+    <h1 class="hero-title">{{ config.title }}</h1>
+    <p class="hero-desc">{{ config.description }}</p>
+    <div class="social-links">
+      {% for link in config.extra.social %}
+        <a href="{% if 'http' in link.url %}{{ link.url }}{% else %}{{ get_url(path=link.url) }}{% endif %}"{% if link.rel %} rel="{{ link.rel }}"{% endif %}>
+          {% set name = link.icon %}{% include "icon.html" %}
+          <span>{{ link.name }}</span>
+        </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% set posts_section = get_section(path="posts/_index.md") %}
+<section class="post-list-cards">
+  {% for page in posts_section.pages[:12] %}
+    <article class="card-side{% if not page.extra.featured_image %} card-side-no-img{% endif %}">
+      <div class="card-side-body">
+        <h2 class="post-card-title">
+          <a href="{{ page.permalink }}">{{ page.title }}</a>
+        </h2>
+        {% include "_post_meta.html" %}
+        {% if page.description %}
+          <p class="post-summary">{{ page.description }}</p>
+        {% elif page.summary %}
+          <div class="post-summary">{{ page.summary | safe }}</div>
+        {% endif %}
+      </div>
+      {% if page.extra.featured_image %}
+        {% set img_name = page.extra.featured_image %}
+        {% if ".svg" in img_name or ".gif" in img_name %}
+          {% set thumb_url = page.permalink ~ img_name %}
+        {% else %}
+          {% set resized = resize_image(path=page.colocated_path ~ img_name, width=520, op="fit_width", format="webp", quality=82) %}
+          {% set thumb_url = resized.url %}
+        {% endif %}
+        <a class="card-side-img" href="{{ page.permalink }}">
+          <img src="{{ thumb_url }}" alt="{{ page.title }}" loading="lazy">
+        </a>
+      {% endif %}
+    </article>
+  {% endfor %}
+</section>
+
+<p class="more-posts-link">
+  <a href="{{ get_url(path='posts/') }}">View all {{ posts_section.pages | length }} posts &rarr;</a>
+</p>
+{% endblock content %}

@@ -1,0 +1,127 @@
+{% extends "base.html" %}
+
+{% block body_class %}{% if page.extra.featured_image %}has-fullbleed-hero{% endif %}{% endblock body_class %}
+{% block title %}{{ page.title }} | {{ config.title }}{% endblock title %}
+{% block description %}{% if page.description %}{{ page.description }}{% else %}{{ config.description }}{% endif %}{% endblock description %}
+{% block canonical %}{{ page.permalink }}{% endblock canonical %}
+{% block og_type %}article{% endblock og_type %}
+{% block og_title %}{{ page.title }}{% endblock og_title %}
+{% block og_description %}{% if page.description %}{{ page.description }}{% else %}{{ config.description }}{% endif %}{% endblock og_description %}
+{% block og_url %}{{ page.permalink }}{% endblock og_url %}
+{% block twitter_title %}{{ page.title }}{% endblock twitter_title %}
+{% block twitter_description %}{% if page.description %}{{ page.description }}{% else %}{{ config.description }}{% endif %}{% endblock twitter_description %}
+{% block og_image %}{% if page.extra.featured_image %}{{ page.permalink }}{{ page.extra.featured_image }}{% else %}{{ get_url(path=config.extra.avatar) }}{% endif %}{% endblock og_image %}
+{% block twitter_image %}{% if page.extra.featured_image %}{{ page.permalink }}{{ page.extra.featured_image }}{% else %}{{ get_url(path=config.extra.avatar) }}{% endif %}{% endblock twitter_image %}
+{% block twitter_card %}{% if page.extra.featured_image %}summary_large_image{% else %}summary{% endif %}{% endblock twitter_card %}
+
+{% block head_extra %}
+{% if page.date %}
+  <meta property="article:published_time" content="{{ page.date }}">
+{% endif %}
+{% if page.updated %}
+  <meta property="article:modified_time" content="{{ page.updated }}">
+{% endif %}
+{% if page.taxonomies.tags %}
+  {% for tag in page.taxonomies.tags %}
+  <meta property="article:tag" content="{{ tag }}">
+  {% endfor %}
+{% endif %}
+{% if page.extra.asciinema %}
+  <link rel="stylesheet" href="{{ get_url(path='css/asciinema-player.css') }}">
+{% endif %}
+{% endblock head_extra %}
+
+{% block before_container %}
+{% if page.extra.featured_image %}
+  {% set img_name = page.extra.featured_image %}
+  {% if ".svg" in img_name or ".gif" in img_name %}
+    {% set hero_url = page.permalink ~ img_name %}
+  {% else %}
+    {% set resized = resize_image(path=page.colocated_path ~ img_name, width=1200, op="fit_width", format="webp", quality=85) %}
+    {% set hero_url = resized.url %}
+  {% endif %}
+  <div class="fullbleed-hero">
+    <img src="{{ hero_url }}" alt="{{ page.title }}">
+    <div class="fullbleed-hero-scrim">
+      <div class="container fullbleed-hero-inner">
+        <h1>{{ page.title }}</h1>
+        {% if page.extra.subtitle %}<p class="subtitle">{{ page.extra.subtitle }}</p>{% endif %}
+        {% include "_post_meta.html" %}
+      </div>
+    </div>
+  </div>
+{% endif %}
+{% endblock before_container %}
+
+{% block container_class %}{% if page.toc and page.toc | length >= 1 %}container-fluid{% else %}container{% endif %}{% endblock container_class %}
+
+{% block content %}
+<div class="{% if page.toc and page.toc | length >= 1 %}article-layout{% endif %}">
+{% if page.toc and page.toc | length >= 1 %}<div class="toc-spacer" aria-hidden="true"></div>{% endif %}
+<article class="article-main">
+  {% if not page.extra.featured_image %}
+    <header class="article-header">
+      <h1>{{ page.title }}</h1>
+      {% if page.extra.subtitle %}<p class="subtitle">{{ page.extra.subtitle }}</p>{% endif %}
+      {% include "_post_meta.html" %}
+    </header>
+  {% endif %}
+
+  {% if page.toc and page.toc | length >= 1 %}
+    <details class="toc-mobile">
+      <summary>Contents</summary>
+      {% set toc_id = "" %}{% include "_toc_list.html" %}
+    </details>
+  {% endif %}
+
+  <div class="content">
+    {{ page.content | safe }}
+  </div>
+
+  {% if page.lower or page.higher %}
+    <nav class="post-nav" aria-label="Post navigation">
+      {% if page.lower %}
+        <a class="post-nav-link post-nav-prev" href="{{ page.lower.permalink }}">
+          <span class="post-nav-label">&larr; Newer</span>
+          <span class="post-nav-title">{{ page.lower.title }}</span>
+        </a>
+      {% else %}
+        <span></span>
+      {% endif %}
+      {% if page.higher %}
+        <a class="post-nav-link post-nav-next" href="{{ page.higher.permalink }}">
+          <span class="post-nav-label">Older &rarr;</span>
+          <span class="post-nav-title">{{ page.higher.title }}</span>
+        </a>
+      {% endif %}
+    </nav>
+  {% endif %}
+
+  {% if config.extra.disqus_shortname and "posts/_index.md" in page.ancestors %}
+    <section class="comments">
+      <div id="disqus_thread">
+        <button id="load-disqus" class="icon-btn" type="button">Load comments (Disqus)</button>
+      </div>
+      <script>
+        document.getElementById("load-disqus").addEventListener("click", function() {
+          var d = document, s = d.createElement("script");
+          s.src = "https://{{ config.extra.disqus_shortname }}.disqus.com/embed.js";
+          s.setAttribute("data-timestamp", +new Date());
+          (d.head || d.body).appendChild(s);
+          this.remove();
+        });
+      </script>
+    </section>
+  {% endif %}
+</article>
+
+{% if page.toc and page.toc | length >= 1 %}
+<aside class="toc-sidebar" aria-label="Contents">
+  <div class="toc-sticky">
+    <div class="toc-title">Contents</div>
+    {% set toc_id = "toc-list" %}{% include "_toc_list.html" %}
+  </div>
+</aside>
+{% endif %}
+</div>
+{% endblock content %}

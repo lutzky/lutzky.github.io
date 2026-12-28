@@ -1,0 +1,53 @@
+base_url = "https://lutzky.net"
+title = "Shallow and Pedantic"
+description = "A person/tech/code blog of a coder/techie/person. Like calculus in a kiddie pool, the author of this blog is known to be quite shallow and pedantic."
+author = "Ohad Lutzky"
+default_language = "en"
+
+compile_sass = true
+build_search_index = true
+generate_feeds = true
+feed_filenames = ["rss.xml", "atom.xml"]
+
+taxonomies = [
+  { name = "tags", feed = true },
+]
+
+[markdown]
+github_alerts = true
+render_emoji = true
+bottom_footnotes = true
+smart_punctuation = true
+external_links_target_blank = false
+
+[markdown.highlighting]
+light_theme = "catppuccin-latte"
+dark_theme = "catppuccin-macchiato"
+style = "class"
+error_on_missing_language = false
+
+[search]
+include_title = true
+include_description = true
+include_path = true
+include_content = true
+
+[extra]
+author = "Ohad Lutzky"
+avatar = "/images/bio-photo-small.jpg"
+# cSpell: word VCTD
+google_analytics = "G-1VCTD5H9YR"
+disqus_shortname = "shallowandpedantic"
+
+nav = [
+  { name = "Posts", url = "/posts/" },
+  { name = "Tags", url = "/tags/" },
+  { name = "Stuff", url = "/stuff/" },
+]
+
+social = [
+  { name = "GitHub", url = "https://github.com/lutzky", icon = "github" },
+  { name = "Mastodon", url = "https://ohai.social/@lutzky", icon = "mastodon", rel = "me" },
+  { name = "Facebook", url = "https://facebook.com/lutzky", icon = "facebook" },
+  { name = "RSS", url = "/rss.xml", icon = "rss" },
+]
