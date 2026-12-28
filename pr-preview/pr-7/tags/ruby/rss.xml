@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss xmlns:atom="http://www.w3.org/2005/Atom" version="2.0">
+    <channel>
+      <title>Shallow and Pedantic - ruby</title>
+      <link>https://lutzky.net/pr-preview/pr-7/</link>
+      <description>A person/tech/code blog of a coder/techie/person. Like calculus in a kiddie pool, the author of this blog is known to be quite shallow and pedantic.</description>
+      <generator>Zola</generator>
+      <language>en</language>
+      <atom:link href="https://lutzky.net/pr-preview/pr-7/tags/ruby/rss.xml" rel="self" type="application/rss+xml"/>
+      <lastBuildDate>Sat, 18 Oct 2008 21:16:00 +0000</lastBuildDate>
+      <item>
+          <title>Delegating methods in Ruby</title>
+          <pubDate>Sat, 18 Oct 2008 21:16:00 +0000</pubDate>
+          <author>Ohad Lutzky</author>
+          <link>https://lutzky.net/pr-preview/pr-7/posts/delegating-methods-in-ruby/</link>
+          <guid>https://lutzky.net/pr-preview/pr-7/posts/delegating-methods-in-ruby/</guid>
+          <description xml:base="https://lutzky.net/pr-preview/pr-7/posts/delegating-methods-in-ruby/">&lt;p&gt;Sometimes, when constructing a compound object, we are interested in exporting
+functionality while retaining encapsulation. For example, suppose we have a
+&lt;code&gt;Secretary&lt;/code&gt; class:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-l-code z-d-code&quot; &gt;&lt;code data-lang=&quot;ruby&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt;class&lt;/span&gt;&lt;span class=&quot;z-l-13 z-l-i z-d-12 z-d-i&quot;&gt; Secretary&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt;  def&lt;/span&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt; send_fax&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;z-l-14 z-l-i z-d-11 z-d-i&quot;&gt;destination&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;,&lt;/span&gt;&lt;span class=&quot;z-l-14 z-l-i z-d-11 z-d-i&quot;&gt; fax_contents&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;)&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt;    puts&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; &amp;#39;&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;Sending fax &amp;quot;%s&amp;quot; to %s&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;&amp;#39;&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt; %&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt; [&lt;/span&gt;&lt;span&gt;fax_contents&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;,&lt;/span&gt;&lt;span&gt; destination&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;]&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt;  end&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt;  def&lt;/span&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt; answer_call&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;z-l-14 z-l-i z-d-11 z-d-i&quot;&gt;call&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;)&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-8 z-l-i z-d-5 z-d-i&quot;&gt;    #&lt;/span&gt;&lt;span class=&quot;z-l-8 z-l-i z-d-5 z-d-i&quot;&gt; ...&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt;  end&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-8 z-l-i z-d-5 z-d-i&quot;&gt;  #&lt;/span&gt;&lt;span class=&quot;z-l-8 z-l-i z-d-5 z-d-i&quot;&gt; ...&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt;end&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Our &lt;code&gt;Secretary&lt;/code&gt; provides a lot of useful functionality, that our &lt;code&gt;Boss&lt;/code&gt; class
+would like to have. &lt;code&gt;Boss&lt;/code&gt; would like to be able to say that he can send a fax,
+without having the user explicitly request his &lt;code&gt;Secretary&lt;/code&gt; beforehand. The same
+goes for a lot of other methods &lt;code&gt;Secretary&lt;/code&gt; provides. Instead of writing a stub
+function for each of these methods, it would be nice to do the following:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-l-code z-d-code&quot; &gt;&lt;code data-lang=&quot;ruby&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt;class&lt;/span&gt;&lt;span class=&quot;z-l-13 z-l-i z-d-12 z-d-i&quot;&gt; Boss&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  delegate_method &lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-10 z-d-10&quot;&gt;my_secretary&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;,&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt; :&lt;/span&gt;&lt;span class=&quot;z-l-10 z-d-10&quot;&gt;send_fax&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;,&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt; :&lt;/span&gt;&lt;span class=&quot;z-l-10 z-d-10&quot;&gt;answer_call&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt;  def&lt;/span&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt; initialize&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    @&lt;/span&gt;&lt;span&gt;my_secretary&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt; =&lt;/span&gt;&lt;span class=&quot;z-l-13 z-l-i z-d-12 z-d-i&quot;&gt; Secretary&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt;new&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt;  end&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt;end&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;john&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt; =&lt;/span&gt;&lt;span class=&quot;z-l-13 z-l-i z-d-12 z-d-i&quot;&gt; Boss&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt;new&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;john&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt;send_fax&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;Donald Trump&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;,&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;YOU&amp;#39;RE fired&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;)&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Here’s how we can get this to happen:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-l-code z-d-code&quot; &gt;&lt;code data-lang=&quot;ruby&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt;class&lt;/span&gt;&lt;span class=&quot;z-l-13 z-l-i z-d-12 z-d-i&quot;&gt; Class&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt;  def&lt;/span&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt; delegate_method&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;z-l-14 z-l-i z-d-11 z-d-i&quot;&gt;instance_var_name&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;,&lt;/span&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt; *&lt;/span&gt;&lt;span class=&quot;z-l-14 z-l-i z-d-11 z-d-i&quot;&gt;method_names&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;)&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    method_names&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt;each&lt;/span&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt; do&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt; |&lt;/span&gt;&lt;span&gt;method_name&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;|&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt;      define_method&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;(&lt;/span&gt;&lt;span&gt;method_name&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;)&lt;/span&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt; do&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt; |&lt;/span&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt;*&lt;/span&gt;&lt;span&gt;args&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;|&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;        instance_var&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt; =&lt;/span&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt; instance_variable_get&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;@%s&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt; %&lt;/span&gt;&lt;span&gt; instance_var_name&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;)&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;        instance_var&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt;send&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;(&lt;/span&gt;&lt;span&gt;method_name&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;,&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt; *&lt;/span&gt;&lt;span&gt;args&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;)&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt;      end&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt;    end&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt;  end&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt;end&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;This solution does have its drawbacks - it will not work for methods which are
+meant to accept blocks. I’m not sure how to get that to happen, short of using
+a string-based &lt;code&gt;class_eval&lt;/code&gt;, which I’m not very fond of. (I find &lt;code&gt;eval&lt;/code&gt; to be,
+well, evil…)&lt;/p&gt;
+</description>
+      </item>
+      <item>
+          <title>Three things I didn&#39;t know Ruby does</title>
+          <pubDate>Fri, 25 Jul 2008 17:55:00 +0000</pubDate>
+          <author>Ohad Lutzky</author>
+          <link>https://lutzky.net/pr-preview/pr-7/posts/three-things-i-didnt-know-ruby-does/</link>
+          <guid>https://lutzky.net/pr-preview/pr-7/posts/three-things-i-didnt-know-ruby-does/</guid>
+          <description xml:base="https://lutzky.net/pr-preview/pr-7/posts/three-things-i-didnt-know-ruby-does/">&lt;p&gt;&lt;strong&gt;Edit: I was misled!&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;Illustrated here. Hints below.&lt;/p&gt;
+&lt;pre class=&quot;giallo z-l-code z-d-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;&amp;gt;&amp;gt; def inspect_x_and_y(x,y); puts &amp;quot;x: %p, y: %p&amp;quot; % [x, y]; end&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;=&amp;gt; nil&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;&amp;gt;&amp;gt; inspect_x_and_y(y={&amp;quot;hello&amp;quot; =&amp;gt; &amp;quot;world&amp;quot;},x=[1,2,3])&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;x: {&amp;quot;hello&amp;quot;=&amp;gt;&amp;quot;world&amp;quot;}, y: [1, 2, 3]&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;The bits I didn’t know about:&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;&lt;code&gt;&quot;Format strings using a %% sign, %s, %s!&quot; % [ &quot;just like in python&quot;, &quot;but with arrays&quot; ]&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;The &lt;code&gt;%p&lt;/code&gt; formatting character is the same as &lt;code&gt;inspect&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;You can call methods with &lt;code&gt;method_name(param2=val2, param1=val1)&lt;/code&gt;, also like
+in python. &lt;strong&gt;No you can’t! This code sets external variables called y and
+x.&lt;/strong&gt;&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;How embarassing… :(&lt;/p&gt;
+</description>
+      </item>
+      <item>
+          <title>Gettext oddities with Ruby</title>
+          <pubDate>Sun, 20 Jul 2008 19:19:00 +0000</pubDate>
+          <author>Ohad Lutzky</author>
+          <link>https://lutzky.net/pr-preview/pr-7/posts/gettext-oddities-with-ruby/</link>
+          <guid>https://lutzky.net/pr-preview/pr-7/posts/gettext-oddities-with-ruby/</guid>
+          <description xml:base="https://lutzky.net/pr-preview/pr-7/posts/gettext-oddities-with-ruby/">&lt;p&gt;I was having a lot of trouble with
+&lt;a rel=&quot;external&quot; href=&quot;http://en.wikipedia.org/wiki/Gettext&quot;&gt;gettext&lt;/a&gt; in Ruby, mostly due to lacking
+documentation. Here are some useful things I figured out while writing TTime. I
+ended up having a single &lt;code&gt;gettext_settings.rb&lt;/code&gt;, included from every file which
+uses gettext. Here it is (with some extra notes)&lt;/p&gt;
+&lt;pre class=&quot;giallo z-l-code z-d-code&quot; &gt;&lt;code data-lang=&quot;ruby&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-8 z-l-i z-d-5 z-d-i&quot;&gt;#&lt;/span&gt;&lt;span class=&quot;z-l-8 z-l-i z-d-5 z-d-i&quot;&gt;!/usr/bin/ruby&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt;begin&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt;  require&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; &amp;#39;&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;gettext&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;&amp;#39;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt;  require&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; &amp;#39;&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;pathname&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;&amp;#39;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt;  include&lt;/span&gt;&lt;span class=&quot;z-l-16 z-d-15&quot;&gt; GetText&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-8 z-l-i z-d-5 z-d-i&quot;&gt;  #&lt;/span&gt;&lt;span class=&quot;z-l-8 z-l-i z-d-5 z-d-i&quot;&gt; This fixes a swarm of problems on Windows&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-13 z-l-i z-d-12 z-d-i&quot;&gt;  GetText&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt;locale&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt;charset&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt; =&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;UTF-8&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-8 z-l-i z-d-5 z-d-i&quot;&gt;  #&lt;/span&gt;&lt;span class=&quot;z-l-8 z-l-i z-d-5 z-d-i&quot;&gt; Ruby&amp;#39;s gettext acts in a sane&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-8 z-l-i z-d-5 z-d-i&quot;&gt;  #&lt;/span&gt;&lt;span class=&quot;z-l-8 z-l-i z-d-5 z-d-i&quot;&gt; method - add a path to the set of paths&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-8 z-l-i z-d-5 z-d-i&quot;&gt;  #&lt;/span&gt;&lt;span class=&quot;z-l-8 z-l-i z-d-5 z-d-i&quot;&gt; scanned.&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  locale_in_data_path&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt; =&lt;/span&gt;&lt;span class=&quot;z-l-13 z-l-i z-d-12 z-d-i&quot;&gt; Pathname&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt;new&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;(&lt;/span&gt;&lt;span&gt;$&lt;/span&gt;&lt;span&gt;0&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;)&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt;dirname&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt; +&lt;/span&gt;&lt;span&gt; \&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;    &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;../data/locale/%{locale}/LC_MESSAGES/%{name}.mo&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt;  add_default_locale_path&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;(&lt;/span&gt;&lt;span&gt;locale_in_data_path&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt;to_s&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;)&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  bound_text_domain&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt; =&lt;/span&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt; bindtextdomain&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;ttime&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;)&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-8 z-l-i z-d-5 z-d-i&quot;&gt;  #&lt;/span&gt;&lt;span class=&quot;z-l-8 z-l-i z-d-5 z-d-i&quot;&gt; For Glade, however, it only seems to&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-8 z-l-i z-d-5 z-d-i&quot;&gt;  #&lt;/span&gt;&lt;span class=&quot;z-l-8 z-l-i z-d-5 z-d-i&quot;&gt; be possible to specify one path at a&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-8 z-l-i z-d-5 z-d-i&quot;&gt;  #&lt;/span&gt;&lt;span class=&quot;z-l-8 z-l-i z-d-5 z-d-i&quot;&gt; time. Fortunately, gettext already&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-8 z-l-i z-d-5 z-d-i&quot;&gt;  #&lt;/span&gt;&lt;span class=&quot;z-l-8 z-l-i z-d-5 z-d-i&quot;&gt; found it for us.&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  my_current_mo&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt; =&lt;/span&gt;&lt;span&gt; bound_text_domain&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt;entries&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;[&lt;/span&gt;&lt;span class=&quot;z-l-16 z-d-15&quot;&gt;0&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;]&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt;current_mo&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt;  if&lt;/span&gt;&lt;span&gt; my_current_mo&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-16 z-d-15&quot;&gt;    ENV&lt;/span&gt;&lt;span&gt;[&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;GETTEXT_PATH&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span&gt;]&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt; =&lt;/span&gt;&lt;span&gt; my_current_mo&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt;filename&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt;gsub&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;(&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;      /&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;locale&lt;/span&gt;&lt;span class=&quot;z-l-15 z-d-16&quot;&gt;\/&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;[&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;^&lt;/span&gt;&lt;span class=&quot;z-l-15 z-d-16&quot;&gt;\/&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;]&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;+&lt;/span&gt;&lt;span class=&quot;z-l-15 z-d-16&quot;&gt;\/&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;LC_MESSAGES.*&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;/&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;,&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;      &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;locale/&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;)&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt;  end&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt;rescue&lt;/span&gt;&lt;span class=&quot;z-l-16 z-d-15&quot;&gt; LoadError&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt;  def&lt;/span&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt; _&lt;/span&gt;&lt;span class=&quot;z-l-14 z-l-i z-d-11 z-d-i&quot;&gt; s&lt;/span&gt;&lt;span class=&quot;z-l-8 z-l-i z-d-5 z-d-i&quot;&gt; #&lt;/span&gt;&lt;span class=&quot;z-l-8 z-l-i z-d-5 z-d-i&quot;&gt;:nodoc:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-8 z-l-i z-d-5 z-d-i&quot;&gt;    #&lt;/span&gt;&lt;span class=&quot;z-l-8 z-l-i z-d-5 z-d-i&quot;&gt; No gettext? No problem.&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    s&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt;  end&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt;end&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;One note for context: I use
+&lt;a rel=&quot;external&quot; href=&quot;http://i.loveruby.net/en/projects/setup/&quot;&gt;setup.rb&lt;/a&gt; (and &lt;code&gt;ruby-pkg-tools&lt;/code&gt;) to
+package TTime. So my localizations go in &lt;code&gt;data/locale&lt;/code&gt;.&lt;/p&gt;
+</description>
+      </item>
+    </channel>
+</rss>

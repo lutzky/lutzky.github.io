@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+    <title>Shallow and Pedantic - git-while-you-sit</title>
+    <subtitle>A person/tech/code blog of a coder/techie/person. Like calculus in a kiddie pool, the author of this blog is known to be quite shallow and pedantic.</subtitle>
+    <link rel="self" type="application/atom+xml" href="https://lutzky.net/pr-preview/pr-7/tags/git-while-you-sit/atom.xml"/>
+    <link rel="alternate" type="text/html" href="https://lutzky.net/pr-preview/pr-7/"/>
+    <generator uri="https://www.getzola.org/">Zola</generator>
+    <updated>2014-08-17T00:00:00+00:00</updated>
+    <id>https://lutzky.net/pr-preview/pr-7/tags/git-while-you-sit/atom.xml</id>
+    <entry xml:lang="en">
+        <title>Git While You Sit 3 - &quot;Rename&quot; edge cases</title>
+        <published>2014-08-17T00:00:00+00:00</published>
+        <updated>2014-08-17T00:00:00+00:00</updated>
+        
+        <author>
+          <name>Ohad Lutzky</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://lutzky.net/pr-preview/pr-7/posts/git-rename-edge-cases/"/>
+        <id>https://lutzky.net/pr-preview/pr-7/posts/git-rename-edge-cases/</id>
+        
+        <content type="html" xml:base="https://lutzky.net/pr-preview/pr-7/posts/git-rename-edge-cases/">&lt;!-- markdownlint-disable MD013 --&gt;
+&lt;p&gt;This is part of the “Git While You Sit” series, a play on Google’s &lt;a rel=&quot;external&quot; href=&quot;http://googletesting.blogspot.co.il/2007/01/introducing-testing-on-toilet.html&quot;&gt;Testing on the Toilet&lt;/a&gt;. It’s intended to fit on a printed page. Currently Chrome doesn’t seem to correctly print columns, but Firefox does.
+{: .no-print }&lt;/p&gt;
+&lt;p&gt;Sometimes, git does something unexpected while merging or rebasing. It might seem like git misunderstood a rename, but it’s far more likely that git did the “right” thing after all. Here are a couple of examples I’ve seen recently.&lt;/p&gt;
+&lt;h2 id=&quot;first-case&quot;&gt;First case&lt;/h2&gt;
+&lt;p&gt;When rebasing, conflicts might occur &lt;em&gt;before&lt;/em&gt; renames:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-l-code z-d-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;o---o---E---F---G (master)&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;     \&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;      A---B---RENAME---C (feature *)&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;When the current branch is &lt;em&gt;feature&lt;/em&gt;, and running &lt;code&gt;git rebase master&lt;/code&gt;, what happens is that the commits from &lt;code&gt;feature&lt;/code&gt; will be &lt;code&gt;cherry-pick&lt;/code&gt;ed onto &lt;code&gt;G&lt;/code&gt; in order - &lt;code&gt;A&lt;/code&gt;, &lt;code&gt;B&lt;/code&gt;, &lt;code&gt;RENAME&lt;/code&gt;, and &lt;code&gt;C&lt;/code&gt;. If a conflict occurs in &lt;code&gt;B&lt;/code&gt;, in a file that was later renamed (in &lt;code&gt;RENAME&lt;/code&gt;), conflict resolution will have to happen &lt;em&gt;using the original name&lt;/em&gt;. If there was a massive reworking, it might be simpler and more sensible to &lt;em&gt;merge&lt;/em&gt; in this case.&lt;/p&gt;
+&lt;h2 id=&quot;second-case&quot;&gt;Second case&lt;/h2&gt;
+&lt;p&gt;It wasn’t a rename, it was a copy.&lt;/p&gt;
+&lt;pre class=&quot;giallo z-l-code z-d-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;--o---E----F [MODIFY]----G (master)&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;   \                      \&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    A---B [COPY]---C---D---M (feature *)&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;In this case, the user thought he renamed &lt;code&gt;dir1/file.xml&lt;/code&gt; to &lt;code&gt;dir2/file.xml&lt;/code&gt; in &lt;code&gt;B [COPY]&lt;/code&gt;. Then, when he merged &lt;code&gt;master&lt;/code&gt; into &lt;code&gt;feature&lt;/code&gt;, he expected that the modifications in &lt;code&gt;file.xml&lt;/code&gt; in &lt;code&gt;F [MODIFY]&lt;/code&gt; would, as part of the merge in &lt;code&gt;M&lt;/code&gt;, be applied to &lt;code&gt;dir2/file.xml&lt;/code&gt;. This would indeed have happened if &lt;code&gt;B&lt;/code&gt; had a move operation. However, it doesn’t make sense for git to merge the changes from a &lt;em&gt;copy&lt;/em&gt; of a file, so it didn’t.&lt;/p&gt;
+&lt;p&gt;The fix here was to undo the merge:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-l-code z-d-code&quot; &gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt;git&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; reset&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; -&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;-hard&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; D&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;…and then edit the commit:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-l-code z-d-code&quot; &gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt;git&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; rebase&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; -&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;i&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; A&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;…and set &lt;code&gt;B&lt;/code&gt; to &lt;code&gt;edit&lt;/code&gt; instead of &lt;code&gt;pick&lt;/code&gt;. Amend the commit for &lt;code&gt;B&lt;/code&gt; so that it doesn’t just create &lt;code&gt;dir2/file.xml&lt;/code&gt;, but also deletes &lt;code&gt;dir1/file.xml&lt;/code&gt;. If it’s indeed the same file (or has very similar contents), this will be automatically detected as a rename during &lt;code&gt;log&lt;/code&gt; and &lt;code&gt;merge&lt;/code&gt; operations.&lt;/p&gt;
+&lt;p&gt;It should be noted that git doesn’t track renames (or copies) at all during commits. It only figures out that they happened retroactively when it’s relevant (&lt;code&gt;log&lt;/code&gt;, &lt;code&gt;merge&lt;/code&gt;, &lt;code&gt;cherry-pick&lt;/code&gt;, &lt;code&gt;diff&lt;/code&gt;…), by comparing the contents. This is why those operations have options like &lt;code&gt;rename-threshold&lt;/code&gt;, &lt;code&gt;find-renames&lt;/code&gt;, &lt;code&gt;find-copies&lt;/code&gt; and even &lt;code&gt;find-copies-harder&lt;/code&gt;.&lt;/p&gt;
+</content>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>Git While You Sit 2 - .gitignore</title>
+        <published>2014-08-15T00:00:00+00:00</published>
+        <updated>2014-08-15T00:00:00+00:00</updated>
+        
+        <author>
+          <name>Ohad Lutzky</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://lutzky.net/pr-preview/pr-7/posts/git-ignore/"/>
+        <id>https://lutzky.net/pr-preview/pr-7/posts/git-ignore/</id>
+        
+        <content type="html" xml:base="https://lutzky.net/pr-preview/pr-7/posts/git-ignore/">&lt;!-- markdownlint-disable MD013 --&gt;
+&lt;p&gt;This is part of the “Git While You Sit” series, a play on Google’s &lt;a rel=&quot;external&quot; href=&quot;http://googletesting.blogspot.co.il/2007/01/introducing-testing-on-toilet.html&quot;&gt;Testing on the Toilet&lt;/a&gt;. It’s intended to fit on a printed page. Currently Chrome doesn’t seem to correctly print columns, but Firefox does.
+{: .no-print }&lt;/p&gt;
+&lt;p&gt;Your repository has files which are generated as part of your build process or as part of running your software, which you don’t want in source control. They keep showing up in &lt;code&gt;git status&lt;/code&gt;. What to do?&lt;/p&gt;
+&lt;p&gt;You can create a file called &lt;code&gt;.gitignore&lt;/code&gt; - note that the filename starts with a &lt;code&gt;.&lt;/code&gt;, which is standard for configuration files in Unix and causes them to be hidden from normal listing. Each &lt;code&gt;.gitignore&lt;/code&gt; file affects the current directory and its subdirectories - you can have multiple &lt;code&gt;.gitignore&lt;/code&gt; files to create more specific rules for subdirectories.&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;Note:&lt;/em&gt; &lt;code&gt;.gitignore&lt;/code&gt; can only be used for files which shouldn’t be in source code &lt;em&gt;at all&lt;/em&gt; (those show up as “Untracked files”. &lt;em&gt;Modified&lt;/em&gt; files can’t be ignored in this way. If you really want to, you can force git to ignore modifications with this command:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-l-code z-d-code&quot; &gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt;git&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; update-index&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; -&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;-assume-unchanged&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; FILE&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;However, this is usually a bad idea and indicates you need to refactor your file handling - split files which get modified locally from files which contain information which should be source-controlled.&lt;/p&gt;
+&lt;p&gt;Here is an annotated excerpt from a &lt;code&gt;.gitignore&lt;/code&gt; file:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-l-code z-d-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;# Extensions of compiled files&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;*.a&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;*.so&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;*.o&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;# ...&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;# Files generated by build system&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;build.ninja&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;.ninja_deps&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;# Ignore bin/ and obj/, as they contain&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;# compiled files. This is ignored&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;# recursively within the repository.&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;bin/&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;obj/&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;# ...except (&amp;quot;!&amp;quot;) for the scripts, which&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;# are in the &amp;quot;scripts&amp;quot; dir in the same&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;# one as this .gitignore file (hence the&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;# leading &amp;quot;/&amp;quot;)&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;!/scripts/bin&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Addendum: A reader has mentioned &lt;a rel=&quot;external&quot; href=&quot;http://gitignore.io&quot;&gt;gitignore.io&lt;/a&gt;, which auto-generates useful &lt;code&gt;.gitignore&lt;/code&gt; files.&lt;/p&gt;
+</content>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>Git While You Sit 1 - Add --patch</title>
+        <published>2014-08-13T00:00:00+00:00</published>
+        <updated>2014-08-13T00:00:00+00:00</updated>
+        
+        <author>
+          <name>Ohad Lutzky</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://lutzky.net/pr-preview/pr-7/posts/git-add-patch/"/>
+        <id>https://lutzky.net/pr-preview/pr-7/posts/git-add-patch/</id>
+        
+        <content type="html" xml:base="https://lutzky.net/pr-preview/pr-7/posts/git-add-patch/">&lt;!-- markdownlint-disable MD013 --&gt;
+&lt;p&gt;This is part of the “Git While You Sit” series, a play on Google’s &lt;a rel=&quot;external&quot; href=&quot;http://googletesting.blogspot.co.il/2007/01/introducing-testing-on-toilet.html&quot;&gt;Testing on the Toilet&lt;/a&gt;. It’s intended to fit on a printed page. Currently Chrome doesn’t seem to correctly print columns, but Firefox does.
+{: .no-print }&lt;/p&gt;
+&lt;p&gt;Ever find yourself &lt;code&gt;printf&lt;/code&gt;-debugging? You found the bug, but now you have &lt;code&gt;printf&lt;/code&gt; statements all over the place. Running &lt;code&gt;git diff&lt;/code&gt;, you get:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-l-code z-d-code&quot; &gt;&lt;code data-lang=&quot;diff&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;diff --git a/hello.c b/hello.c&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;index 93ca08c..c7d354a 100644&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;---&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt; a/hello.c&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;+++&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt; b/hello.c&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;@@&lt;/span&gt;&lt;span&gt; -4,6 +4,7&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt; @@&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt; void b();&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt; &lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt; void a() {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;+&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;    printf(&amp;quot;Bug is here?\n&amp;quot;);&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;     return;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt; }&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;@@&lt;/span&gt;&lt;span&gt; -13,9 +14,10&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt; @@&lt;/span&gt;&lt;span&gt; int main() {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt; &lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;     printf(&amp;quot;Hello, world!\n&amp;quot;);&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt; &lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;-&lt;/span&gt;&lt;span class=&quot;z-l-10 z-d-10&quot;&gt;    return 1;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;+&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;    return 0; // Found it!&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt; }&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt; &lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt; void b() {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;+&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;    printf(&amp;quot;Bug is here?\n&amp;quot;);&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;     return;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt; }&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt; &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;It’s actually pretty easy to get rid of them. Run &lt;code&gt;git add -p&lt;/code&gt; and you will be shown each patch “hunk” separately:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-l-code z-d-code&quot; &gt;&lt;code data-lang=&quot;diff&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;diff --git a/hello.c b/hello.c&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;index 93ca08c..c7d354a 100644&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;---&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt; a/hello.c&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;+++&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt; b/hello.c&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;@@&lt;/span&gt;&lt;span&gt; -4,6 +4,7&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt; @@&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt; void b();&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt; &lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt; void a() {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;+&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;    printf(&amp;quot;Bug is here?\n&amp;quot;);&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;     return;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt; }&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-8 z-l-i z-d-5 z-d-i&quot;&gt;#&lt;/span&gt;&lt;span class=&quot;z-l-8 z-l-i z-d-5 z-d-i&quot;&gt;## Stage this hunk [...]? n (No) ###&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;@@&lt;/span&gt;&lt;span&gt; -13,9 +14,10&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt; @@&lt;/span&gt;&lt;span&gt; int main() {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt; &lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;     printf(&amp;quot;Hello, world!\n&amp;quot;);&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt; &lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;-&lt;/span&gt;&lt;span class=&quot;z-l-10 z-d-10&quot;&gt;    return 1;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;+&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;    return 0; // Found it!&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt; }&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt; &lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt; void b() {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;+&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;    printf(&amp;quot;Bug is here?\n&amp;quot;);&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;     return;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt; }&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-8 z-l-i z-d-5 z-d-i&quot;&gt;#&lt;/span&gt;&lt;span class=&quot;z-l-8 z-l-i z-d-5 z-d-i&quot;&gt;## Stage this hunk? [...] s (Split)  ###&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;@@&lt;/span&gt;&lt;span&gt; -13,7 +14,7&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt; @@&lt;/span&gt;&lt;span&gt; int main() {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt; &lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;     printf(&amp;quot;Hello, world!\n&amp;quot;);&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt; &lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;-&lt;/span&gt;&lt;span class=&quot;z-l-10 z-d-10&quot;&gt;    return 1;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;+&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;    return 0; // Found it!&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-8 z-l-i z-d-5 z-d-i&quot;&gt;#&lt;/span&gt;&lt;span class=&quot;z-l-8 z-l-i z-d-5 z-d-i&quot;&gt;## Stage this hunk [...]? y (Yes) ###&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt; void b() {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;+&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;    printf(&amp;quot;Bug is here?\n&amp;quot;);&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;     return;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt; }&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-8 z-l-i z-d-5 z-d-i&quot;&gt;#&lt;/span&gt;&lt;span class=&quot;z-l-8 z-l-i z-d-5 z-d-i&quot;&gt;## Stage this hunk [...]? n (No) ###&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Now, only the &lt;code&gt;return 0&lt;/code&gt; line is stage for commit. To get rid of the rest of the changes, run &lt;code&gt;git checkout -- hello.c&lt;/code&gt;. Now the &lt;code&gt;printf&lt;/code&gt; statements have been removed!&lt;/p&gt;
+</content>
+        
+    </entry>
+</feed>

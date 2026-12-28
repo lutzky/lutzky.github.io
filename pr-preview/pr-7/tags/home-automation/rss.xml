@@ -1,0 +1,639 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss xmlns:atom="http://www.w3.org/2005/Atom" version="2.0">
+    <channel>
+      <title>Shallow and Pedantic - home-automation</title>
+      <link>https://lutzky.net/pr-preview/pr-7/</link>
+      <description>A person/tech/code blog of a coder/techie/person. Like calculus in a kiddie pool, the author of this blog is known to be quite shallow and pedantic.</description>
+      <generator>Zola</generator>
+      <language>en</language>
+      <atom:link href="https://lutzky.net/pr-preview/pr-7/tags/home-automation/rss.xml" rel="self" type="application/rss+xml"/>
+      <lastBuildDate>Fri, 22 May 2026 00:00:00 +0000</lastBuildDate>
+      <item>
+          <title>Mad-Dud - Water heater temperature monitoring</title>
+          <pubDate>Fri, 22 May 2026 00:00:00 +0000</pubDate>
+          <author>Ohad Lutzky</author>
+          <link>https://lutzky.net/pr-preview/pr-7/posts/mad-dud/</link>
+          <guid>https://lutzky.net/pr-preview/pr-7/posts/mad-dud/</guid>
+          <description xml:base="https://lutzky.net/pr-preview/pr-7/posts/mad-dud/">&lt;h2 id=&quot;introduction-why-do-i-want-to-know&quot;&gt;Introduction - Why do I want to know?&lt;/h2&gt;
+&lt;p&gt;“Is there hot water?” - that’s the question sometimes on my mind. Not all the
+time, but it’s interesting to tell. In our home, we have a giant (250 Liter)
+water cylinder heated by a gas boiler. I have automation for it, but it’s
+entirely time-based. We really don’t use that much hot water, so we only need
+to heat it for a short while… but that is longer in the winter. I used to
+adjust it twice a year, but eventually came to create a weather-based automation.&lt;/p&gt;
+&lt;details class=&quot;admonition example&quot;&gt;
+&lt;summary&gt;Weather-based water heating automation YAML&lt;/summary&gt;
+&lt;!--
+  cSpell: word linenos templow elif heatmiser heatmiserneo endfor
+  cSpell: word openweathermap
+--&gt;
+&lt;pre class=&quot;giallo z-l-code z-d-code&quot; &gt;&lt;code data-lang=&quot;yaml&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;a&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;lias&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;Hot Water: Daily Profile Selection&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;d&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;escription&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; A&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;djusts water heating based on today&amp;#39;s forecasted low temperature.&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;t&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;riggers&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;  -&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt; a&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;t&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;05:00:00&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;    t&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;rigger&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; t&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;ime&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;a&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;ctions&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;  -&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt; d&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;ata&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;      t&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;ype&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; d&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;aily&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;    t&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;arget&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;      e&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;ntity_id&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;{{ weather_entity }}&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;    r&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;esponse_variable&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; d&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;aily_data&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;    a&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;ction&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; w&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;eather.get_forecasts&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;  -&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt; v&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;ariables&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;      t&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;oday_low&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;{{ daily_data[weather_entity].forecast[0].templow | float(0) }}&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;      t&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;arget_profile&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt; |&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;        {% if today_low &amp;lt; low_temperature %}&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;          LongTimer&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;        {% elif low_temperature &amp;lt;= high_temperature &amp;lt;= 15 %}&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;          MediumTimer&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;        {% else %}&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;          ShortTimer&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;        {% endif %}&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;  -&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt; i&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;f&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;      -&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt; c&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;ondition&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; t&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;emplate&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;        v&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;alue_template&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;{{ target_profile != previous_profile }}&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;        a&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;lias&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; P&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;rofile should change&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;    t&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;hen&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;      -&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt; t&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;arget&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;          e&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;ntity_id&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; s&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;elect.hot_water_active_profile&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;        d&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;ata&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;          o&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;ption&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;{{ target_profile }}&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;        a&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;ction&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; s&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;elect.select_option&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;      -&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt; a&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;ction&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; h&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;eatmiserneo.get_device_profile_definition&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;        m&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;etadata&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt; {&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;}&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;        t&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;arget&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;          d&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;evice_id&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-8 z-l-i z-d-5 z-d-i&quot;&gt; #&lt;/span&gt;&lt;span class=&quot;z-l-8 z-l-i z-d-5 z-d-i&quot;&gt; Heatmiser device ID&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;        d&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;ata&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;          f&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;riendly_mode&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-16 z-d-15&quot;&gt; true&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;        r&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;esponse_variable&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; p&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;rofile_details&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;      -&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt; a&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;ction&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; n&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;otify.parents_mobile&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;        d&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;ata&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;          t&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;itle&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;🚿♨️Hot Water: Switching to {{ target_profile }}&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;          m&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;essage&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt; &amp;gt;&lt;/span&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt;-&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;            Today&amp;#39;s low temperature is forecasted as {{ today_low }}°C.&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;            Adjusting water heating schedule to:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;            Mon-Fri:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;            {%- set monday_slots =&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;            profile_details[&amp;#39;select.hot_water_active_profile&amp;#39;][&amp;#39;info&amp;#39;][&amp;#39;monday&amp;#39;]&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;            %}&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;            {% for slot in monday_slots -%}&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;            - {{ slot.start_time }}-{{ slot.end_time }}&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;            {% endfor %}&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;            Sat-Sun:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;            {%- set sunday_slots =&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;            profile_details[&amp;#39;select.hot_water_active_profile&amp;#39;][&amp;#39;info&amp;#39;][&amp;#39;sunday&amp;#39;]&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;            %}&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;            {% for slot in sunday_slots -%}&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;            - {{ slot.start_time }}-{{ slot.end_time }}&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;            {% endfor %}&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;v&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;ariables&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;  w&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;eather_entity&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; w&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;eather.openweathermap&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;  l&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;ow_temperature&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-16 z-d-15&quot;&gt; 2&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;  h&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;igh_temperature&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-16 z-d-15&quot;&gt; 15&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;  p&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;revious_profile&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;{{ states(&amp;#39;select.hot_water_active_profile&amp;#39;) }}&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;m&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;ode&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; s&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;ingle&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/details&gt;
+&lt;p&gt;Still, I felt like I was “flying blind”. How much hot water is in the cylinder?
+Am I heating too much and wasting money? Am I heating too little and gradually
+losing heat in the cylinder? It felt strange not to be able to know, compared
+to the precise stats I have on the house’s &lt;em&gt;air&lt;/em&gt; temperature.&lt;/p&gt;
+&lt;p&gt;One day we were coming back from a few days away; we set the water heating to
+“holiday mode”, and turned it on with a “manual boost” for a few hours before
+we got back. As it turned out - not for long enough. We wanted to shower right
+away (bit of a crisis with the kids), and the water was… lukewarm. Now I was
+dealing with an incident and lacking monitoring.&lt;/p&gt;
+&lt;blockquote class=&quot;markdown-alert-note&quot;&gt;
+&lt;p&gt;Mad-Dud is a Hebrew pun. Dud generally means “water heater”, Mad- is a
+prefix for “measuring device” (similar to the -meter suffix in English), so
+together it’s “water-heater-meter” - but Madud (as one word) also means
+“measured”. So this isn’t just a dad project, it’s also a dad joke.&lt;/p&gt;
+&lt;!-- cSpell: word madud --&gt;
+&lt;/blockquote&gt;
+&lt;h2 id=&quot;how-to-measure&quot;&gt;How to measure&lt;/h2&gt;
+&lt;p&gt;When asking maker/handy friends how I would go about measuring the temperature
+of the water cylinder, none of the suggestions were really applicable. The
+cylinder doesn’t have a removable “lid” at the top; I had no intention of
+messing with plumbing, and definitely not sawing open an additional hole.&lt;/p&gt;
+&lt;p&gt;The solution came from a completely unrelated source: Technology Connections.
+The entire channel is simply fantastic, but a particular &lt;a rel=&quot;external&quot; href=&quot;https://www.youtube.com/watch?v=Bm7L-2J52GU&quot;&gt;video about water
+heaters being clever&lt;/a&gt; had the solution. My
+water cylinder is usually heated by gas; it also has a secondary electrical
+heating element (called an “immersion heater” around here), and has support for
+a &lt;em&gt;second&lt;/em&gt; electrical heating element, mounted higher up the tank. Looking at
+the tank, this made sense: there was one protrusion at the bottom with a cable
+running into it, and a second, identical protrusion further up the tank with no
+cables attached. So, huzzah, Mr. Connections taught me something about my
+house!&lt;/p&gt;
+&lt;p&gt;The way I figured it, the higher-up protrusion was likely a slot, unpopulated,
+but with support for introducing a secondary water heater. I also thought this
+slot would be “wet”; that is, if I were to try and open it, water would flow
+out of the cylinder, punishing me for my hubris. However, on an unrelated visit
+from a chatty electrician, upon discussing this same issue, he demonstrated two
+things:&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;The slot was in fact populated with an immersion heater (which was doing
+nothing as it wasn’t connected to power)&lt;/li&gt;
+&lt;li&gt;The slot is actually a “dry” one; the immersion heater isn’t really
+“immersed” in the water.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;Removing the immersion heater (simply pulling it out) revealed that the
+cylinder itself “bends inwards” into a metallic finger, which houses the
+immersion heater. Apparently this is called a “pocket” or a “thermowell”. I
+figured if it’s good enough for heating the water - it’s good enough for
+measuring its temperature.&lt;/p&gt;
+&lt;!-- cSpell: word thermowell --&gt;
+&lt;p&gt;I purchased a &lt;a rel=&quot;external&quot; href=&quot;https://www.sparkfun.com/temperature-sensor-high-temperature-waterproof-ds18b20.html&quot;&gt;DS18B20&lt;/a&gt;, which is a temperature sensor on wire. I was delighted
+to find out it fit perfectly in the pocket, easy to insert or extract. With a
+small ESP32-C3-SuperMini, a bit of breadboard, test hooks probes, dupont
+connectors, ESPHome, and a USB battery pack, I was finally able to get
+measurements of the temperature of the water in (the middle of) the cylinder.&lt;/p&gt;
+&lt;!-- cSpell: word perfboard --&gt;
+&lt;figure&gt;&lt;img src=&quot;https://lutzky.net/pr-preview/pr-7/processed_images/v1.b52fdd545e5f2a1a.webp&quot; srcset=&quot;https://lutzky.net/pr-preview/pr-7/processed_images/v1.b52fdd545e5f2a1a.webp 800w, https://lutzky.net/pr-preview/pr-7/processed_images/v1.b5f62b195148f0bb.webp 1600w&quot; sizes=&quot;(max-width: 840px) 100vw, 800px&quot; width=&quot;800&quot; height=&quot;1062&quot; style=&quot;max-width:min(100%,calc(70vh*800/1062))&quot; data-full=&quot;v1.webp&quot; alt=&quot;The initial makeshift measurement mechanism&quot; loading=&quot;lazy&quot;&gt;&lt;figcaption&gt;The initial makeshift measurement mechanism&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;h2 id=&quot;battery-power&quot;&gt;Battery power&lt;/h2&gt;
+&lt;p&gt;The next problem to tackle was power; the USB battery pack works, but isn’t
+intended for long-term use: There are efficiency losses, and it might just turn
+off if power draw is low enough (e.g. during sleep).&lt;/p&gt;
+&lt;p&gt;As it turns out, the ESP32-C3-SuperMini uses an onboard LDO called ME6211 that
+converts higher voltages to 3.3V, and will happily deal with input voltages up
+to 6V (thanks Balázs!). IKEA now sells inexpensive rechargeable AA batteries
+which are nominally 1.2V, so three of these will give 3.6V; I bought a plastic
+holder for those, tested it out, and it worked great!&lt;/p&gt;
+&lt;!-- cSpell: word Balázs --&gt;
+&lt;figure&gt;&lt;img src=&quot;https://lutzky.net/pr-preview/pr-7/processed_images/v2.21ee4698ba7a9f83.webp&quot; srcset=&quot;https://lutzky.net/pr-preview/pr-7/processed_images/v2.21ee4698ba7a9f83.webp 800w, https://lutzky.net/pr-preview/pr-7/processed_images/v2.d18a068d84241030.webp 1600w&quot; sizes=&quot;(max-width: 840px) 100vw, 800px&quot; width=&quot;800&quot; height=&quot;1422&quot; style=&quot;max-width:min(100%,calc(70vh*800/1422))&quot; data-full=&quot;v2.webp&quot; alt=&quot;The initial battery-powered version&quot; loading=&quot;lazy&quot;&gt;&lt;figcaption&gt;The initial battery-powered version&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;p&gt;With the current ESPHome configuration, the device could only last a few hours
+on battery power. I wanted to reduce battery usage to a reasonable level. This
+can be accomplished by having the device “sleep” most of the time. Then the
+idea is to have the device wake up for as short of a period as possible, take a
+measurement, report it, and go back to sleep.&lt;/p&gt;
+&lt;p&gt;This is where MQTT was surprisingly helpful, replacing HomeAssistant’s native
+API. With the native API, the ESP device acts as a server that HomeAssistant
+constantly tries to reach. Timing this is difficult when the ESP is usually
+asleep. While you can configure some kind of ‘awake’ signaling from the ESP
+back to HomeAssistant, switching to MQTT is much simpler for deep-sleep
+devices: The ESP simply wakes up, publishes its payload the the broker, and
+drops back to sleep.&lt;/p&gt;
+&lt;!-- cSpell: word esphome willdisable ohad --&gt;
+&lt;details class=&quot;admonition example&quot;&gt;
+&lt;summary&gt;ESPHome YAML for low-battery mode&lt;/summary&gt;
+&lt;pre class=&quot;giallo z-l-code z-d-code&quot; &gt;&lt;code data-lang=&quot;yaml&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;s&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;ubstitutions&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;  l&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;ow_power_mode&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;true&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;  u&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;pdate_interval&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;never&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;  l&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;og_level&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;ERROR&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;e&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;sphome&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;  n&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;ame&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; m&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;ad-dud&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;  o&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;n_boot&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;    p&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;riority&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-16 z-d-15&quot;&gt; -10&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;    t&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;hen&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;      -&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt; d&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;elay&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; 2&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;s&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;      -&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt; c&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;omponent.update&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; t&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;emp_sensor&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;      -&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt; i&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;f&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;          c&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;ondition&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;            l&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;ambda&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; &amp;#39;&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;return ${low_power_mode};&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;&amp;#39;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;          t&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;hen&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;            -&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt; d&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;elay&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; 1&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;5s&lt;/span&gt;&lt;span class=&quot;z-l-8 z-l-i z-d-5 z-d-i&quot;&gt; #&lt;/span&gt;&lt;span class=&quot;z-l-8 z-l-i z-d-5 z-d-i&quot;&gt; Window to catch OTA updates&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;            -&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt; d&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;eep_sleep.enter&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; d&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;eep_sleep_control&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;e&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;sp32&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;  v&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;ariant&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; e&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;sp32c3&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;d&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;eep_sleep&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;  i&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;d&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; d&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;eep_sleep_control&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;  s&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;leep_duration&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; 1&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;0min&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;w&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;ifi&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;  m&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;anual_ip&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-8 z-l-i z-d-5 z-d-i&quot;&gt;    #&lt;/span&gt;&lt;span class=&quot;z-l-8 z-l-i z-d-5 z-d-i&quot;&gt; include static IP configuration here, so we don&amp;#39;t wait for DHCP&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;  f&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;ast_connect&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; $&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;{low_power_mode}&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;l&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;ogger&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;  l&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;evel&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; $&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;{log_level}&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;o&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;ne_wire&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;  -&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt; p&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;latform&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; g&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;pio&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;    p&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;in&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; G&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;PIO4&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;s&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;ensor&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;  -&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt; p&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;latform&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; d&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;allas_temp&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;    n&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;ame&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;Cylinder temperature&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;    u&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;pdate_interval&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; $&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;{update_interval}&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;    r&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;etain&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-16 z-d-15&quot;&gt; true&lt;/span&gt;&lt;span class=&quot;z-l-8 z-l-i z-d-5 z-d-i&quot;&gt; #&lt;/span&gt;&lt;span class=&quot;z-l-8 z-l-i z-d-5 z-d-i&quot;&gt; Home Assistant visibility during sleep&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;    i&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;d&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; t&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;emp_sensor&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;m&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;qtt&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;  b&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;roker&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt; !secret&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; m&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;qtt_broker_ip_address&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;  u&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;sername&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt; !secret&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; u&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;sername_mad_dud&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;  p&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;assword&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt; !secret&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; a&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;pi_key_mad_dud&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;  d&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;iscovery&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-16 z-d-15&quot;&gt; true&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;  t&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;opic_prefix&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; m&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;ad-dud&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;  b&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;irth_message&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;    t&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;opic&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; m&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;ad-dud/birth&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;    p&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;ayload&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; &amp;#39;&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;ON&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;&amp;#39;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;  w&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;ill_message&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;    t&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;opic&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; m&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;ad-dud/willdisable&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;    p&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;ayload&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; d&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;isable&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;p&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;ackages&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;  w&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;ifi&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt; !include&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; p&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;ackages/wifi.yaml&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;o&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;ta&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;  p&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;latform&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; e&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;sphome&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;  p&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;assword&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt; !secret&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; o&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;ta_password_mad_dud&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/details&gt;
+&lt;p&gt;In the initial testing, with debug logging, and a 2-minute interval, the
+batteries lasted for 8 days, with the final voltage being 2.5V. With debug
+logging disabled and a 10-minute interval, the batteries lasted for 43 days,
+which is plenty. Technically it’s possible to reduce power usage even more by
+de-soldering the red LED from the ESP board… but it doesn’t seem worth it.&lt;/p&gt;
+&lt;figure&gt;&lt;img src=&quot;graph.webp&quot; width=&quot;650&quot; height=&quot;460&quot; style=&quot;max-width:min(100%,calc(70vh*650/460))&quot; alt=&quot;Temperature graph from HomeAssistant&quot; loading=&quot;lazy&quot;&gt;&lt;figcaption&gt;Temperature graph from HomeAssistant&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;details class=&quot;admonition warning&quot;&gt;
+&lt;summary&gt;Warning: Detecting battery depletion&lt;/summary&gt;
+&lt;p&gt;It’s worth mentioning that because we use &lt;code&gt;retain: true&lt;/code&gt;, there’s no built-in
+way for HomeAssistant to realize the battery is dead. Fancy workarounds are
+possible, but this automation seems to do the trick:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-l-code z-d-code&quot; &gt;&lt;code data-lang=&quot;yaml&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;a&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;lias&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;Alert: Cylinder Temp Sensor Dead&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;d&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;escription&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;t&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;riggers&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;  -&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt; v&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;alue_template&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt; &amp;gt;&lt;/span&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt;-&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;      {{ (as_timestamp(now()) -&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;      as_timestamp(states.sensor.mad_dud_cylinder_temperature_2.last_updated)) &amp;gt;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;      3600 }}&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;    t&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;rigger&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; t&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;emplate&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;    a&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;lias&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; C&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;ylinder temperature last updated over 1 hour ago&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;a&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;ctions&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;  -&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt; a&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;ction&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; n&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;otify.ohad_meta&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;    d&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;ata&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;      m&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;essage&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt; &amp;gt;&lt;/span&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt;-&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;        The Cylinder temperature sensor hasn&amp;#39;t reported in over an hour. The&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;        battery might be dead.&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/details&gt;
+&lt;h2 id=&quot;case-design&quot;&gt;Case design&lt;/h2&gt;
+&lt;p&gt;The final step was to create a case for the project. I struggled a lot with
+this - I wanted to keep it simple, but also reasonably maintainable (that, for
+example, is why the ESP32 is inserted into headers rather than soldered
+directly). The battery holder has screw holes, which I could’ve used with my M3
+heat-set threaded inserts… but they’re ever-so-slightly too small for M3
+screws.&lt;/p&gt;
+&lt;p&gt;After looking at designs online, as well as remote controls I had in my house,
+I opted for a simpler route: using double-sided tape to mount the battery
+holder to the back of the perfboard, like so:&lt;/p&gt;
+&lt;figure&gt;&lt;img src=&quot;https://lutzky.net/pr-preview/pr-7/processed_images/back-to-back.4a569b09842043a7.webp&quot; srcset=&quot;https://lutzky.net/pr-preview/pr-7/processed_images/back-to-back.4a569b09842043a7.webp 800w, https://lutzky.net/pr-preview/pr-7/processed_images/back-to-back.243e8db3a0354a34.webp 1600w&quot; sizes=&quot;(max-width: 840px) 100vw, 800px&quot; width=&quot;800&quot; height=&quot;1062&quot; style=&quot;max-width:min(100%,calc(70vh*800/1062))&quot; data-full=&quot;back-to-back.webp&quot; alt=&quot;Batteries and perfboard held back-to-back with a rubber band&quot; loading=&quot;lazy&quot;&gt;&lt;figcaption&gt;Batteries and perfboard held “back-to-back” with a rubber band&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;blockquote class=&quot;markdown-alert-tip&quot;&gt;
+&lt;p&gt;Take photos as you go. I had to do significant amounts of re-soldering because
+I got orientations wrong.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;This allowed a relatively simple, screw-free design where the battery case
+(which has smooth edges and easy-to-define dimensions) would slide in from the
+top, supporting the perfboard. The thermostat wire would exit through a hole on
+the front. A second hole would allow for access to USB (although,
+realistically, alignment was hard to get right, and it’s easy enough to slide
+the assembly out for maintenance). The whole thing is secured by a simple
+ball-snap lid.&lt;/p&gt;
+&lt;figure&gt;&lt;img src=&quot;mad_dud_case_only.webp&quot; width=&quot;578&quot; height=&quot;774&quot; style=&quot;max-width:min(100%,calc(70vh*578/774))&quot; alt=&quot;Case design&quot; loading=&quot;lazy&quot;&gt;&lt;figcaption&gt;Case design&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;figure&gt;&lt;img src=&quot;mad_dud_no_lid.webp&quot; width=&quot;574&quot; height=&quot;765&quot; style=&quot;max-width:min(100%,calc(70vh*574/765))&quot; alt=&quot;Case with battery holder&quot; loading=&quot;lazy&quot;&gt;&lt;figcaption&gt;Case with battery holder&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;figure&gt;&lt;img src=&quot;mad_dud_full.webp&quot; width=&quot;533&quot; height=&quot;660&quot; style=&quot;max-width:min(100%,calc(70vh*533/660))&quot; alt=&quot;Case with battery holder and lid&quot; loading=&quot;lazy&quot;&gt;&lt;figcaption&gt;Case with battery holder and lid&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;figure&gt;&lt;img src=&quot;mad_dud_section.webp&quot; width=&quot;634&quot; height=&quot;865&quot; style=&quot;max-width:min(100%,calc(70vh*634/865))&quot; alt=&quot;Section view of case&quot; loading=&quot;lazy&quot;&gt;&lt;figcaption&gt;Section view of case&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;p&gt;The purple color is chosen simply because I’m trying to get rid of some “Silk”
+PLA filament, which has worse mechanical properties than ordinary PLA. It does
+look nice though.&lt;/p&gt;
+&lt;p&gt;Finally, for mounting the case; the cylinder is metallic, and I have some
+neodymium magnets. However, with three AA batteries, the assembly became too
+heavy; even the slightest amount of plastic the magnets and the cylinder caused
+the whole thing to fall off. After lots of deliberation, I settled on a
+low-tech solution - just plop it on an already-attached box:&lt;/p&gt;
+&lt;figure&gt;&lt;img src=&quot;https://lutzky.net/pr-preview/pr-7/processed_images/v3.8c2902635f2d807b.webp&quot; srcset=&quot;https://lutzky.net/pr-preview/pr-7/processed_images/v3.8c2902635f2d807b.webp 800w, https://lutzky.net/pr-preview/pr-7/processed_images/v3.1baff55a0f2e2524.webp 1600w&quot; sizes=&quot;(max-width: 840px) 100vw, 800px&quot; width=&quot;800&quot; height=&quot;1062&quot; style=&quot;max-width:min(100%,calc(70vh*800/1062))&quot; data-full=&quot;v3.webp&quot; alt=&quot;Final design, plopped onto a thermostat box&quot; loading=&quot;lazy&quot;&gt;&lt;figcaption&gt;Final design, plopped onto a thermostat box&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;h2 id=&quot;afterword&quot;&gt;Afterword&lt;/h2&gt;
+&lt;p&gt;This project was lots of fun. It scratched a monitoring itch, got me dealing
+with low-power micro-controller shenanigans, and had a nice 3D printing design
+challenge. I managed to do it all on an extremely tight budget. The best part
+was, as usual, the people I worked with - I got a lot of support from the
+maker-space community at work, who were all providing ideas and cheering me on.
+And I did get pretty graphs out of it, which was always the point.&lt;/p&gt;
+</description>
+      </item>
+      <item>
+          <title>Pixel-Perfect simulated ESPHome displays</title>
+          <pubDate>Mon, 12 Jan 2026 00:00:00 +0000</pubDate>
+          <author>Ohad Lutzky</author>
+          <link>https://lutzky.net/pr-preview/pr-7/posts/pixel-perfect-simulated-esphome/</link>
+          <guid>https://lutzky.net/pr-preview/pr-7/posts/pixel-perfect-simulated-esphome/</guid>
+          <description xml:base="https://lutzky.net/pr-preview/pr-7/posts/pixel-perfect-simulated-esphome/">&lt;p&gt;The &lt;a href=&quot;https://lutzky.net/pr-preview/pr-7/posts/front-door-display/&quot;&gt;front door display&lt;/a&gt; has been serving me well. However, updating the UI was
+a tedious process. Because every pixel counts on a tiny screen, I found myself
+in a frustrating loop of tweaking the config, flashing the firmware, and
+waiting - only to find I was still one pixel off. These iterations are
+particularly annoying because:&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;It’s a bit far from my desk (I could move it to my desk, but then would feel
+pressure to finish very quickly, as the device isn’t there)&lt;/li&gt;
+&lt;li&gt;The ESP8266 doesn’t &lt;em&gt;love&lt;/em&gt; being remote-flashed over and over again; I’ve
+found myself needing to re-flash over USB, or even hard-bricking a couple.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;For this reason, I’ve looked for tools to help me iterate on the design without
+physically flashing the device. There are quite a few!&lt;/p&gt;
+&lt;blockquote class=&quot;markdown-alert-tip&quot;&gt;
+&lt;p&gt;&lt;strong&gt;TL;DR&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;Use &lt;a rel=&quot;external&quot; href=&quot;https://esphome.io/components/display/sdl/&quot;&gt;ESPHome SDL Display&lt;/a&gt; to
+iterate quickly on your ESPHome UIs.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h2 id=&quot;design-and-simulation-tools&quot;&gt;Design and simulation tools&lt;/h2&gt;
+&lt;!-- cSpell: words Lopaka, esphome, nodemcuv2, profont, Wokwi --&gt;
+&lt;p&gt;For sketching initial layouts, there are some great web-based tools. &lt;a rel=&quot;external&quot; href=&quot;https://lopaka.app/&quot;&gt;Lopaka&lt;/a&gt;
+is fantastic (though with some limitations about fonts in the free version, and
+no esphome support yet in the self-hosted version). There are similar tools
+like &lt;a rel=&quot;external&quot; href=&quot;https://github.com/rickkas7/DisplayGenerator&quot;&gt;DisplayGenerator&lt;/a&gt; and the more powerful &lt;a rel=&quot;external&quot; href=&quot;https://github.com/koosoli/ESPHomeDesigner&quot;&gt;ESPHomeDesigner&lt;/a&gt;. These tools
+are great for playing around with what your UI might feel like, and also come
+with icons you can use.&lt;/p&gt;
+&lt;p&gt;These tools generally create a long &lt;code&gt;lambda&lt;/code&gt;, like those seen in the &lt;a rel=&quot;external&quot; href=&quot;https://esphome.io/components/display/&quot;&gt;ESPHome
+display docs&lt;/a&gt;. While it’s great for prototyping, it’s often quite helpful to
+move things over to a separate C++ file, which you can then manipulate with
+purpose-build C++ editors and tools. For instance, here’s some of my current
+code for the front door display:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-l-code z-d-code&quot; &gt;&lt;code data-lang=&quot;yaml&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-8 z-l-i z-d-5 z-d-i&quot;&gt;#&lt;/span&gt;&lt;span class=&quot;z-l-8 z-l-i z-d-5 z-d-i&quot;&gt; ESPHome YAML&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;e&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;sphome&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;  i&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;ncludes&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;    -&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; d&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;rawing.h&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;e&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;sp8266&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;  b&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;oard&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; n&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;odemcuv2&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;i&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;2c&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;  s&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;da&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; D&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;1&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;  s&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;cl&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; D&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;2&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;  f&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;requency&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; 8&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;00khz&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;d&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;isplay&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;  -&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt; i&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;d&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; m&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;ain_display&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;    u&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;pdate_interval&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; 0&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;.05s&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;    p&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;latform&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; s&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;sd1306_i2c&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;    m&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;odel&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;SSD1306 128x64&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;    l&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;ambda&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;draw_screen(it);&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;pre class=&quot;giallo z-l-code z-d-code&quot; &gt;&lt;code data-lang=&quot;cpp&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-8 z-l-i z-d-5 z-d-i&quot;&gt;//&lt;/span&gt;&lt;span class=&quot;z-l-8 z-l-i z-d-5 z-d-i&quot;&gt; drawing.h&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-13 z-d-12&quot;&gt;#&lt;/span&gt;&lt;span class=&quot;z-l-13 z-d-12&quot;&gt;pragma&lt;/span&gt;&lt;span class=&quot;z-l-13 z-d-12&quot;&gt; once&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-13 z-d-12&quot;&gt;#&lt;/span&gt;&lt;span class=&quot;z-l-13 z-d-12&quot;&gt;include&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;esphome.h&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt;template&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt; &amp;lt;&lt;/span&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt;typename&lt;/span&gt;&lt;span class=&quot;z-l-13 z-l-i z-d-12 z-d-i&quot;&gt; T&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;&amp;gt;&lt;/span&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt; void&lt;/span&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt; draw_screen&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;z-l-13 z-l-i z-d-12 z-d-i&quot;&gt;T&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt; &amp;amp;&lt;/span&gt;&lt;span class=&quot;z-l-14 z-l-i z-d-11 z-d-i&quot;&gt;it&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;)&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt; {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt;  const&lt;/span&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt; char&lt;/span&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt; *&lt;/span&gt;&lt;span&gt;alarm_state_str&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt; =&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt;      id&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;(&lt;/span&gt;&lt;span&gt;alarm_state&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;)&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt;has_state&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;)&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt; ?&lt;/span&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt; id&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;(&lt;/span&gt;&lt;span&gt;alarm_state&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;)&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;.&lt;/span&gt;&lt;span&gt;state&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt;c_str&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;)&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt; :&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;?&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  it&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt;print&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;z-l-16 z-d-15&quot;&gt;1&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;,&lt;/span&gt;&lt;span class=&quot;z-l-16 z-d-15&quot;&gt; 11&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;,&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt; &amp;amp;&lt;/span&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt;id&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;(&lt;/span&gt;&lt;span&gt;profont15&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;)&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;,&lt;/span&gt;&lt;span class=&quot;z-l-13 z-d-12&quot;&gt; TextAlign&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;::&lt;/span&gt;&lt;span&gt;BOTTOM_LEFT&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;,&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;Alarm:&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;)&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  it&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt;printf&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;z-l-16 z-d-15&quot;&gt;1&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;,&lt;/span&gt;&lt;span class=&quot;z-l-16 z-d-15&quot;&gt; 36&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;,&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt; &amp;amp;&lt;/span&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt;id&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;(&lt;/span&gt;&lt;span&gt;profont29&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;)&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;,&lt;/span&gt;&lt;span class=&quot;z-l-13 z-d-12&quot;&gt; TextAlign&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;::&lt;/span&gt;&lt;span&gt;BOTTOM_LEFT&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;,&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;%s&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;,&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;            alarm_state_str&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;)&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt;  if&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt; (&lt;/span&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt;id&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;(&lt;/span&gt;&lt;span&gt;alarm_state&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;)&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;.&lt;/span&gt;&lt;span&gt;state&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt; ==&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;On&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt; ||&lt;/span&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt; id&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;(&lt;/span&gt;&lt;span&gt;alarm_state&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;)&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;.&lt;/span&gt;&lt;span&gt;state&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt; ==&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;Arm&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;)&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt; {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt;    id&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;(&lt;/span&gt;&lt;span&gt;frame_counter&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;)&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt; +=&lt;/span&gt;&lt;span class=&quot;z-l-16 z-d-15&quot;&gt; 1&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt;    if&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt; (&lt;/span&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt;id&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;(&lt;/span&gt;&lt;span&gt;frame_counter&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;)&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt; %&lt;/span&gt;&lt;span class=&quot;z-l-16 z-d-15&quot;&gt; 32&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt; &amp;lt;&lt;/span&gt;&lt;span class=&quot;z-l-16 z-d-15&quot;&gt; 16&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;)&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt; {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;      it&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt;image&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;z-l-16 z-d-15&quot;&gt;51&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;,&lt;/span&gt;&lt;span class=&quot;z-l-16 z-d-15&quot;&gt; 0&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;,&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt; &amp;amp;&lt;/span&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt;id&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;(&lt;/span&gt;&lt;span&gt;img_lock&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;)&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;,&lt;/span&gt;&lt;span&gt; COLOR_OFF&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;,&lt;/span&gt;&lt;span&gt; COLOR_ON&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;)&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;    }&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;  }&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-8 z-l-i z-d-5 z-d-i&quot;&gt;  //&lt;/span&gt;&lt;span class=&quot;z-l-8 z-l-i z-d-5 z-d-i&quot;&gt; ...&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;}&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Clearly, this has a lot of magic numbers that were repeatedly tweaked; that 36
+was previously 39, 32, 35… every attempt taking a two-minute firmware flash.
+The logic for “what to show if the API hasn’t connected yet” is also something
+that went through a few iterations. All of these things need to “really run
+ESPHome”; let’s see if we can do it right on our PC though.&lt;/p&gt;
+&lt;p&gt;For general-purpose “simulate your entire ESPHome electronics setup”,
+&lt;a rel=&quot;external&quot; href=&quot;https://github.com/the-mentor/ESPHome-Device-Sim&quot;&gt;ESPHome-Device-Sim&lt;/a&gt; is a small wrapper around Wokwi. It can simulate a wide
+variety of devices. However, if all you need is a display, like my case,
+there’s a much simpler way to do this.&lt;/p&gt;
+&lt;h2 id=&quot;host-platform&quot;&gt;Host platform&lt;/h2&gt;
+&lt;p&gt;ESPHome’s &lt;a rel=&quot;external&quot; href=&quot;https://esphome.io/components/host/&quot;&gt;Host Platform&lt;/a&gt; basically allows you to run an esphome as a process
+on your Linux (or Mac, or WSL) computer. The UI uses SDL - there’s an &lt;a rel=&quot;external&quot; href=&quot;https://esphome.io/components/display/sdl&quot;&gt;SDL
+Display&lt;/a&gt; (with &lt;a rel=&quot;external&quot; href=&quot;https://esphome.io/components/touchscreen/sdl&quot;&gt;touchscreen&lt;/a&gt; support), and you can use your
+keyboard as a &lt;code&gt;binary_sensor&lt;/code&gt; with &lt;a rel=&quot;external&quot; href=&quot;https://esphome.io/components/binary_sensor/sdl/&quot;&gt;SDL Binary Sensor&lt;/a&gt;. No firmware flashing,
+very quick iteration.&lt;/p&gt;
+&lt;p&gt;For our case, all we need is the display; we can keep our drawing code the
+same, and the YAML looks like this:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-l-code z-d-code&quot; &gt;&lt;code data-lang=&quot;yaml&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;e&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;sphome&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;  n&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;ame&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; f&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;ront-door-display&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;  f&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;riendly_name&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; F&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;ront door display sim&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;  i&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;ncludes&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;    -&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; d&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;rawing.h&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-8 z-l-i z-d-5 z-d-i&quot;&gt;#&lt;/span&gt;&lt;span class=&quot;z-l-8 z-l-i z-d-5 z-d-i&quot;&gt; remove i2c and esp8266 sections&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;h&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;ost&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;  m&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;ac_address&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;06:35:69:ab:f6:79&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-8 z-l-i z-d-5 z-d-i&quot;&gt; #&lt;/span&gt;&lt;span class=&quot;z-l-8 z-l-i z-d-5 z-d-i&quot;&gt; Any address will do&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;d&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;isplay&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;  -&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt; i&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;d&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; e&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;xtend main_display&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;    d&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;imensions&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;      h&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;eight&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-16 z-d-15&quot;&gt; 128&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;      w&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;idth&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-16 z-d-15&quot;&gt; 64&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;    p&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;latform&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; s&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;dl&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;    u&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;pdate_interval&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; 0&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;.05s&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;    l&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;ambda&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;draw_screen(it);&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;That looks like this:&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;https://lutzky.net/pr-preview/pr-7/posts/pixel-perfect-simulated-esphome/screenshot.webp&quot;&gt;&lt;img src=&quot;https://lutzky.net/pr-preview/pr-7/posts/pixel-perfect-simulated-esphome/screenshot.webp&quot; alt=&quot;Screenshot of front-door-display, as rendered by SDL on host-platform&quot; /&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;To make things nice and maintainable, I want to have the “real” and “simulated”
+versions share code. I use &lt;a rel=&quot;external&quot; href=&quot;https://esphome.io/components/packages/&quot;&gt;packages&lt;/a&gt; with
+&lt;a rel=&quot;external&quot; href=&quot;https://esphome.io/components/packages/#extend&quot;&gt;extend&lt;/a&gt; to make this reasonably clean and maintainable.&lt;/p&gt;
+&lt;details class=&quot;admonition example&quot;&gt;
+&lt;summary&gt;Full source code&lt;/summary&gt;
+&lt;pre class=&quot;giallo z-l-code z-d-code&quot; &gt;&lt;code data-lang=&quot;yaml&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-8 z-l-i z-d-5 z-d-i&quot;&gt;#&lt;/span&gt;&lt;span class=&quot;z-l-8 z-l-i z-d-5 z-d-i&quot;&gt; front-door-display.yaml&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;e&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;sphome&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;  n&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;ame&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; f&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;ront-door-display&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;  f&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;riendly_name&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; F&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;ront door display&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;e&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;sp8266&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;  b&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;oard&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; n&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;odemcuv2&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;a&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;pi&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;  e&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;ncryption&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;    k&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;ey&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt; !secret&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; a&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;pi_key_front_door_display&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;o&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;ta&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;  p&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;assword&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt; !secret&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; o&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;ta_password_front_door_display&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;  p&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;latform&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; e&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;sphome&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;p&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;ackages&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;  w&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;ifi&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt; !include&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; p&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;ackages/wifi.yaml&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;  c&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;ore&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt; !include&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; f&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;ront-door-display/core.yaml&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;s&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;tatus_led&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;  p&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;in&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;    n&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;umber&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; G&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;PIO2&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;    i&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;nverted&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-16 z-d-15&quot;&gt; true&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;i&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;2c&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;  s&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;da&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; D&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;1&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;  s&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;cl&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; D&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;2&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;  f&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;requency&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; 8&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;00khz&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;d&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;isplay&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;  -&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt; i&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;d&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt; !extend&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; m&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;ain_display&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;    p&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;latform&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; s&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;sd1306_i2c&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;    m&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;odel&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;SSD1306 128x64&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;    u&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;pdate_interval&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; 0&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;.05s&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;pre class=&quot;giallo z-l-code z-d-code&quot; &gt;&lt;code data-lang=&quot;yaml&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-8 z-l-i z-d-5 z-d-i&quot;&gt;#&lt;/span&gt;&lt;span class=&quot;z-l-8 z-l-i z-d-5 z-d-i&quot;&gt; front-door-display-sim.yaml&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;e&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;sphome&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;  n&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;ame&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; f&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;ront-door-display&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;  f&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;riendly_name&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; F&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;ront door display sim&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;a&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;pi&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;  e&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;ncryption&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-8 z-l-i z-d-5 z-d-i&quot;&gt;    #&lt;/span&gt;&lt;span class=&quot;z-l-8 z-l-i z-d-5 z-d-i&quot;&gt; I use the same key for all of my simulated devices, as I&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-8 z-l-i z-d-5 z-d-i&quot;&gt;    #&lt;/span&gt;&lt;span class=&quot;z-l-8 z-l-i z-d-5 z-d-i&quot;&gt; simulate them all from the same host.&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;    k&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;ey&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt; !secret&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; a&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;pi_key_host_tester&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;h&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;ost&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;  m&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;ac_address&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;06:35:69:ab:f6:79&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;p&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;ackages&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;  c&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;ore&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt; !include&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; f&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;ront-door-display/core.yaml&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;d&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;isplay&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;  -&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt; i&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;d&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt; !extend&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; m&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;ain_display&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;    d&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;imensions&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;      h&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;eight&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-16 z-d-15&quot;&gt; 128&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;      w&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;idth&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-16 z-d-15&quot;&gt; 64&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;    p&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;latform&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; s&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;dl&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;    u&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;pdate_interval&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; 0&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;.05s&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;pre class=&quot;giallo z-l-code z-d-code&quot; &gt;&lt;code data-lang=&quot;yaml&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-8 z-l-i z-d-5 z-d-i&quot;&gt;#&lt;/span&gt;&lt;span class=&quot;z-l-8 z-l-i z-d-5 z-d-i&quot;&gt; front-door-display/core.yaml&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;e&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;sphome&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;  i&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;ncludes&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;    -&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; f&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;ront-door-display/drawing.h&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;d&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;isplay&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;  -&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt; i&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;d&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; m&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;ain_display&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;    u&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;pdate_interval&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; 0&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;.05s&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;    l&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;ambda&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;draw_screen(it);&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-8 z-l-i z-d-5 z-d-i&quot;&gt;#&lt;/span&gt;&lt;span class=&quot;z-l-8 z-l-i z-d-5 z-d-i&quot;&gt; sensors, images, globals, fonts...&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/details&gt;
+&lt;blockquote class=&quot;markdown-alert-note&quot;&gt;
+&lt;p&gt;I learned this technique from the much-more-impressive &lt;a rel=&quot;external&quot; href=&quot;https://github.com/yatush/cyd-tiled-display&quot;&gt;cyd-tiled-display
+project&lt;/a&gt;, which is well worth
+checking out.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;Happy hacking!&lt;/p&gt;
+</description>
+      </item>
+      <item>
+          <title>Newborn parenting software - part 4</title>
+          <pubDate>Thu, 10 Jul 2025 00:00:00 +0000</pubDate>
+          <author>Ohad Lutzky</author>
+          <link>https://lutzky.net/pr-preview/pr-7/posts/software-parenting-4/</link>
+          <guid>https://lutzky.net/pr-preview/pr-7/posts/software-parenting-4/</guid>
+          <description xml:base="https://lutzky.net/pr-preview/pr-7/posts/software-parenting-4/">&lt;p&gt;About 4 years later, we’ve done it again! With kid #2, we’re older, wiser, more
+tired, and have a slightly different strategy. We still love tracking stuff,
+and BabyBuddy (a self-hosted baby tracking application) is still
+&lt;a href=&quot;https://lutzky.net/pr-preview/pr-7/posts/software-parenting-1/&quot;&gt;the best option&lt;/a&gt;. However, a
+couple of things have changed: First, the
+&lt;a href=&quot;https://lutzky.net/pr-preview/pr-7/posts/software-parenting-2/&quot;&gt;poo buttons&lt;/a&gt; have largely been
+replaced with a wall-mounted tablet displaying our HomeAssistant UI (which,
+indeed, has buttons for nappy recording). Secondly, and more significantly -
+kid #2 is breastfed.&lt;/p&gt;
+&lt;p&gt;One of the advantages of breastfeeding is that some moms can, in the middle of
+the night, feed a hungry baby while barely waking up themselves. Unfortunately,
+if mom is interested in tracking the breastfeeding, and needs to
+unlock the phone (&lt;em&gt;multiple times&lt;/em&gt;) and perform additional taps, this doesn’t
+work, and she wakes up. Most interactive software is, perhaps unsurprisingly,
+designed for people who are &lt;em&gt;wide awake&lt;/em&gt;.&lt;/p&gt;
+&lt;!-- cSpell: ignore SOMRIG --&gt;
+&lt;p&gt;So - home automation to the rescue! I already have a bunch of IKEA shortcut
+buttons which work nicely with HomeAssistant through a my
+&lt;a rel=&quot;external&quot; href=&quot;https://phoscon.de/en/conbee2&quot;&gt;ConnBee 2&lt;/a&gt;, and IKEA’s newer
+&lt;a rel=&quot;external&quot; href=&quot;https://www.ikea.com/ie/en/p/somrig-shortcut-button-white-smart-70560347/&quot;&gt;SOMRIG shortcut buttons&lt;/a&gt;
+provide 2-buttons-in-1. All I need is 3 options (provided by 2 such SOMRIG
+units) - “start timer”, “stop timer and mark that as a left-breast feeding”,
+and “stop timer and mark that as right-breast”.&lt;/p&gt;
+&lt;p&gt;These button devices are wonderfully compact and their batteries last pretty
+long. This has to do with the fact that they have no screen, so unfortunately
+no way of indicating whether they worked or not; and they don’t always work on
+the first click. Fortunately, I had an old IKEA desk-lamp with a Zigbee RGB
+lightbulb I hadn’t really found use for. This lamp has now become a floor-based
+night-light to indicate the status:&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;Dim blue when the timer is on (during feeding)&lt;/li&gt;
+&lt;li&gt;When feeding is done, green or orange for a few seconds (depending on the side)&lt;/li&gt;
+&lt;li&gt;…and back off.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;Indeed, a few smart buttons and a literal lightbulb-moment of an idea are
+allowing my wife to go back to sleep much more quickly, without giving up on
+our shared tracking obsession. It’s amazing how much of a quality-of-life
+difference you can make with some straightforward home automation.&lt;/p&gt;
+</description>
+      </item>
+      <item>
+          <title>Front Door Display</title>
+          <pubDate>Fri, 29 Dec 2023 00:00:00 +0000</pubDate>
+          <author>Ohad Lutzky</author>
+          <link>https://lutzky.net/pr-preview/pr-7/posts/front-door-display/</link>
+          <guid>https://lutzky.net/pr-preview/pr-7/posts/front-door-display/</guid>
+          <description xml:base="https://lutzky.net/pr-preview/pr-7/posts/front-door-display/">&lt;!--
+    cSpell: words wokwi OLED pioled pitemp Ultimaker Onshape
+--&gt;
+&lt;p&gt;Let’s make a tiny display for stuff you check right before leaving home!&lt;/p&gt;</description>
+      </item>
+      <item>
+          <title>Remote White Noise</title>
+          <pubDate>Sat, 21 May 2022 12:07:35 +0000</pubDate>
+          <author>Ohad Lutzky</author>
+          <link>https://lutzky.net/pr-preview/pr-7/posts/remote-white-noise/</link>
+          <guid>https://lutzky.net/pr-preview/pr-7/posts/remote-white-noise/</guid>
+          <description xml:base="https://lutzky.net/pr-preview/pr-7/posts/remote-white-noise/">&lt;!-- markdownlint-disable MD013 --&gt;
+&lt;p&gt;One young-child-parenting trick that has worked well for us is white noise. It might be because it emulates in-the-womb-noises, drowns out other noises, or gives baby something to fixate on - but it often does a great job of calming him to sleep. Nearly a year old now, he thankfully doesn’t usually need it for night sleeps, but it’s helpful for a “cranky-because-tired” nap or getting him to sleep for another half-hour when he decides to wake up very early.&lt;/p&gt;
+&lt;p&gt;There are quite a few ways to play white noise, and many cheap mobile battery-powered devices will do the trick just fine. However, I wanted a bit more control, at least for when we’re at home:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;It’d be useful to turn on the noise remotely, as entering a cranky baby’s room sometimes riles him up.&lt;/li&gt;
+&lt;li&gt;It’d be useful to (gradually!) turn &lt;em&gt;off&lt;/em&gt; the noise remotely, especially as my wife doesn’t like the sound and it can be made worse with a baby monitor.&lt;/li&gt;
+&lt;li&gt;I’d like to customize the sound itself (we’re actually going for more of a &lt;a rel=&quot;external&quot; href=&quot;https://www.youtube.com/watch?v=ZXtimhT-ff4&quot;&gt;pink&lt;/a&gt;/&lt;a rel=&quot;external&quot; href=&quot;https://www.youtube.com/watch?v=RqzGzwTY-6w&quot;&gt;brown&lt;/a&gt; noise)&lt;/li&gt;
+&lt;/ul&gt;
+&lt;!-- markdownlint-disable-next-line MD059 --&gt;
+&lt;p&gt;After trying out several options, I went for using a Google Home Mini; we have several of those lying around (they used to come as free gifts with various purchases), the audio quality is reasonable, and it’s compact and clean-looking. Although it does respond to a “play white noise” command, that plays &lt;a rel=&quot;external&quot; href=&quot;http://www.gstatic.com/voice_delight/sounds/long/pink_noise.mp3&quot;&gt;this 1-hour-long segment&lt;/a&gt;, which is too short. Instead, I created a 10 hour version with customized parameters like so (mostly inspired &lt;a rel=&quot;external&quot; href=&quot;https://askubuntu.com/questions/789465/generate-white-noise-to-calm-a-baby&quot;&gt;here&lt;/a&gt;):&lt;/p&gt;
+&lt;pre class=&quot;giallo z-l-code z-d-code&quot; &gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt;sox&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; -&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;c1&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; -&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;n&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; result.ogg&lt;/span&gt;&lt;span class=&quot;z-l-15 z-d-16&quot;&gt; \&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;  synth&lt;/span&gt;&lt;span class=&quot;z-l-16 z-d-15&quot;&gt; 36000&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; brownnoise&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; synth&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; pinknoise&lt;/span&gt;&lt;span class=&quot;z-l-15 z-d-16&quot;&gt; \&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;  mix&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; synth&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; sine&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; amod&lt;/span&gt;&lt;span class=&quot;z-l-16 z-d-15&quot;&gt; 0.1&lt;/span&gt;&lt;span class=&quot;z-l-16 z-d-15&quot;&gt; 90&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt;ffmpeg&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; -&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;i&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; result.ogg&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; result.mp3&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Why is the conversion to MP3 important? See &lt;a href=&quot;https://lutzky.net/pr-preview/pr-7/posts/remote-white-noise/#quirks&quot;&gt;quirks&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;The rest is a matter of hooking it up to &lt;a rel=&quot;external&quot; href=&quot;https://www.home-assistant.io/&quot;&gt;homeassistant&lt;/a&gt;. The &lt;code&gt;media_player.play_media&lt;/code&gt; service gets it to play just fine. To make it easy to toggle, I created an &lt;a rel=&quot;external&quot; href=&quot;https://www.home-assistant.io/integrations/input_boolean/&quot;&gt;input boolean&lt;/a&gt; and automation to start or stop media when it changes. Because the google home can also be stopped directly, I added a second automation which sets the input boolean off when that happens.&lt;/p&gt;
+&lt;h2 id=&quot;main-dashboard-toggle&quot;&gt;Main dashboard toggle&lt;/h2&gt;
+&lt;p&gt;Having the white-noise-toggle on the main dashboard (an old chromebook in kiosk mode) is quite useful, especially when babysitters are involved. (There’s also a physical button, driven by ESPHome, in the nursery - but that’s not quite remote).&lt;/p&gt;
+&lt;p&gt;My wife had a great idea for styling this toggle - showing a picture of the baby awake when the white noise is off, and asleep when it’s on:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-l-code z-d-code&quot; &gt;&lt;code data-lang=&quot;yaml&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;t&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;ype&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; p&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;icture-entity&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;s&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;how_state&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-16 z-d-15&quot;&gt; true&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;s&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;how_name&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-16 z-d-15&quot;&gt; true&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;e&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;ntity&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; i&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;nput_boolean.white_noise_toggle&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;s&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;tate_image&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;  &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;off&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; l&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;ocal/awake.jpg&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;  &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;on&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; l&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;ocal/sleeping.jpg&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;n&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;ame&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; W&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;hite Noise&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;t&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;ap_action&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;  a&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;ction&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; t&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;oggle&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;h&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;old_action&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;  a&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;ction&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; m&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;ore-info&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;The &lt;code&gt;hold_action: more-info&lt;/code&gt; thing is quite useful, as it can quickly indicate how long the white noise was on, approximating how long the nap has been so far (assuming the white noise does its job).&lt;/p&gt;
+&lt;h2 id=&quot;secondary-controls&quot;&gt;Secondary controls&lt;/h2&gt;
+&lt;p&gt;For additional control, in a separate &lt;a rel=&quot;external&quot; href=&quot;https://www.home-assistant.io/dashboards/views/&quot;&gt;tab&lt;/a&gt; of the dashboard, I have the following:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-l-code z-d-code&quot; &gt;&lt;code data-lang=&quot;yaml&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;t&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;ype&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; v&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;ertical-stack&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;c&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;ards&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;  -&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt; t&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;ype&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; e&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;ntities&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;    e&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;ntities&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;      -&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt; e&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;ntity&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; m&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;edia_player.googlehome1234&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;        t&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;ype&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; c&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;ustom:slider-entity-row&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;        i&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;con&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; m&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;di:volume-high&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;        n&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;ame&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; W&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;hite noise volume&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;      -&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt; e&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;ntity&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; i&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;nput_boolean.white_noise_toggle&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;        s&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;econdary_info&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; l&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;ast-changed&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;  -&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt; t&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;ype&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; m&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;arkdown&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;    c&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;ontent&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;Note: White noise volume is usually 40%. If it&amp;#39;s off, it shows as 0%.&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;!-- markdownlint-disable-next-line MD059 --&gt;
+&lt;p&gt;This allows easily controlling the volume (when it’s on!), reminds us of what the “usual” volume setting is, and also quickly displays how long ago it was last toggled. &lt;code&gt;slider-entity-row&lt;/code&gt; is an extension, which can be obtained &lt;a rel=&quot;external&quot; href=&quot;https://github.com/thomasloven/lovelace-slider-entity-row&quot;&gt;here&lt;/a&gt;.&lt;/p&gt;
+&lt;h2 id=&quot;quirks&quot;&gt;Quirks&lt;/h2&gt;
+&lt;p&gt;While this setup works quite well, it has a couple of annoying quirks. Firstly, the Google Home plays a fairly loud chime before starting to play the white noise. Secondly, this involves the Google Home loading a ~300MB file. Originally I used ogg, and although it’s usually cached, in some cases this could be a ~30-second process, with no user feedback visible. I’ve considered having the script play a shorter clip multiple times over, but the playback has unpleasant gaps in that case (and risks repeating that loud chime).&lt;/p&gt;
+&lt;p&gt;However, it seems that when pointing to an &lt;em&gt;mp3&lt;/em&gt; file, audio starts playing immediately, without having to first finish downloading the whole file. The Google Home is pretty opaque about this, but experimentation seems to show this is consistent.&lt;/p&gt;
+&lt;h2 id=&quot;afterword&quot;&gt;Afterword&lt;/h2&gt;
+&lt;p&gt;Overall, this process of getting familiar with HomeAssistant and its various integrations has been delightful, with great community support and debuggability. My first thoughts were “I don’t need this - my projects are simple and I can code them myself” - but the plethora of readily available integrations and the polished UI has made it well worth my time learning, and making changes is a breeze. And if my child sleeps better for it, that’s a win in my book.&lt;/p&gt;
+</description>
+      </item>
+    </channel>
+</rss>
