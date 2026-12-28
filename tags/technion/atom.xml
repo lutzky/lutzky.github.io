@@ -1,0 +1,278 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+    <title>Shallow and Pedantic - technion</title>
+    <subtitle>A person/tech/code blog of a coder/techie/person. Like calculus in a kiddie pool, the author of this blog is known to be quite shallow and pedantic.</subtitle>
+    <link rel="self" type="application/atom+xml" href="https://lutzky.net/tags/technion/atom.xml"/>
+    <link rel="alternate" type="text/html" href="https://lutzky.net"/>
+    <generator uri="https://www.getzola.org/">Zola</generator>
+    <updated>2008-07-11T11:58:00+00:00</updated>
+    <id>https://lutzky.net/tags/technion/atom.xml</id>
+    <entry xml:lang="en">
+        <title>That &quot;Life&quot; category there</title>
+        <published>2008-07-11T11:58:00+00:00</published>
+        <updated>2008-07-11T11:58:00+00:00</updated>
+        
+        <author>
+          <name>Ohad Lutzky</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://lutzky.net/posts/that-life-category-there/"/>
+        <id>https://lutzky.net/posts/that-life-category-there/</id>
+        
+        <content type="html" xml:base="https://lutzky.net/posts/that-life-category-there/">&lt;p&gt;I has it. Sorta.&lt;/p&gt;
+&lt;p&gt;A few weeks ago, the lovely &lt;a rel=&quot;external&quot; href=&quot;http://nanuchka.com&quot;&gt;NaNuchKa&lt;/a&gt; visited Israel for
+two and a half shows (the half-show was warming for Berry Sacharof). “Three
+shows in two weeks?”, people ask - well, yeah. They only come once a year.
+Their set is already too long to play &lt;a rel=&quot;external&quot; href=&quot;http://youtube.com/watch?v=tn4RITTXkjw&quot;&gt;all the songs I
+like&lt;/a&gt;, and that’s actually quite
+excellent - new EP and all. Great stuff :) Deep Purple should be coming to
+Israel this summer (holy crap!), and I need to see what I can do about getting
+tickets for that.&lt;/p&gt;
+&lt;p&gt;This is my last semester at the Technion - then it’s off to the military for
+me. Courses for this semester are Electronic Switching Circuits (bleh…),
+Signals and Systems (which is actually turning out to be quite awesome!), and
+the neat Compilation Theory. After having thoroughly enjoyed &lt;a rel=&quot;external&quot; href=&quot;http://www.cs.technion.ac.il/~biham/&quot;&gt;Eli
+Biham&lt;/a&gt;’s excellent Modern Cryptology last
+semester, I’m visiting (but not taking) his advanced topics course this
+semester. I also have two projects: One in computer security, where we mess
+with Google, and another in EE, where we try using transactional memory in
+order to optimize Apache.&lt;/p&gt;
+&lt;p&gt;And finally - next week on Thursday, Shlomi Shaban is doing a piano show in
+Haifa, just like the good old days. He was supposed to join NaNuchKa for one of
+their shows, but had to cancel, so my lovely lady (who introduced me to his
+work in the first place) and I haven’t been to his shows in quite a while. It
+seems that will be able to use the new &lt;a rel=&quot;external&quot; href=&quot;http://www.egged.co.il/main.asp?lngCategoryID=6109&quot;&gt;200
+line&lt;/a&gt; - part of a long
+overdue project to have cheap public transportation available all night long.&lt;/p&gt;
+</content>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>Computability - Typed Lectures and Tutorials</title>
+        <published>2007-10-31T22:50:00+00:00</published>
+        <updated>2007-10-31T22:50:00+00:00</updated>
+        
+        <author>
+          <name>Ohad Lutzky</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://lutzky.net/posts/computability-typed-lectures-and-tutorials/"/>
+        <id>https://lutzky.net/posts/computability-typed-lectures-and-tutorials/</id>
+        
+        <content type="html" xml:base="https://lutzky.net/posts/computability-typed-lectures-and-tutorials/">&lt;blockquote&gt;
+&lt;p&gt;All links in this post have been lost to the mists of time. I’ve kept it here
+out of pure nostalgia.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;I’m typing the lectures of the course 236343 Computability Theory this
+semester. Attached are my lectures notes in PDF form:&lt;/p&gt;
+&lt;p&gt;&lt;a rel=&quot;external&quot; href=&quot;http://yasmin.technion.ac.il/ohad/winter_2007/computability/computability_lecture.pdf&quot;&gt;Computability Lecture Notes&lt;/a&gt;
+&lt;a rel=&quot;external&quot; href=&quot;http://yasmin.technion.ac.il/ohad/winter_2007/computability/computability_tutorial.pdf&quot;&gt;Computability Tutorial Notes&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;If you also type the notes and would like to collaborate with me, I use a git
+repository stored here:&lt;/p&gt;
+&lt;p&gt;&lt;a rel=&quot;external&quot; href=&quot;http://yasmin.technion.ac.il/ohad/git/computability.git&quot;&gt;http://yasmin.technion.ac.il/ohad/git/computability.git&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;To use it, install &lt;code&gt;git-core&lt;/code&gt; and curl, and run&lt;/p&gt;
+&lt;pre class=&quot;giallo z-l-code z-d-code&quot; &gt;&lt;code data-lang=&quot;shellsession&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;git clone http://yasmin.technion.ac.il/ohad/git/computability.git&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Any changes you have - send to me as patches, or push to your own repository
+and send me a link. (Drawings would be most welcome, and you’re obviously
+welcome to add your name to the list of typers)&lt;/p&gt;
+&lt;p&gt;If you need git storage, try &lt;a rel=&quot;external&quot; href=&quot;http://repo.or.cz&quot;&gt;repo.or.cz&lt;/a&gt;, or ask the T2
+admins to install git :)&lt;/p&gt;
+</content>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>All hail the cow!</title>
+        <published>2007-06-07T00:00:00+00:00</published>
+        <updated>2007-06-07T00:00:00+00:00</updated>
+        
+        <author>
+          <name>Ohad Lutzky</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://lutzky.net/posts/all-hail-the-cow/"/>
+        <id>https://lutzky.net/posts/all-hail-the-cow/</id>
+        
+        <content type="html" xml:base="https://lutzky.net/posts/all-hail-the-cow/">&lt;figure&gt;&lt;img src=&quot;534994007_ef57770ac3.jpg&quot; width=&quot;500&quot; height=&quot;362&quot; style=&quot;max-width:min(100%,calc(70vh*500/362))&quot; alt=&quot;Paradox the cow&quot; loading=&quot;lazy&quot;&gt;&lt;figcaption&gt;&lt;a rel=&quot;external&quot; href=&quot;http://www.flickr.com/photos/paradox_the_cow/&quot;&gt;Paradox the cow&lt;/a&gt;&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;figure&gt;&lt;img src=&quot;535038697_9b471a95b1_o.jpg&quot; width=&quot;640&quot; height=&quot;480&quot; style=&quot;max-width:min(100%,calc(70vh*640/480))&quot; alt=&quot;Another action shot with Paradox&quot; loading=&quot;lazy&quot;&gt;&lt;figcaption&gt;Another action shot with Paradox&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;p&gt;I present to you, the only creature which is more of a celebrity in the
+undergrad CS world than I am… &lt;em&gt;The Cow&lt;/em&gt;. (Paradox)&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Edit:&lt;/strong&gt; Yes, that’s me. No, that’s not my bass. That’s a very good friend’s
+Fender Fat Stratocaster. So smooooth…&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Edit:&lt;/strong&gt; Photo by &lt;a rel=&quot;external&quot; href=&quot;http://flickr.com/photos/talgoldman&quot;&gt;some chum&lt;/a&gt; ;)&lt;/p&gt;
+</content>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>On the matter of a really long vacation</title>
+        <published>2007-04-24T22:14:00+00:00</published>
+        <updated>2007-04-24T22:14:00+00:00</updated>
+        
+        <author>
+          <name>Ohad Lutzky</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://lutzky.net/posts/on-the-matter-of-a-really-long-vacation/"/>
+        <id>https://lutzky.net/posts/on-the-matter-of-a-really-long-vacation/</id>
+        
+        <content type="html" xml:base="https://lutzky.net/posts/on-the-matter-of-a-really-long-vacation/">&lt;p&gt;By now I’ve lost count of how long ago my last class was. The strike has begun
+immediately after passover, and is certainly beginning to take its toll. For
+one thing, I have no homework deadlines - a rare situation indeed for the
+Technion student. Furthermore, contemplations are rising about whether or not
+this coming summer semester will be held, as the current semester will most
+likely leak into it. This is of special interest to me, as I’m behind on my
+degree, which is problematic because of my military scholarship. This is
+shaping up to be the second time in which, while I’ve been authorized by the
+military to take a summer semester for completion, I am not able to. However,
+one cannot trivially dismiss this strike; in a country which is known worldwide
+mostly for its technological exports and frequent bloodbaths, one shouldn’t
+take the matter of tuition lightly.&lt;/p&gt;
+&lt;p&gt;The vacation was not, however, boring - I got to spend a lot of time with my
+lovely girlfriend, a chance to see friends I have not seen in a long time, and
+a lot of posts racked up in various forums. The vacation actually expanded far
+enough to contain independence day, so I managed to experience the closest
+thing to a hangover I’d ever had (But that was some great scotch). Actually,
+independence day could have been truly superb; the whole thing got me thinking
+about what the perfect night out would be: It’s obviously best with my
+girlfriend. It would probably start with a rock show of sorts, continue with
+food and beer, and end in my girlfriend’s bed. Better yet - if I’m &lt;em&gt;in&lt;/em&gt; the
+show. Better still - if there’s no reason to get up early the following day.&lt;/p&gt;
+&lt;p&gt;Another item of interest is that I’ve joined a band. Hopefully I’ll be able to
+keep up the 3-hours-on-Saturday rehearsals. It’s a “Trash Metal” band which has
+evidently had really bad experience with bass players. Unfortunately, we seem
+to have a &lt;a rel=&quot;external&quot; href=&quot;http://myspace.com/switchblade777&quot;&gt;myspace page&lt;/a&gt;. It looks…
+myspaceish. However, I really think the group has potential, as well as
+excellent influences. Furthermore, I’m an attention whore :D. Hopefully I’ll be
+able to help influence the band into more of a heavy-metal direction by
+harassing them with melodic basslines.&lt;/p&gt;
+&lt;p&gt;Very little geek news this time, other than the fact that &lt;a rel=&quot;external&quot; href=&quot;http://ubuntu.com&quot;&gt;Feisty
+Fawn&lt;/a&gt; is out. My verdict - get it. It’s awesome. Period.
+Suspend works much better, NetworkManager is now installed by default, a lot of
+things have really been polished, and - can you believe it - Sudoku :)! If you
+already run Ubuntu, I’d advise against using the update manager - it works, but
+it takes a long time, and cannot run unattended. Also, a word of caution to
+server admins though - sqlite3 is the new default, so if you have sqlite2
+databases you’ll need to convert them (use the sqlite and sqlite3 binaries to
+do this) - otherwise you’ll get “file is not a database, or is encrypted”
+errors.&lt;/p&gt;
+&lt;p&gt;Whew - that’s much better. My thoughts have been depleted into the bits and
+bytes before you. I’ll just &lt;a rel=&quot;external&quot; href=&quot;http://gadial.net&quot;&gt;plug a friend’s blog&lt;/a&gt; and hit
+the publish button now ;)&lt;/p&gt;
+</content>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>Using Jabber from within the Technion</title>
+        <published>2007-02-27T17:48:00+00:00</published>
+        <updated>2007-02-27T17:48:00+00:00</updated>
+        
+        <author>
+          <name>Ohad Lutzky</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://lutzky.net/posts/using-jabber-from-within-the-technion/"/>
+        <id>https://lutzky.net/posts/using-jabber-from-within-the-technion/</id>
+        
+        <content type="html" xml:base="https://lutzky.net/posts/using-jabber-from-within-the-technion/">&lt;p&gt;A very neat find for those of you who want to use Jabber from within the
+Technion, but with your client of choice rather than a web-based one: Many
+Jabber servers, including Google Talk, support using Port 443 over SSL. Since
+the Technion does not block outbound SSL connections, this will work there as
+well. Be sure to mark the appropriate ‘Use old SSL protocol’ option in your
+jabber client (that’s what it’s called in gaim and pidgin, at any rate).&lt;/p&gt;
+</content>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>Here&#39;s hoping</title>
+        <published>2007-02-14T22:23:00+00:00</published>
+        <updated>2007-02-14T22:23:00+00:00</updated>
+        
+        <author>
+          <name>Ohad Lutzky</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://lutzky.net/posts/heres-hoping/"/>
+        <id>https://lutzky.net/posts/heres-hoping/</id>
+        
+        <content type="html" xml:base="https://lutzky.net/posts/heres-hoping/">&lt;pre class=&quot;giallo z-l-code z-d-code&quot; &gt;&lt;code data-lang=&quot;ruby&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt;def&lt;/span&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt; factor&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;z-l-14 z-l-i z-d-11 z-d-i&quot;&gt;grade&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;,&lt;/span&gt;&lt;span class=&quot;z-l-14 z-l-i z-d-11 z-d-i&quot;&gt; params&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt; =&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt; {&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;}&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;)&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt;  return&lt;/span&gt;&lt;span class=&quot;z-l-16 z-d-15&quot;&gt; 100&lt;/span&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt; if&lt;/span&gt;&lt;span&gt; params&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt;empty?&lt;/span&gt;&lt;span class=&quot;z-l-8 z-l-i z-d-5 z-d-i&quot;&gt; #&lt;/span&gt;&lt;span class=&quot;z-l-8 z-l-i z-d-5 z-d-i&quot;&gt; Optimistic, eh?&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt;  case&lt;/span&gt;&lt;span&gt; params&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;[&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-10 z-d-10&quot;&gt;type&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;]&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt;  when&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt; :&lt;/span&gt;&lt;span class=&quot;z-l-10 z-d-10&quot;&gt;pass&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt;    return&lt;/span&gt;&lt;span class=&quot;z-l-16 z-d-15&quot;&gt; 55&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt;  when&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt; :&lt;/span&gt;&lt;span class=&quot;z-l-10 z-d-10&quot;&gt;fail&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt;    return&lt;/span&gt;&lt;span class=&quot;z-l-16 z-d-15&quot;&gt; 54&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt;  when&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt; :&lt;/span&gt;&lt;span class=&quot;z-l-10 z-d-10&quot;&gt;root&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    params&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;[&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-10 z-d-10&quot;&gt;gamma&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;]&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt; =&lt;/span&gt;&lt;span class=&quot;z-l-16 z-d-15&quot;&gt; 0.5&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt;  end&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  grade&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt; =&lt;/span&gt;&lt;span&gt; grade&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt;to_f&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt;  return&lt;/span&gt;&lt;span&gt; params&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;[&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-10 z-d-10&quot;&gt;proc&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;]&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt;call&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;(&lt;/span&gt;&lt;span&gt;grade&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;)&lt;/span&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt; if&lt;/span&gt;&lt;span&gt; params&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;[&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-10 z-d-10&quot;&gt;proc&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;]&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  grade&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt; *=&lt;/span&gt;&lt;span&gt; params&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;[&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-10 z-d-10&quot;&gt;coefficient&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;]&lt;/span&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt; if&lt;/span&gt;&lt;span&gt; params&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;[&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-10 z-d-10&quot;&gt;coefficient&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;]&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt;  if&lt;/span&gt;&lt;span&gt; params&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;[&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-10 z-d-10&quot;&gt;gamma&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;]&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    grade&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt; /=&lt;/span&gt;&lt;span class=&quot;z-l-16 z-d-15&quot;&gt; 100&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    grade&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt; **=&lt;/span&gt;&lt;span&gt; params&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;[&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-10 z-d-10&quot;&gt;gamma&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;]&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    grade&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt; *=&lt;/span&gt;&lt;span class=&quot;z-l-16 z-d-15&quot;&gt; 100&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt;  end&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt;  if&lt;/span&gt;&lt;span&gt; params&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;[&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-10 z-d-10&quot;&gt;offset&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;]&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    grade&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt; +=&lt;/span&gt;&lt;span&gt; params&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;[&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-10 z-d-10&quot;&gt;offset&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;]&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt;  end&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt;  return&lt;/span&gt;&lt;span&gt; grade &lt;/span&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt;if&lt;/span&gt;&lt;span&gt; params&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;[&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-10 z-d-10&quot;&gt;idnoclip&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;]&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;  [&lt;/span&gt;&lt;span&gt; grade&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;,&lt;/span&gt;&lt;span class=&quot;z-l-16 z-d-15&quot;&gt; 100&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt; ]&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt;min&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt;end&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;</content>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>I might need these tomorrow...</title>
+        <published>2007-01-30T21:21:00+00:00</published>
+        <updated>2007-01-30T21:21:00+00:00</updated>
+        
+        <author>
+          <name>Ohad Lutzky</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://lutzky.net/posts/i-might-need-these-tomorrow/"/>
+        <id>https://lutzky.net/posts/i-might-need-these-tomorrow/</id>
+        
+        <content type="html" xml:base="https://lutzky.net/posts/i-might-need-these-tomorrow/">&lt;p&gt;My lecture slides. Have a peek if you like :)&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;https://lutzky.net/posts/i-might-need-these-tomorrow/sybils.pdf&quot;&gt;sybilproof Reputation Mechanisms - Seminar&lt;/a&gt;&lt;/p&gt;
+</content>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>As for Python</title>
+        <published>2007-01-23T21:33:00+00:00</published>
+        <updated>2007-01-23T21:33:00+00:00</updated>
+        
+        <author>
+          <name>Ohad Lutzky</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://lutzky.net/posts/as-for-python/"/>
+        <id>https://lutzky.net/posts/as-for-python/</id>
+        
+        <content type="html" xml:base="https://lutzky.net/posts/as-for-python/">&lt;p&gt;Myself, I’m a Ruby hacker. I send everyone within earshot to
+&lt;a rel=&quot;external&quot; href=&quot;http://tryruby.hobix.com&quot;&gt;TryRuby&lt;/a&gt;, code my sites using Rails, am surprised
+that I’m using a php-based blog… you get the picture. Ruby is sometimes
+called the Japanese Python, and comparisons are inevitable. I know very little
+about Python, but I do know that…&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;It has a larger community&lt;/li&gt;
+&lt;li&gt;More GUI applications are written in it&lt;/li&gt;
+&lt;li&gt;More bindings are available for it&lt;/li&gt;
+&lt;li&gt;Its interpreter is much faster&lt;/li&gt;
+&lt;li&gt;Not a far inferior language&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Ruby certainly does have its advantages over it - trivial class expansion,
+extremely concise syntax, seemingly better-suited for heavy usage of closures,
+and Matz. Ya gotta love Matz.&lt;/p&gt;
+&lt;p&gt;I will be giving Python a try soon… I love learning new programming
+languages. That’s why I’m taking Programming Languages this coming semester.&lt;/p&gt;
+</content>
+        
+    </entry>
+</feed>

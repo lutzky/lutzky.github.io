@@ -1,0 +1,290 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+    <title>Shallow and Pedantic - show downloading</title>
+    <subtitle>A person/tech/code blog of a coder/techie/person. Like calculus in a kiddie pool, the author of this blog is known to be quite shallow and pedantic.</subtitle>
+    <link rel="self" type="application/atom+xml" href="https://lutzky.net/tags/show-downloading/atom.xml"/>
+    <link rel="alternate" type="text/html" href="https://lutzky.net"/>
+    <generator uri="https://www.getzola.org/">Zola</generator>
+    <updated>2014-01-05T00:00:00+00:00</updated>
+    <id>https://lutzky.net/tags/show-downloading/atom.xml</id>
+    <entry xml:lang="en">
+        <title>Weird permission issues with tvnamer</title>
+        <published>2014-01-05T00:00:00+00:00</published>
+        <updated>2014-01-05T00:00:00+00:00</updated>
+        
+        <author>
+          <name>Ohad Lutzky</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://lutzky.net/posts/investigate/"/>
+        <id>https://lutzky.net/posts/investigate/</id>
+        
+        <content type="html" xml:base="https://lutzky.net/posts/investigate/">&lt;!-- markdownlint-disable MD013 --&gt;
+&lt;p&gt;My show downloading stack lives on. I’m curious as to which will happen first: NetFlix hits Israel, or I switch over to Sick Beard.&lt;/p&gt;
+&lt;p&gt;At any rate, nowadays I use &lt;code&gt;flexget&lt;/code&gt;, &lt;code&gt;transmission&lt;/code&gt;, &lt;code&gt;tvnamer&lt;/code&gt; and &lt;code&gt;xbmc&lt;/code&gt;, held together with some bash scripts. On debian- and ubuntu-based systems, the &lt;code&gt;transmission&lt;/code&gt; daemon runs as a separate user (&lt;code&gt;debian-transmission&lt;/code&gt;), so this requires a bit of care with file and group ownership. After rebuilding my system, I couldn’t get &lt;code&gt;tvnamer&lt;/code&gt; to work right for some reason, no matter how careful I was. I’d keep getting this error:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-l-code z-d-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;Loading config: config.json&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;####################&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;# Starting tvnamer&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;# Found 1 episode&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;####################&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;# Processing file: Sherlock.S03E01.mkv&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;# Detected series: Sherlock (season: 3, episode: 1)&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;####################&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;Old filename: Sherlock.3x01.The.Empty.Hearse.720p.HDTV.x264-FoV.mkv&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;New filename: Sherlock - [03x01] - The Empty Hearse.mkv&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;New path: /home/debian-transmission/inbox/Sherlock - [03x01] - The Empty Hearse.mkv&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;Creating directory /home/debian-transmission/inbox&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;rename Sherlock.3x01.The.Empty.Hearse.720p.HDTV.x264-FoV.mkv to /home/debian-transmission/inbox/Sherlock - [03x01] - The Empty Hearse.mkv&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;OSError(1, &amp;#39;Operation not permitted&amp;#39;)&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;New path: /media/Store/shows/Sherlock/Season 3/Sherlock.3x01.The.Empty.Hearse.720p.HDTV.x264-FoV.mkv&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;Creating directory /media/Store/Shows/Sherlock/Season 3&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;OSError(2, &amp;#39;No such file or directory&amp;#39;)&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;For a few weeks I’d double-check the permissions, fail to understand what was going on, groan and copy the files manually. The new Sherlock episode had me in a bit of a more investigative mood.&lt;/p&gt;
+&lt;p&gt;This turns out to be an exercise in confusing OS logic and logging. It &lt;em&gt;looks&lt;/em&gt; like the rename operation failed, and somehow the directory creation failed as well. Neither is the case. A hint can be found in the precise error after the rename: “1 - Operation not permitted” (that’s &lt;code&gt;EPERM&lt;/code&gt;). If that seems a bit off, that’s because it is: When renames fail because of inadequate permissions, they return &lt;code&gt;EACCES&lt;/code&gt; “13 - Permission denied”. So what’s going on?&lt;/p&gt;
+&lt;p&gt;It turns out that after renaming, &lt;code&gt;tvnamer&lt;/code&gt; tries to preserve the access and modification times of renamed files. A noble cause, but it turns out that Linux won’t allow this unless you are the &lt;em&gt;owner&lt;/em&gt; of the file - even if you do have write permissions. Therefore, this fails, which causes &lt;code&gt;tvnamer&lt;/code&gt; to believe the rename failed - although it hasn’t. Afterwards, the directory is created (this succeeds), but since &lt;code&gt;tvnamer&lt;/code&gt; tries to copy using the &lt;em&gt;old&lt;/em&gt; filename (thinking the rename failed), we get an &lt;code&gt;ENOENT&lt;/code&gt; “2 - No such file or directory” error about the &lt;em&gt;source&lt;/em&gt; of the copy operation.&lt;/p&gt;
+&lt;p&gt;The fix can be found &lt;a rel=&quot;external&quot; href=&quot;https://github.com/dbr/tvnamer/pull/89&quot;&gt;in this pull request&lt;/a&gt;. Happy bug hunting!&lt;/p&gt;
+</content>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>The show downloading stack - part n+1</title>
+        <published>2011-12-15T12:08:00+00:00</published>
+        <updated>2011-12-15T12:08:00+00:00</updated>
+        
+        <author>
+          <name>Ohad Lutzky</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://lutzky.net/posts/the-show-downloading-stack-part-n1/"/>
+        <id>https://lutzky.net/posts/the-show-downloading-stack-part-n1/</id>
+        
+        <content type="html" xml:base="https://lutzky.net/posts/the-show-downloading-stack-part-n1/">&lt;p&gt;I’ve &lt;a href=&quot;/2009/09/05/my-show-downloading-stack&quot;&gt;already mentioned&lt;/a&gt; my show downloading stack on this blog. It’s
+changed a bit since - I now use &lt;a rel=&quot;external&quot; href=&quot;http://transmission-bt.org/&quot;&gt;Transmission&lt;/a&gt;
+rather than rtorrent, as it has the excellent &lt;code&gt;transmission-daemon&lt;/code&gt; package
+which has it acting exactly the way I like (without using &lt;code&gt;screen&lt;/code&gt;). Also, it
+now E-mails me when a torrent is done downloading. So while this may be how TV
+works for you:&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;Notice that a new episode is out&lt;/li&gt;
+&lt;li&gt;Torrent it&lt;/li&gt;
+&lt;li&gt;Wait for the download to finish&lt;/li&gt;
+&lt;li&gt;Watch it&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;…this is how TV works for me now:&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;Receive E-mail notification of a new downloaded episode&lt;/li&gt;
+&lt;li&gt;Watch it&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;Here’s how it’s done: First, write &lt;code&gt;/usr/local/bin/notify_torrent_done&lt;/code&gt;:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-l-code z-d-code&quot; &gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-15 z-l-i z-d-16 z-d-i&quot;&gt;#!&lt;/span&gt;&lt;span class=&quot;z-l-15 z-l-i z-d-16 z-d-i&quot;&gt;/bin/bash&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt;cat_the_message&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;)&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt; {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt;cat&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt; &amp;lt;&amp;lt;&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;EOF&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;Subject: Torrent done: &lt;/span&gt;&lt;span&gt;$&lt;/span&gt;&lt;span&gt;TR_TORRENT_NAME&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;Hello from transmission &lt;/span&gt;&lt;span&gt;$&lt;/span&gt;&lt;span&gt;TR_APP_VERSION&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; at &lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;$(&lt;/span&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt;hostname&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;)&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;. The following torrent&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;has completed:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;Name: &lt;/span&gt;&lt;span&gt;$&lt;/span&gt;&lt;span&gt;TR_TORRENT_NAME&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;Finished at: &lt;/span&gt;&lt;span&gt;$&lt;/span&gt;&lt;span&gt;TR_TIME_LOCALTIME&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;Downloaded to: &lt;/span&gt;&lt;span&gt;$&lt;/span&gt;&lt;span&gt;TR_TORRENT_DIR&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;Hash: &lt;/span&gt;&lt;span&gt;$&lt;/span&gt;&lt;span&gt;TR_TORRENT_HASH&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;Enjoy!&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;EOF&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;}&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;RETVAL&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;=&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;1&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt;while&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt; [[&lt;/span&gt;&lt;span&gt; $&lt;/span&gt;&lt;span&gt;RETVAL&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt; !=&lt;/span&gt;&lt;span class=&quot;z-l-16 z-d-15&quot;&gt; 0&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt; ]]&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;;&lt;/span&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt; do&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt;    cat_the_message&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt; |&lt;/span&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt; msmtp&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; -&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;C&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; /etc/msmtprc.transmission&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; -&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;-from&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; default&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; -&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;t&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; your@email.address&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    RETVAL&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;=&lt;/span&gt;&lt;span&gt;$&lt;/span&gt;&lt;span&gt;?&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt;done&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;The various environment variables will be set by transmission when it calls
+this script. We rerun &lt;code&gt;msmtp&lt;/code&gt; until it succeeds because you will often get a
+“connection timed out” response from gmail (…at least on my ISP…). Here’s
+&lt;code&gt;/etc/msmtprc.transmission&lt;/code&gt; which is relevant to gmail (this is a bit tricky
+and took a lot of fiddling around with):&lt;/p&gt;
+&lt;pre class=&quot;giallo z-l-code z-d-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;defaults&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;tls on&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;tls_starttls on&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;tls_trust_file /etc/ssl/certs/ca-certificates.crt&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;timeout 60&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;account default&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;host smtp.gmail.com&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;port 587&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;auth on&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;user yourusername@gmail.com&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;password yourpasswordhere&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;from yourusername@gmail.com&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;syslog LOG_MAIL&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;As usual, caution is required when saving your password in plaintext. I highly
+recommend using Google’s two-step authentication, which will have you creating
+a one-time password for each application - use one of those one-time passwords
+here.&lt;/p&gt;
+&lt;p&gt;Finally, in &lt;code&gt;/etc/transmission-daemon/settings.json&lt;/code&gt;, add the following code:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-l-code z-d-code&quot; &gt;&lt;code data-lang=&quot;json&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;script-torrent-done-enabled&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span&gt;: &lt;/span&gt;&lt;span class=&quot;z-l-16 z-d-15&quot;&gt;true&lt;/span&gt;&lt;span&gt;,&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;script-torrent-done-filename&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span&gt;: &lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;/usr/local/bin/notify_torrent_done&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span&gt;,&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;&lt;strong&gt;Important:&lt;/strong&gt; You need to run &lt;code&gt;/etc/init.d/transmission-daemon reload&lt;/code&gt; at
+this point, not &lt;code&gt;restart&lt;/code&gt; - that would cause &lt;code&gt;settings.json&lt;/code&gt; to be
+rewritten from runtime configuration.&lt;/p&gt;
+&lt;p&gt;That’s it. Enjoy!&lt;/p&gt;
+</content>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>Loving the new Totem</title>
+        <published>2009-10-10T13:04:00+00:00</published>
+        <updated>2009-10-10T13:04:00+00:00</updated>
+        
+        <author>
+          <name>Ohad Lutzky</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://lutzky.net/posts/loving-the-new-totem/"/>
+        <id>https://lutzky.net/posts/loving-the-new-totem/</id>
+        
+        <content type="html" xml:base="https://lutzky.net/posts/loving-the-new-totem/">&lt;p&gt;Totem is Gnome’s built-in media player, and it really annoyed me in previous
+versions, and had me switching to VLC. However, the version included in the
+Ubuntu 9.10 release candidate has two features which are very important, in my
+opinion. The first feature is smooth graphical integration with compositing
+managers (such as compiz). In previous versions, as well as VLC, once you
+fullscreen the window, moving the mouse (which causes the cursor and the
+partial interface to appear) causes a very annoying flicker. This has been
+fixed (at least on my box, using an NVidia card).&lt;/p&gt;
+&lt;p&gt;The second, more important feature, is the exact one I’ve been missing and
+talked about in &lt;a href=&quot;/2009/09/05/my-show-downloading-stack&quot;&gt;the previous post&lt;/a&gt; - hit Edit -&amp;gt; Preferences -&amp;gt; Start
+playing files from last position, and Totem will keep track of your last
+playback position when you close the video. Reading &lt;a rel=&quot;external&quot; href=&quot;http://article.gmane.org/gmane.comp.gnome.svn/223873&quot;&gt;the implementation
+patch&lt;/a&gt; shows that there
+is a certain threshold for this - the position won’t be saved if you’re too
+close to the beginning or end of the video. So there, my show downloading stack
+now has every feature I’d want from Miro, without the downsides I’ve mentioned.&lt;/p&gt;
+</content>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>My show downloading stack</title>
+        <published>2009-09-05T13:42:00+00:00</published>
+        <updated>2009-09-05T13:42:00+00:00</updated>
+        
+        <author>
+          <name>Ohad Lutzky</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://lutzky.net/posts/my-show-downloading-stack/"/>
+        <id>https://lutzky.net/posts/my-show-downloading-stack/</id>
+        
+        <content type="html" xml:base="https://lutzky.net/posts/my-show-downloading-stack/">&lt;p&gt;I love watching TV, and hate it. Regular show schedules are horrible,
+commercial breaks are annoying, and the ability to rewind is very important. I
+love Hot’s VOD service (and happily pay to watch the shows I enjoy), but my
+true favorite for getting my entertainment is everyone’s favorite
+not-a-dumptruck, the internet. In this post, I will describe how I do it.&lt;/p&gt;
+&lt;p&gt;Everything I describe in this post can be done using
+&lt;a rel=&quot;external&quot; href=&quot;http://getmiro.com/&quot;&gt;miro&lt;/a&gt;. It’s a neat piece of software, which lacked polish
+in version 2.4 (2.5 is out now though), but there are a few things I don’t like
+about it:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;You have to be graphically logged in for it to run. Among other things, this
+means that if someone reboots your computer, there’s no way to get it to
+start automatically. (I’ll be very happy to know if I’m wrong about this)&lt;/li&gt;
+&lt;li&gt;It doesn’t give you as much control as I’d like over torrents.&lt;/li&gt;
+&lt;li&gt;Its BitTorrent client doesn’t perform as well as rtorrent.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;However, Miro does one thing which I haven’t figured out how to do myself yet:
+It keeps track of your position within watched shows. That is, stop watching a
+show -and next time playback will resume from the same place.&lt;/p&gt;
+&lt;p&gt;The first thing you want to do is get a good RSS feed for your show.
+Unfortunately, &lt;a rel=&quot;external&quot; href=&quot;http://revision3.com/&quot;&gt;Revision3&lt;/a&gt;’s shows (many of which are
+quite good), are direct HTTP download links, as per the advertiser’s request.
+For other shows, you can find torrent RSS feeds, which make much better use of
+everyone’s bandwidth. Also, downloading will be handled by our trusty rtorrent,
+which we can configure for bandwidth limiting.&lt;/p&gt;
+&lt;p&gt;To download RSS feeds, I use &lt;a rel=&quot;external&quot; href=&quot;http://flexget.com/&quot;&gt;flexget&lt;/a&gt;. It does its job
+well, but doesn’t support bandwidth limiting. It accepts a simple YAML
+configuration file, and has good logging. I run it as a cron job - its locking
+mechanism prevents multiple instances from running simultaneously. For
+non-torrents, I set the output directory to &lt;code&gt;~/torrents/inbox&lt;/code&gt;. For torrents, I
+set the output directory to &lt;code&gt;~/torrents/from_rss&lt;/code&gt;.&lt;/p&gt;
+&lt;p&gt;For downloading torrents, I use &lt;a rel=&quot;external&quot; href=&quot;http://libtorrent.rakshasa.no/&quot;&gt;rtorrent&lt;/a&gt;.
+It’s a curses-based client which performs very well. My &lt;code&gt;.rtorrent.rc&lt;/code&gt; file looks
+like this:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-l-code z-d-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;download_rate = 30&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;upload_rate = 2&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;directory = /home/ohad/torrents/in_progress&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;on_finished = move_complete,&amp;quot;execute=mv,-u,$d.get_base_path=,~/torrents/inbox/ ;d.set_directory=~/torrents/inbox/&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;session = /home/ohad/torrents/.session&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;schedule = watch_directory,5,5,load_start=/home/ohad/torrents/from_rss/*.torrent&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;schedule = untied_directory,5,5,remove_untied=&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;schedule = throttle_1,23:00:00,24:00:00,download_rate=0&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;schedule = throttle_2,05:00:00,24:00:00,download_rate=30&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;port_range = 6881-6889&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;encryption = allow_incoming,enable_retry,prefer_plaintext&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;dht = auto&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;peer_exchange = yes&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;scgi_local = /tmp/rtorrent-scgi.socket&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Interesting things to note here are:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Downloads live in one directory, but get moved to the inbox directory when
+they’re done.&lt;/li&gt;
+&lt;li&gt;The session directory is important - this allows rtorrent to resume downloads
+if it’s shut down.&lt;/li&gt;
+&lt;li&gt;The &lt;code&gt;from_rss&lt;/code&gt; directory is watched for new torrent files. When the relevant
+downloads are stopped, &lt;code&gt;remove_untied&lt;/code&gt; occurs and the torrent files are
+deleted.&lt;/li&gt;
+&lt;li&gt;Throttling is fully customizable.&lt;/li&gt;
+&lt;li&gt;The SCGI socket is useful for &lt;code&gt;rtgui&lt;/code&gt; - we’ll get to that.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;I have a “watchdog”-style cron job which makes sure it’s running if the
+computer is up. This is not as elegant as starting it from an RC-script, but
+keeps the whole setup confined to the limits of my own user. Again, rtorrent
+has a lock-file which prevents multiple instances from running.&lt;/p&gt;
+&lt;pre class=&quot;giallo z-l-code z-d-code&quot; &gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-15 z-l-i z-d-16 z-d-i&quot;&gt;#!&lt;/span&gt;&lt;span class=&quot;z-l-15 z-l-i z-d-16 z-d-i&quot;&gt;/bin/bash&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-8 z-l-i z-d-5 z-d-i&quot;&gt;#&lt;/span&gt;&lt;span class=&quot;z-l-8 z-l-i z-d-5 z-d-i&quot;&gt; A simple script to make sure I am running rtorrent in a screen&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-10 z-l-i z-d-10 z-d-i&quot;&gt;set&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; -&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;e&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;SCGI_SOCKET&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;=&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;/&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;t&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;m&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;p&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;/&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;r&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;t&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;o&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;r&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;r&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;e&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;n&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;t&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;-&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;s&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;c&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;g&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;i&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;s&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;o&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;c&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;k&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;e&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;t&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;SESSION_DIR&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt;=&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;~&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;/&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;t&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;o&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;r&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;r&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;e&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;n&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;t&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;s&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;/&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;s&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;e&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;s&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;s&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;i&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;o&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;n&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt;screen&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; -&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;d&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; -&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;m&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; -&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;fn&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; -&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;S&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; rtorrent&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; -&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;s&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; /bin/bash&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; -&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;t&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; rtorrent&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; -&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;m&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; nice&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; rtorrent&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt;while&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt; [[&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt; !&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt; -S&lt;/span&gt;&lt;span&gt; $&lt;/span&gt;&lt;span&gt;SCGI_SOCKET&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt; ]]&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;;&lt;/span&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt; do&lt;/span&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt; sleep&lt;/span&gt;&lt;span class=&quot;z-l-16 z-d-15&quot;&gt; 1&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;;&lt;/span&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt; done&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt;if&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt; [[&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-3&quot;&gt; -S&lt;/span&gt;&lt;span&gt; $&lt;/span&gt;&lt;span&gt;SCGI_SOCKET&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt; ]]&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-5&quot;&gt;;&lt;/span&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt; then&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt;    chgrp&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; www-data&lt;/span&gt;&lt;span&gt; $&lt;/span&gt;&lt;span&gt;SCGI_SOCKET&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt;    chmod&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt; g+rwx&lt;/span&gt;&lt;span&gt; $&lt;/span&gt;&lt;span&gt;SCGI_SOCKET&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt;fi&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;&lt;a rel=&quot;external&quot; href=&quot;http://code.google.com/p/rtgui/&quot;&gt;RTGUI&lt;/a&gt; provides a nice web-based interface.
+It’s a bit tricky to configure, and you’ll need to use an HTTP server -
+preferably lighttpd, as it has support for SCGI UNIX sockets (as opposed to
+SCGI TCP sockets). This lets you keep the number of open network ports to a
+minimum. This is all well-documented on the RTGUI site.&lt;/p&gt;
+&lt;p&gt;Finally, I’ve written a little python script called
+&lt;a rel=&quot;external&quot; href=&quot;http://github.com/lutzky/check_shows&quot;&gt;check_shows&lt;/a&gt; which uses &lt;code&gt;libnotify&lt;/code&gt; to
+show a pretty pop-up whenever downloads complete. It’s a tiny little hack which
+uses inotify, which is lots of fun.&lt;/p&gt;
+&lt;p&gt;That’s it. Any neat tricks are welcome :)&lt;/p&gt;
+</content>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>Alright, American Dad!</title>
+        <published>2007-01-23T22:13:00+00:00</published>
+        <updated>2007-01-23T22:13:00+00:00</updated>
+        
+        <author>
+          <name>Ohad Lutzky</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://lutzky.net/posts/alright-american-dad/"/>
+        <id>https://lutzky.net/posts/alright-american-dad/</id>
+        
+        <content type="html" xml:base="https://lutzky.net/posts/alright-american-dad/">&lt;p&gt;Just finished downloading an episode of American Dad off Bittorrent. TV has
+ancient episodes of Family Guy. Took about an hour though… I tells ya, I’d
+pay for this kind of service if it were faster… ;)&lt;/p&gt;
+</content>
+        
+    </entry>
+</feed>
